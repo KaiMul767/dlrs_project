@@ -1,0 +1,92 @@
+﻿
+ 
+<link href="~/css/mouza.css" rel="stylesheet" />
+ 
+
+<div id="cover-spin">
+    @*<span class="sr-only">Loading...</span>*@
+    <img src="~/images/image//loading3.gif" class="img-fluid loading-img" alt="Alternate Text" />
+</div>
+
+<div class="" style="height: 78vh; font-family: SolaimanLipi; font-size: 18px !important">
+    <div class="card">
+        <div class="card-header" style="background:#07530a;">
+            <h2 style="color:white; font-size:24px; padding:10px 0px;">মামলার সময়কালের বিবরণ </h2>
+        </div>
+        <div class="card-body">
+            <form class="mouzas" method="post" action="" onsubmit="return false">
+
+                <div class="form-group row">
+                    <div class="col-lg-2 col-md-2">
+                        <select class="form-control" id="caseType" style="color: #431279;">
+                            <option value="" selected disabled>মামলার ধরণ</option>
+                            <option value="আপত্তি মামলা">আপত্তি মামলা</option>
+                            <option value="আপিল মামলা">আপিল মামলা</option>
+                        </select>
+                    </div>
+                    <label for="inputEmail3" class="col-md-2 col-form-label labelZone" style="color: #431279;">জোনের নাম:</label>
+                    <div class="col-lg-2 col-md-2 divZone">
+                        <select class="form-control" id="zoneSelectMouza" style="color: #431279;">
+                            <option value="value"></option>
+                        </select>
+                    </div>
+                    <label for="inputEmail3" class="col-md-2 col-form-label labelZone" style="color: #431279;">জেলার নাম:</label>
+                    <div class="col-lg-2 col-md-2">
+                        <select class="form-control" id="districtSelectMouza" style="color: #431279;">
+                            <option value="" selected disabled>নির্বাচন করুণ</option>
+                        </select>
+                    </div>
+                    <label for="inputEmail3" class="col-md-2 col-form-label labelZone" style="color: #431279;">উপজেলার:</label>
+                    <div class="col-lg-2 col-md-2">
+                        <select class="form-control" id="psSelectMouza" style="color: #431279;">
+                            <option value="" selected disabled>নির্বাচন করুণ</option>
+                        </select>
+                    </div>
+
+                    <br></br>
+                    <div class="col d-flex justify-content-end">
+                    <button type="button" id="getMouzabtn" class="btn btn-md" style="background:#07530a; color:white;">নির্বাচন করুন</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- HTML -->
+    <h4 id="tableHeader" style="display: none; text-align:center; font-weight:500; padding-top:5px;"></h4>
+    <div class="tablePart" style="border: 1px solid #ddd;">
+
+        <table id="mouzaTable" border="1" style="width: 100%; margin-top: 20px; display: none; text-align: center;">
+            <thead>
+                <tr>
+                    <th>মৌজা</th>
+                    <th>মামলা শুরুর তারিখ </th>
+                    <th>মামলার শেষ তারিখ</th>
+                    <th>বর্ধিত সময়</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be appended here -->
+            </tbody>
+        </table>
+    </div>
+    <br />
+    <br />
+</div>
+
+<div id="prelaod" style="display:none;">
+    <partial name="_Loader" />
+</div>
+ 
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Then load your custom script -->
+<script src="~/js/mouza.js"></script>
+
+
+ 

@@ -1,0 +1,392 @@
+﻿<UserControl
+    x:Class="Dlrs31Wpfc00.General.ucUtilitySMS101List"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="220"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Text="এস এম এস পাঠানোর তালিকা" />
+                    <Label
+                        Width="80"
+                        HorizontalContentAlignment="Right"
+                        Content="শুরুর তারিখ :" />
+                    <xctk:DateTimePicker
+                        x:Name="xctk_dtpFrom"
+                        Width="110"
+                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                    <Label
+                        Width="50"
+                        HorizontalContentAlignment="Center"
+                        Content="থেকে" />
+                    <xctk:DateTimePicker
+                        x:Name="xctk_dtpTo"
+                        Width="110"
+                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                    <StackPanel Margin="20,0,0,0" Orientation="Horizontal">
+                        <Label
+                            Width="110"
+                            HorizontalContentAlignment="Right"
+                            Content="প্রতিবেদনের শিরোনাম :" />
+                        <ComboBox
+                            x:Name="cmbReport"
+                            Width="220"
+                            FontWeight="Bold"
+                            SelectedIndex="0">
+                            <ComboBoxItem Content="লগ প্রতিবেদন" Tag="LOGINFO01" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5,0,0,0"
+                        Background="Wheat"
+                        Orientation="Horizontal">
+                        <Label
+                            Width="100"
+                            HorizontalContentAlignment="Right"
+                            Content="প্রতিবেদনের ধরণ :" />
+                        <CUC:ComboOutputOption
+                            x:Name="cmbOutputOption"
+                            Width="170"
+                            Height="24" />
+                        <Button
+                            x:Name="btnGenerate"
+                            Width="100"
+                            Height="24"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            Click="btnGenerate_Click"
+                            Content="সম্পাদন কর"
+                            FontWeight="Bold"
+                            Style="{StaticResource StdBtnStyle02}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                    <StackPanel x:Name="stkpZoneSelect" Orientation="Horizontal">
+                        <ComboBox
+                            x:Name="cmbZoneToFind"
+                            Width="150"
+                            Padding="5,5,0,0"
+                            HorizontalAlignment="Left"
+                            AlternationCount="2"
+                            BorderThickness="0"
+                            IsEnabled="False"
+                            ItemContainerStyle="{StaticResource ResourceKey=CmboBoxAlternativeStyle}"
+                            SelectedIndex="0" />
+                    </StackPanel>
+                    <Label
+                        Width="110"
+                        HorizontalContentAlignment="Right"
+                        Content="Terminal Name :" />
+                    <xctk:WatermarkTextBox
+                        x:Name="txtTrmName"
+                        Width="160"
+                        Padding="5,2,0,0"
+                        Style="{StaticResource wtxtBx}"
+                        Watermark="Computer Name" />
+                    <Label
+                        Width="90"
+                        HorizontalContentAlignment="Right"
+                        Content="Session ID :" />
+                    <xctk:WatermarkTextBox
+                        x:Name="txtSesId"
+                        Width="60"
+                        Padding="5,2,0,0"
+                        Style="{StaticResource wtxtBx}"
+                        Watermark="Session ID" />
+                    <Label
+                        Width="160"
+                        HorizontalContentAlignment="Right"
+                        Content="Ref. Keywords (if any) : " />
+                    <xctk:WatermarkTextBox
+                        x:Name="txtRefKeyWord1"
+                        Width="190"
+                        Padding="5,2,0,0"
+                        Style="{StaticResource wtxtBx}"
+                        Watermark="Type Keyword" />
+                    <xctk:WatermarkTextBox
+                        x:Name="txtRefKeyWord2"
+                        Width="175"
+                        Margin="5,0,5,0"
+                        Padding="5,2,0,0"
+                        Style="{StaticResource wtxtBx}"
+                        Watermark="Type Keyword" />
+                    <xctk:WatermarkTextBox
+                        x:Name="txtRefKeyWord3"
+                        Width="195"
+                        Padding="5,2,0,0"
+                        Style="{StaticResource wtxtBx}"
+                        Watermark="Type Keyword" />
+                </StackPanel>
+
+            </StackPanel>
+            <Separator />
+            <StackPanel HorizontalAlignment="Left">
+                <DataGrid
+                    x:Name="dgvSMSLogs"
+                    Width="1320"
+                    Height="450"
+                    VerticalAlignment="Top"
+                    AlternatingRowBackground="#FFE1F1CA"
+                    AlternationCount="2"
+                    AutoGenerateColumns="False"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CanUserAddRows="False"
+                    CanUserDeleteRows="False"
+                    CanUserResizeColumns="False"
+                    CanUserResizeRows="False"
+                    FontSize="12"
+                    HeadersVisibility="Column"
+                    ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    SelectionMode="Single"
+                    SelectionUnit="FullRow">
+                    <DataGrid.Resources>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="Background" Value="#FFF5EDEB" />
+                            <Setter Property="Foreground" Value="Black" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                            <Setter Property="FontSize" Value="14" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Setter Property="BorderBrush" Value="Black" />
+                            <Setter Property="Height" Value="25" />
+                        </Style>
+                        <Style TargetType="{x:Type DataGridCell}">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="Bisque" />
+                                    <Setter Property="Foreground" Value="Black" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                        <Style TargetType="{x:Type DataGridRow}">
+                            <Setter Property="MinHeight" Value="25" />
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="100"
+                                            Text="জোনের নাম"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Padding="5,2,2,0"
+                                        FontSize="14"
+                                        Text="{Binding Path=comcod}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="45">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="45"
+                                            Text="ক্রমিক"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Width="45"
+                                        Padding="0,2,5,0"
+                                        Text="{Binding Path=slnum}"
+                                        TextAlignment="Right" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="120">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="120"
+                                            Text="এস এম এস এর সময়"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Padding="5,2,5,0"
+                                        Text="{Binding Path=msgtime, StringFormat='{}{0:dd-MMM-yyyy, ddd hh:mm tt}'}"
+                                        TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="100"
+                                            Text="ইউজার আইডি"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Padding="10,2,5,0"
+                                        Text="{Binding Path=signinnam}"
+                                        ToolTip="{Binding Path=logbyname}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="65">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="60"
+                                            Text="সেশন আইডি"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Padding="10,2,5,0" Text="{Binding Path=msgses}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="100"
+                                            Text="কম্পিউটারের নাম"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Padding="5,2,5,0"
+                                        Text="{Binding Path=msgtrm}"
+                                        ToolTip="{Binding Path=msgtrm}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="120">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="120"
+                                            Text="মোবাইল নম্বর"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Padding="5,2,5,0" Text="{Binding Path=msgsendto}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="180">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="100"
+                                            Text="এস এম এস রেফঃ"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox
+                                        Padding="5,2,5,0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        IsReadOnly="True"
+                                        Text="{Binding Path=msgref}"
+                                        TextWrapping="Wrap"
+                                        ToolTip="{Binding Path=msgref}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="360">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="100"
+                                            Text="প্রেরিত এস এম এস"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox
+                                        Padding="5,2,5,0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        IsReadOnly="True"
+                                        Text="{Binding Path=msgbody}"
+                                        TextWrapping="Wrap"
+                                        ToolTip="{Binding Path=msgbody}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="100"
+                                            Text="পাঠানোর স্ট্যাটাস"
+                                            TextAlignment="Center" />
+                                    </StackPanel>
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox
+                                        Padding="5,2,5,0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        IsReadOnly="True"
+                                        Text="{Binding Path=msgstatus}"
+                                        TextWrapping="Wrap"
+                                        ToolTip="{Binding Path=msgstatus}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

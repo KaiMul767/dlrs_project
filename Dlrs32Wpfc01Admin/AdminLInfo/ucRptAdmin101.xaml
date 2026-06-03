@@ -1,0 +1,933 @@
+﻿<UserControl
+    x:Class="Dlrs32Wpfc01Admin.AdminLInfo.ucRptAdmin101"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls;assembly=Dlrs31Wpfc00"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs32Wpfc01Admin.AdminLInfo"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="ভূমি রেকর্ড ও জরিপ কার্যক্রমের অগ্রগতির প্রতিবেদন"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel>
+            <StackPanel Margin="0,5,0,5">
+                <StackPanel Orientation="Horizontal">
+                    <Label
+                        Width="100"
+                        HorizontalContentAlignment="Right"
+                        Content="প্রতিবেদনে তারিখ :" />
+                    <xctk:DateTimePicker
+                        x:Name="xctk_dtpFrom"
+                        Width="110"
+                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                    <Label
+                        Width="40"
+                        HorizontalContentAlignment="Center"
+                        Content="থেকে" />
+                    <xctk:DateTimePicker
+                        x:Name="xctk_dtpTo"
+                        Width="110"
+                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                    <Label
+                        Width="70"
+                        HorizontalContentAlignment="Right"
+                        Content="জোনের নাম :" />
+                    <ComboBox
+                        x:Name="cmbZone"
+                        Width="120"
+                        FontWeight="Bold"
+                        SelectedIndex="0" />
+                    <Label
+                        Width="80"
+                        HorizontalContentAlignment="Right"
+                        Content="প্রতিবেদন স্তর :" />
+                    <ComboBox
+                        x:Name="cmbRptLevel"
+                        Width="100"
+                        FontWeight="Bold"
+                        SelectedIndex="0">
+                        <ComboBoxItem Uid="TOTAL" Content="জোন ভিত্তিক" />
+                        <ComboBoxItem Uid="ZILA" Content="জেলা ভিত্তিক" />
+                        <ComboBoxItem Uid="UPAZILA" Content="উপজেলা ভিত্তিক" />
+                        <ComboBoxItem Uid="MOUZA" Content="মৌজা ভিত্তিক" />
+                    </ComboBox>
+                    <Label
+                        Width="90"
+                        HorizontalContentAlignment="Right"
+                        Content="প্রতিবেদনের নাম :" />
+                    <ComboBox
+                        x:Name="cmbRptName"
+                        Width="140"
+                        FontWeight="Bold"
+                        SelectedIndex="0"
+                        SelectionChanged="cmbRptName_SelectionChanged">
+                        <ComboBoxItem Uid="LEVELWISE" Content="স্তর ভিত্তিক অগ্রগতি" />
+                        <ComboBoxItem Uid="USERWISE" Content="ইউজার ভিত্তিক অগ্রগতি" />
+                    </ComboBox>
+                    <StackPanel
+                        Margin="5,0,0,0"
+                        Background="Wheat"
+                        Orientation="Horizontal">
+                        <Label
+                            Width="70"
+                            HorizontalContentAlignment="Right"
+                            Content="উপস্থান ধরণ :" />
+                        <CUC:ComboOutputOption
+                            x:Name="cmbOutputOption"
+                            Width="165"
+                            Height="24"
+                            SelectedIndex="2" />
+                        <Button
+                            x:Name="btnGenerateRpt"
+                            Width="80"
+                            Height="24"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            Click="btnGenerateRpt_Click"
+                            Content="সম্পাদন কর"
+                            FontWeight="Bold"
+                            Style="{StaticResource StdBtnStyle01}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel
+                    x:Name="stkpUserList"
+                    Margin="0,5,0,0"
+                    Orientation="Horizontal">
+                    <Label
+                        Width="100"
+                        HorizontalContentAlignment="Right"
+                        Content="ব্যবহারকরীর নাম :" />
+                    <CUC:AutoComplete
+                        x:Name="autoUserSearch"
+                        Width="450"
+                        Height="24"
+                        Delay="500"
+                        DisplayMemberPath="resdesc1"
+                        FontFamily="NikoshBAN"
+                        MouseDoubleClick="autoUserSearch_MouseDoubleClick"
+                        PatternChanged="autoUserSearch_PatternChanged"
+                        SelectedValuePath="rescode"
+                        Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                        ToolTip="সকল সম্ভাভ্য ব্যবহারকারীর তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                        <CUC:AutoComplete.ContextMenu>
+                            <ContextMenu Width="700" Height="500" />
+                        </CUC:AutoComplete.ContextMenu>
+                    </CUC:AutoComplete>
+                    <Button
+                        x:Name="btnFindUser"
+                        Width="80"
+                        Height="24"
+                        Margin="5,0,0,0"
+                        VerticalAlignment="Center"
+                        Click="btnFindUser_Click"
+                        Content="নির্বাচন কর"
+                        FontWeight="Bold"
+                        Style="{StaticResource StdBtnStyle01}" />
+                </StackPanel>
+
+            </StackPanel>
+            <StackPanel x:Name="stkpLevelWiseReport">
+                <DataGrid
+                    x:Name="dgvSurveySum1"
+                    Width="1300"
+                    MinHeight="100"
+                    MaxHeight="450"
+                    AlternatingRowBackground="#DAF9EA"
+                    AlternationCount="2"
+                    AutoGenerateColumns="False"
+                    CanUserAddRows="False"
+                    CanUserDeleteRows="False"
+                    FontFamily="NikoshBAN"
+                    GridLinesVisibility="Vertical"
+                    HeadersVisibility="Column"
+                    HorizontalGridLinesBrush="DarkGray"
+                    HorizontalScrollBarVisibility="Auto"
+                    VerticalGridLinesBrush="#00B24F"
+                    VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Resources>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="Background" Value="#FFF5EDEB" />
+                            <Setter Property="Foreground" Value="Black" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                            <Setter Property="FontSize" Value="14" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Setter Property="BorderBrush" Value="Black" />
+                            <Setter Property="Height" Value="25" />
+                        </Style>
+                        <Style TargetType="{x:Type DataGridCell}">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="Bisque" />
+                                    <Setter Property="Foreground" Value="Black" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                        <Style TargetType="{x:Type DataGridRow}">
+                            <Setter Property="MinHeight" Value="30" />
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="40">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="35"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Text="ক্রমিক"
+                                        TextAlignment="Right" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Label
+                                        Margin="0,0,2,0"
+                                        Padding="0,3,2,0"
+                                        HorizontalContentAlignment="Right"
+                                        Content="{Binding Path=slnum}"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="80"
+                                        VerticalAlignment="Top"
+                                        Text="জোনের নাম"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding comcod}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="80">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="70"
+                                        VerticalAlignment="Top"
+                                        Text="এলাকার কোড"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding unitcod}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock VerticalAlignment="Top" Text="জেলার নাম / সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="5,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding zilanam}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="110">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock VerticalAlignment="Top" Text="উপজেলার নাম / সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="5,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding upzilanam}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock VerticalAlignment="Top" Text="মৌজার নাম / সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="5,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding mouzanam}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="90"
+                                        VerticalAlignment="Top"
+                                        Text="মোট খতিয়ান সংখ্যা"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding nokht}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="70">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="60"
+                                        VerticalAlignment="Top"
+                                        Text="বুঝারত স্তর"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status01, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="70">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="60"
+                                        VerticalAlignment="Top"
+                                        Text="তসদিক স্তর"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status02, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="85"
+                                        VerticalAlignment="Top"
+                                        Text="খসড়া প্রকাশনা স্তর"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status03, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="90"
+                                        VerticalAlignment="Top"
+                                        Text="খসড়া প্রঃ সম্পাদিত"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status04, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="70">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="60"
+                                        VerticalAlignment="Top"
+                                        Text="আপত্তি স্তর"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status05, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="70">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="60"
+                                        VerticalAlignment="Top"
+                                        Text="আপিল স্তর"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status06, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="85"
+                                        VerticalAlignment="Top"
+                                        Text="চূড়ান্ত প্রকাশনা স্তর"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status07, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="85"
+                                        VerticalAlignment="Top"
+                                        Text="চূড়ান্ত প্রঃ সম্পাদিত"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding status08, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="85"
+                                        VerticalAlignment="Top"
+                                        Text="হস্তান্তরযোগ্য"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding rdhorcnt, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="85"
+                                        VerticalAlignment="Top"
+                                        Text="হস্তান্তরিত"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding hordcnt, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Label
+                    FontFamily="NikoshBAN"
+                    FontWeight="Bold"
+                    Foreground="#790000">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="180"
+                            Text="সর্বমোট : "
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotZila"
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="- টি জেলা" />
+                        <TextBlock
+                            x:Name="txtbTotUpZila"
+                            Width="110"
+                            Text="- টি উপজেলা/থানা" />
+                        <TextBlock
+                            x:Name="txtbTotMouza"
+                            Width="100"
+                            Text="- টি মৌজা" />
+                        <TextBlock
+                            x:Name="txtbTotKhat"
+                            Width="80"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus01"
+                            Width="70"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus02"
+                            Width="70"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus03"
+                            Width="90"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus04"
+                            Width="100"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus05"
+                            Width="70"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus06"
+                            Width="70"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus07"
+                            Width="90"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus08"
+                            Width="90"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus10"
+                            Width="60"
+                            Text=""
+                            TextAlignment="Right" />
+                        <TextBlock
+                            x:Name="txtbTotStatus11"
+                            Width="60"
+                            Text=""
+                            TextAlignment="Right" />
+                    </StackPanel>
+                </Label>
+            </StackPanel>
+            <StackPanel x:Name="stkpUserWiseReport">
+                <DataGrid
+                    x:Name="dgvSurveyUserSum1"
+                    Width="1300"
+                    MinHeight="100"
+                    MaxHeight="450"
+                    AlternatingRowBackground="#DAF9EA"
+                    AlternationCount="2"
+                    AutoGenerateColumns="False"
+                    CanUserAddRows="False"
+                    CanUserDeleteRows="False"
+                    FontFamily="NikoshBAN"
+                    GridLinesVisibility="Vertical"
+                    HeadersVisibility="Column"
+                    HorizontalGridLinesBrush="DarkGray"
+                    HorizontalScrollBarVisibility="Hidden"
+                    VerticalGridLinesBrush="#00B24F"
+                    VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Resources>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="Background" Value="#FFF5EDEB" />
+                            <Setter Property="Foreground" Value="Black" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                            <Setter Property="FontSize" Value="14" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Setter Property="BorderBrush" Value="Black" />
+                            <Setter Property="Height" Value="25" />
+                        </Style>
+                        <Style TargetType="{x:Type DataGridCell}">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="Bisque" />
+                                    <Setter Property="Foreground" Value="Black" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                        <Style TargetType="{x:Type DataGridRow}">
+                            <Setter Property="MinHeight" Value="30" />
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="40">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="35"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Text="ক্রমিক"
+                                        TextAlignment="Right" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Label
+                                        Margin="0,0,2,0"
+                                        Padding="0,3,2,0"
+                                        HorizontalContentAlignment="Right"
+                                        Content="{Binding Path=slnum}"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="80"
+                                        VerticalAlignment="Top"
+                                        Text="ইউজার আইডি"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding usrid}"
+                                        ToolTip="{Binding usrid}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="250">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="150"
+                                        VerticalAlignment="Top"
+                                        Text="ইউজারের নাম"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding usrnam}"
+                                        ToolTip="{Binding usrnam}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="80"
+                                        VerticalAlignment="Top"
+                                        Text="জোনের নাম"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding comcod}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="80">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="70"
+                                        VerticalAlignment="Top"
+                                        Text="এলাকার কোড"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding unitcod}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock VerticalAlignment="Top" Text="জেলার নাম / সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="5,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding zilanam}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="110">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock VerticalAlignment="Top" Text="উপজেলার নাম / সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="5,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding upzilanam}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock VerticalAlignment="Top" Text="মৌজার নাম / সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="5,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding mouzanam}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="80">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="80"
+                                        VerticalAlignment="Top"
+                                        Text="মৌজায় সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding mouzakht, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="90"
+                                        VerticalAlignment="Top"
+                                        Text="উপজেলায় সংখ্যা" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding upzilakht, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="90"
+                                        VerticalAlignment="Top"
+                                        Text="জেলায় সংখ্যা"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding zilakht, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <ItemContainerTemplate>
+                                    <TextBlock
+                                        Width="85"
+                                        VerticalAlignment="Top"
+                                        Text="জোনে সংখ্যা"
+                                        TextAlignment="Center" />
+                                </ItemContainerTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,5,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontWeight="{Binding zilacod}"
+                                        Foreground="{Binding upzilacod}"
+                                        Text="{Binding zonekht, StringFormat='##0;(##0); '}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Label
+                    FontFamily="NikoshBAN"
+                    FontWeight="Bold"
+                    Foreground="#790000">
+                    <!--<StackPanel Orientation="Horizontal">
+                    <TextBlock Text="সর্বমোট : " TextAlignment="Right"  Width="200"/>
+                    <TextBlock x:Name="txtbTotZila" Text="- টি জেলা" Width="100" Margin="10,0,0,0"/>
+                    <TextBlock x:Name="txtbTotUpZila" Text="- টি উপজেলা/থানা" Width="110"/>
+                    <TextBlock x:Name="txtbTotMouza" Text="- টি মৌজা" Width="100"/>
+                    <TextBlock x:Name="txtbTotKhat" Text="" TextAlignment="Right"  Width="90"/>
+                    <TextBlock x:Name="txtbTotStatus01" Text="" TextAlignment="Right"  Width="70"/>
+                    <TextBlock x:Name="txtbTotStatus02" Text="" TextAlignment="Right"  Width="70"/>
+                    <TextBlock x:Name="txtbTotStatus03" Text="" TextAlignment="Right"  Width="90"/>
+                    <TextBlock x:Name="txtbTotStatus04" Text="" TextAlignment="Right"  Width="100"/>
+                    <TextBlock x:Name="txtbTotStatus05" Text="" TextAlignment="Right"  Width="70"/>
+                    <TextBlock x:Name="txtbTotStatus06"  Text="" TextAlignment="Right"  Width="70"/>
+                    <TextBlock x:Name="txtbTotStatus07"  Text="" TextAlignment="Right"  Width="90"/>
+                    <TextBlock x:Name="txtbTotStatus08"  Text="" TextAlignment="Right"  Width="90"/>
+                </StackPanel>-->
+                </Label>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

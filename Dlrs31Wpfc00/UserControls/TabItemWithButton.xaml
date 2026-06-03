@@ -1,0 +1,33 @@
+﻿<TabItem
+    x:Class="Dlrs31Wpfc00.UserControls.TabItemWithButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="180"
+    Padding="0,0,0,0"
+    Initialized="TabItem_Initialized"
+    Loaded="TabItem_Loaded"
+    Style="{StaticResource StdTabItemStyle02}">
+    <TabItem.Header>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock
+                x:Name="txtb1"
+                Width="160"
+                FontWeight="Bold"
+                TextAlignment="Center" />
+            <Button
+                x:Name="btn1"
+                Width="14"
+                Height="13"
+                Padding="0,0,0,0"
+                x:FieldModifier="public"
+                Background="Transparent"
+                BorderThickness="0,0,0,0"
+                Content="x"
+                Cursor="Hand"
+                ToolTip="প্যানেলটি বন্ধ করার জন্য এখানে ডবল ক্লিক করুন" />
+        </StackPanel>
+    </TabItem.Header>
+    <StackPanel x:Name="stkp1" />
+</TabItem>

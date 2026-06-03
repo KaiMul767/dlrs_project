@@ -1,0 +1,1059 @@
+﻿@* Map_Search.cshtml *@
+@{
+    ViewBag.Title = "ম্যাপ অনুসন্ধান ";
+}
+
+
+
+@section Styles {
+<style type="text/css">
+    .dag-label span {
+    color: black;
+    font-weight: bold;
+    text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white, 1px 1px 0 white;
+    padding: 2px 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+    }
+
+    body {
+    overflow-x: clip;
+    }
+
+
+
+    .select2-container, .selection {
+    width: 100% !important;
+    }
+
+    .custom-label {
+    white-space: nowrap;
+    }
+
+    .ol-popup {
+    position: absolute;
+    background-color: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    bottom: 12px;
+    left: -50px;
+    min-width: 200px;
+    display: none;
+    }
+
+    .ol-popup-closer {
+    text-decoration: none;
+    position: absolute;
+    top: 2px;
+    right: 8px;
+    }
+
+    .highlight {
+    fill: #00FFFF;
+    stroke: #0000FF;
+    stroke-width: 2;
+    }
+
+    .label-overlay {
+    position: absolute;
+    padding: 1px;
+    font-size: 11px;
+    }
+
+    table {
+    border: 1px double lightgray !important;
+    }
+
+    table tr td {
+    color: #000000 !important;
+    font-weight: 400;
+    border: 1px thick white !important;
+    }
+
+    .for_form {
+    position: absolute;
+    margin: 10% 0 0 0;
+    transition: 0.3s ease-in-out;
+    }
+
+    .for_form .card {
+    padding-left: 4px;
+    width: 240px;
+    transition: 0.3s ease-in-out;
+    }
+
+    .for_form .card-body {
+    position: absolute;
+    z-index: 1000;
+    background: #ffffffd6;
+    border: 1px solid #ababab;
+    border-radius: 5px;
+    top: 36px;
+    }
+
+    .for_form .select2 {
+    width: 181.625px;
+    }
+
+    .for_icon {
+    z-index: 401;
+    transition: 0.3s ease-in-out;
+    }
+
+    .for_icon .fa-caret-square-left {
+    font-size: 20px;
+    padding: 6px;
+    background: #ffffffd6;
+    border-radius: 0 5px 5px 0px;
+    color: #787878;
+    cursor: pointer;
+    margin: 38px 0 0 40px;
+    }
+
+    .for_show_form {
+    display: none;
+    z-index: 401;
+    position: absolute;
+    margin: 12px 0 0 21px;
+    cursor: pointer;
+    background: #090654;
+    vertical-align: middle;
+    padding: 10px 30px 10px 10px;
+    border-radius: 2px;
+    transition: 0.3s ease-in-out;
+    opacity: 0.8;
+    }
+
+    .for_show_form small {
+    font-size: 100%;
+    font-weight: 700;
+    }
+
+    .for_show_form .fa-caret-square-right {
+    color: white;
+    }
+
+    .for_map {
+    position: relative;
+    margin-bottom: 65px;
+    }
+
+    strong.for_icon {
+    position: relative;
+    }
+
+    strong.for_icon::after {
+    position: absolute;
+    content: "\f152";
+    height: 26px;
+    width: 22px;
+    right: -30px;
+    top: -1px;
+    color: white;
+    font-family: "Font Awesome 5 Free";
+    }
+
+    #map {
+    width: 100%;
+    height: 100%;
+    }
+
+    .polygon-label span {
+    background: white;
+    padding: 2px 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+    }
+
+    .info {
+    background: white;
+    padding: 5px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    font-size: 14px;
+    }
+
+    .pano-canvas {
+    position: absolute !important;
+    width: 25%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: unset !important;
+    margin: 0;
+    padding: 0;
+    z-index: 1000;
+    display: none;
+    filter: invert(1);
+    }
+
+    .gm-compass {
+    filter: invert(1);
+    }
+
+    .pano-canvas > div:nth-of-type(2) {
+    display: none;
+    }
+
+    .SLHIdE-sv-links-control {
+    filter: invert(1);
+    }
+
+    .legend {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    line-height: 1.5;
+    font-size: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+    }
+
+    .switch {
+    position: absolute;
+    bottom: 70px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input {
+    display: none;
+    }
+
+    .slider {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    }
+
+    .slider::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked + .slider {
+    background: #4caf50;
+    }
+
+    input:checked + .slider::before {
+    transform: translateX(20px);
+    }
+
+    .leaflet-pegman-v3-default .pegman-control {
+    width: 40px;
+    height: 45px !important;
+    }
+
+    .leaflet-container a {
+    color: #e1a822 !important;
+    font-size: 12px !important;
+    font-weight: bold !important;}
+
+    .mobile-form {
+    display: none !important;
+    }
+
+    .for_map_form {
+    display: block;
+    padding-inline: 1.25rem !important;
+    padding: 0px;
+    }
+
+    #featureModal {
+    z-index: 100000;
+    }
+
+    @@media (max-width: 768px) {
+    .pano-canvas {
+    width: 75% !important;
+    }
+
+    .mobile-form {
+    display: flex !important;
+    justify-content: center;
+    }
+
+
+
+    #map {
+    height: 450px !important;
+    }
+    }
+
+    .dag-label {
+    pointer-events: none;
+    }
+
+    .gm-iv-address-description {
+    min-width: 180px !important;
+    }
+
+    .gm-iv-profile-link {
+    padding-right: 90px !important;
+    }
+
+    .gm-iv-address {
+    width: 120% !important;
+    }
+
+    .adminmodal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+    }
+
+    .adminmodal-content {
+    background: white;
+    padding: 10px 10px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .adminmodal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+
+       
+
+
+    .adminclose {
+    font-size: 24px;
+    cursor: pointer;
+    color: #4f985f;
+    }
+
+    .adminmodal-body {
+    margin-top: 15px;
+    padding: 0px 68px 49px;
+    }
+
+    #adminLoginForm > input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    }
+
+    .adminbutton {
+    width: 100%;
+    padding: 10px;
+    background: #4f985f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    }
+
+    .adminbutton:hover {
+    background: #1a4d05bd;
+    }
+    /* Form for Mobile */
+    @@media (max-width: 773px) {
+    .for_map_form .form-row.d-flex > div.mb-2[class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-basis: 100% !important;
+    }
+
+    .for_map_form .form-row.d-flex > div.mb-2[class*="col-"] .select2-container {
+    width: 100% !important;
+    }
+
+    .for_map_form .form-row.d-flex > div.mb-2[class*="col-"] label {
+    display: block;
+    margin-bottom: 0.25rem;
+    }
+    }
+
+    li {
+    margin: 0px 8px;
+    }
+
+    .intersection-point {
+    stroke: #000;
+    stroke-width: 0.5;
+    fill: #e11d48;
+    fill-opacity: 0.9;
+    pointer-events: none;
+    }
+
+    .notification {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    z-index: 2000;
+    transition: top 0.5s ease;
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    transition: top 0.5s ease, opacity 0.5s ease;
+    }
+
+    .notification.show {
+    top: 20px;
+    opacity: 1;
+    }
+
+
+
+    .attribute-editor label {
+    font-size: 0.9em;
+    display: block;
+    margin-bottom: 3px;
+    font-weight: bold;
+    }
+
+    .attribute-editor input[type="text"] {
+    width: calc(100% - 10px);
+    padding: 4px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    }
+
+    .attribute-editor button {
+    padding: 5px 10px;
+    margin-right: 5px;
+    margin-top: 10px;
+    }
+
+    .attr-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    }
+
+    .attribute-editor {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    width: 90%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: hidden;
+    }
+
+    .attr-modal-header {
+    padding: 3px 15px;
+    background-color: #007bff;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom: 1px solid #dee2e6;
+    }
+
+    .attr-modal-title {
+    margin: 0;
+    font-size: 1.25em;
+    font-weight: 600;
+    }
+
+    .attr-modal-close-btn {
+    color: white;
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 0.5rem;
+    line-height: 1;
+    opacity: 0.8;
+    transition: opacity 0.15s ease-in-out;
+    }
+
+    .attr-modal-close-btn:hover {
+    opacity: 1;
+    }
+
+    .attr-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex-grow: 1;
+    background-color: #f8f9fa;
+    }
+
+    .attr-modal-body .form-group {
+    margin-bottom: 1rem;
+    }
+
+    .attr-modal-body label {
+    font-weight: 500;
+    font-size: 0.9em;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #495057;
+    }
+
+    .attr-modal-body input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    font-size: 0.95em;
+    line-height: 1.5;
+    background-color: #fff;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    .attr-modal-body input[type="text"]:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .attr-modal-footer {
+    padding: 16px 24px;
+    background-color: #ffffff;
+    text-align: right;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top: 1px solid #e9ecef;
+    }
+
+    .edit-attributes-button.edit-active,
+    .edit-plot-button.edit-active {
+    background-color: #c8f7c8 !important;
+    border: 1px solid green;
+    }
+
+    .leaflet-control a.leaflet-disabled {
+    cursor: not-allowed;
+    background-color: #f4f4f4 !important;
+    color: #bbb !important;
+    }
+
+    .leaflet-control a.leaflet-disabled:hover {
+    background-color: #f4f4f4 !important;
+    color: #bbb !important;
+    }
+
+    #map.attribute-editing-active .clear-intersections-button {
+    display: none !important;
+    }
+
+    #map.plot-editing-active {
+    /* Cursor handled by Geoman itself */
+    }
+
+    #map.attribute-editing-active {
+    cursor: help;
+    }
+
+    .edit-plot-button .fa-draw-polygon {
+    font-size: 1.2em;
+    }
+
+    .custom-modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1050;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    }
+
+    .custom-modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 450px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    }
+
+    .custom-modal-header {
+    padding: 10px 16px;
+    background-color: #5cb85c;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    }
+
+    .custom-modal-title {
+    margin: 0;
+    font-size: 1.25em;
+    }
+
+    .custom-modal-close {
+    color: white;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 5px;
+    }
+
+    .custom-modal-close:hover,
+    .custom-modal-close:focus {
+    color: #eee;
+    text-decoration: none;
+    }
+
+    .custom-modal-body {
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+
+    .custom-modal-body .form-group {
+    display: flex;
+    flex-direction: column;
+    }
+
+    .custom-modal-body label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+    }
+
+    .custom-modal-body input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: calc(100% - 18px);
+    }
+
+    .custom-modal-body input[readonly] {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+    }
+
+
+    .custom-modal-footer {
+    padding: 10px 16px;
+    background-color: #f9f9f9;
+    text-align: right;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+    border-top: 1px solid #eee;
+    }
+
+    .custom-modal-btn {
+    padding: 8px 15px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.95em;
+    margin-left: 8px;
+    }
+
+    .custom-modal-btn-primary {
+    background-color: #5cb85c;
+    color: white;
+    border-color: #4cae4c;
+    }
+
+    .custom-modal-btn-primary:hover {
+    background-color: #4cae4c;
+    }
+
+    .custom-modal-btn-secondary {
+    background-color: #ccc;
+    color: #333;
+    border-color: #adadad;
+    }
+
+    .custom-modal-btn-secondary:hover {
+    background-color: #bbb;
+    }
+
+    .modal-error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+    }
+
+    /* --- PRINT STYLES --- */
+    @@media print {
+    @@page {
+    size: landscape;
+    margin: 0.5cm;
+    }
+
+    html, body {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    }
+
+    body * {
+    visibility: hidden !important;
+    }
+
+    body,
+    .for_map,
+    .for_map > .col-md-12,
+    .for_map > .col-md-12 > .card,
+    .for_map > .col-md-12 > .card > .card-body,
+    #map,
+    #map * {
+    visibility: visible !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    }
+
+    .for_map,
+    .for_map > .col-md-12,
+    .for_map > .col-md-12 > .card,
+    .for_map > .col-md-12 > .card > .card-body {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+    position: static !important;
+    }
+
+    #map {
+    position: fixed !important;
+    left: 1vw !important;
+    top: 1vh !important;
+    width: 98vw !important;
+    height: 98vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+    overflow: hidden !important;
+    z-index: 9999 !important;
+    background-color: white !important;
+    }
+
+     #map .leaflet-pane,
+    #map .leaflet-tile-pane,
+    #map .leaflet-tile-container,
+    #map .leaflet-tile,
+    #map img.leaflet-tile,
+    #map svg.leaflet-zoom-animated,
+    #map .leaflet-marker-icon,
+    #map .leaflet-popup-pane,
+    #map .leaflet-tooltip-pane {
+    visibility: visible !important;
+    display: revert !important;
+    }
+
+    #map img.leaflet-tile {
+    opacity: 1 !important;
+    }
+    }
+</style>
+}
+<div id="cover-spin">
+    <img src="~/assets/image/loading3.gif" class="img-fluid loading-img" alt="Alternate Text" />
+</div>
+<div id="prelaod" style="display:none;">
+    @Html.Partial("_Loader")
+</div>
+<link rel="stylesheet" href="~/css/rezwan.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<div id="popup" class="ol-popup">
+    <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+    <div id="popup-content"></div>
+</div>
+<div class="notification" id="notification"></div>
+<div id="attribute-editor-container"></div>
+<div class="row d-flex justify-content-end">
+
+    @{
+        var isLoggedInStr = Context.Session.GetString("isLoggedIn");
+        bool isLoggedIn = !string.IsNullOrEmpty(isLoggedInStr) && isLoggedInStr == "true";
+    }
+
+
+    <div class="col-auto">
+        <a href="#" id="openModal" style="margin-left: 19px; display: @(isLoggedIn ? "none" : "inline");">
+            <i class="fa-solid fa-user"></i> &nbsp; ম্যাপ ও দাগের তথ্য পরিবর্তন
+        </a>
+
+        <a href="#" id="logOut" style="margin-left: 19px; display: @(isLoggedIn ? "inline" : "none");">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; লগ আউট
+        </a>
+    </div>
+
+    <div class="adminmodal modal" id="loginModal">
+        <div class="adminmodal-content modal-content">
+            <span class="adminclose close text-end" id="closeModal">×</span>
+            <div class="adminmodal-header modal-header">
+                <h2 style="text-align:center; font-family:Kalpurush; margin:0 auto;">অ্যাডমিন লগইন প্যানেল</h2>
+            </div>
+            <div class="adminmodal-body modal-body">
+                <p id="loginError" style="color:red; font-family:Kalpurush;font-size:18px;"></p>
+                <form id="adminLoginForm">
+                    <input name="usrname" type="text" placeholder="Username" required>
+                    <input name="usrpwd" type="password" placeholder="Password" required>
+                    <select id="zoneSelectMouza" name="usrcomcode">
+                        <option value="" selected disabled>--জোন--</option>
+                    </select>
+                    <button class="adminbutton" style="width:60%;margin-top:10px; font-family:Kalpurush;" type="submit">লগইন</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</div> 
+<div class="row for_map" style="font-family: Kalpurush;margin-bottom:65px; ">
+    <div class="card-body for_map_form" style=" padding-inline: 1.25rem !important; padding:0px;">
+        <form action="" method="post" onsubmit="return false">
+            <div class="form-row d-flex flex-wrap justify-content-start align-items-center">
+                <div class="col-1 col-md-2 mb-2">
+                    <label style="font-size:13px">বিভাগ:</label>
+                    <select class="select2-single form-control form-control-sm" name="divitionselect" id="divitionselect">
+                        <option value="" selected disabled></option>
+                    </select>
+                </div>
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="districtSelect" style="font-size:13px">জেলা</label>
+                    <select class="select2-single form-control form-control-sm" name="districtSelect" id="districtSelect">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="JORIPSELECT" style="font-size:13px">জরিপ</label>
+                    <select class="select2-single form-control form-control-sm" name="jorip1" id="jorip1">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="mapThanaSelect" style="font-size:13px">উপজেলা/থানা</label>
+                    <select class="select2-single form-control form-control-sm" name="mapThanaSelect" id="mapThanaSelect">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="mapMouzaSelect" style="font-size:13px">মৌজা</label>
+                    <select class="select2-single form-control form-control-sm" name="MouzaSelect" id="MouzaSelect">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+                <div class="col-1 mb-2">
+                    <label for="mapSheetNo" style="font-size:13px">শিট নং</label>
+                    <select class="select2-single form-control form-control-sm" name="mapSheetNo" id="mapSheetNo">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+                <div class="col-1 mb-2">
+                    <label for="mapDagNo01" style="font-size:13px">দাগ নং</label>
+                    <select class="select2-single form-control form-control-sm" name="" id="mapDagNo">
+                        <option value="default" selected>নির্বাচন করুন </option>
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-12">
+        <div class="card" style="position: relative;">
+            <div class="card-body">
+                <div id="map" style="width: 100%; height: 800px; position: relative;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<br />
+<!-- Modal for Plot/Khatian Details -->
+<div class="modal fade" id="featureModal" tabindex="-1" role="dialog" aria-labelledby="featureModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="min-width:40%;">
+        <div class="modal-content" style="font-size:11px;">
+            <div class="modal-header d-flex justify-content-between">
+                <h5 class="modal-title" id="featureModalLabel">
+                    প্লট/দাগ নাম্বার <span id="featureDetails"></span> তথ্য বিবরণঃ
+                </h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"
+                        style="background: #300202; color: white; font-weight: bolder; font-size: larger; border-radius:50%;">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Message Area -->
+                <div id="modalmsg" class="alert alert-warning text-center" style="display:none;
+                     font-size: 18px; font-family: NikoshBAN; font-weight: bolder;
+                     background-color: #630505d9; color: white; border: 2px solid transparent;
+                     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);">
+                </div>
+
+                <!-- Plot Details -->
+                <h5 style="color:#ff9900; margin-bottom:10px;">ভূমি তথ্য বিবরণঃ</h5>
+                <table class="table table-bordered fs-5">
+                    <tbody>
+                        <tr>
+                            <td>প্লট/দাগ নাম্বার</td>
+                            <td><span id="p_dag_no"></span></td>
+                        </tr>
+                        <tr>
+                            <td>সার্ভের ধরণ</td>
+                            <td>বিডিএস</td>
+                        </tr>
+                        <tr>
+                            <td>মৌজা</td>
+                            <td><span id="mouza_des"></span></td>
+                        </tr>
+                        <tr>
+                            <td>মোট জমি</td>
+                            <td><span id="dag_area"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Khatian Table -->
+                <h5 style="margin-bottom:10px;color:#ff9900;">খতিয়ানের তথ্যঃ</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped fs-5">
+                        <thead>
+                            <tr>
+                                <th class="text-center">খতিয়ান নং</th>
+                                <th class="text-center">মালিকের নাম</th>
+                                <th class="text-center">চলমান স্তর</th>
+                            </tr>
+                        </thead>
+                        <tbody id="khatInfoTbl">
+                            <!-- Dynamic rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Radius Input Modal -->
+<div id="radiusModal" class="custom-modal-overlay">
+    <div class="custom-modal-content">
+        <div class="custom-modal-header">
+            <h4 class="custom-modal-title">Set Circle Radius</h4>
+            <button type="button" class="custom-modal-close" id="closeRadiusModalBtn">×</button>
+        </div>
+        <div class="custom-modal-body">
+            <div class="form-group">
+                <label for="modal-input-feet">Feet:</label>
+                <input id="modal-input-feet" type="number" placeholder="e.g., 10">
+            </div>
+            <div class="form-group">
+                <label for="modal-input-inches">Inches:</label>
+                <input id="modal-input-inches" type="number" placeholder="e.g., 6" min="0" max="11">
+            </div>
+            <hr>
+            <div class="form-group">
+                <label for="modal-output-meters">Radius in Meters:</label>
+                <input id="modal-output-meters" type="number" placeholder="Calculated meters" readonly>
+            </div>
+            <div id="modal-validation-error" class="modal-error-message" style="display:none;"></div>
+        </div>
+        <div class="custom-modal-footer">
+            <button type="button" class="custom-modal-btn custom-modal-btn-secondary" id="cancelRadiusModalBtn">Cancel</button>
+            <button type="button" class="custom-modal-btn custom-modal-btn-primary" id="confirmRadiusModalBtn">Draw Circle</button>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery -->
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+@section Scripts {
+    <script>
+        var isLoggedIn = @(isLoggedIn.ToString().ToLower());
+    </script>
+    <script src="~/js/MapSearch.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+}

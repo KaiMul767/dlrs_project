@@ -1,0 +1,2027 @@
+﻿@{
+    ViewBag.Title = "ম্যাপ অনুসন্ধান ";
+}
+
+@section Styles {
+
+    <style type="text/css">
+        .dag-label span {
+            color: black;
+            font-weight: bold;
+            text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white, 1px 1px 0 white;
+            padding: 2px 4px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+
+        body {
+            overflow-x: clip;
+        }
+
+        .container-fluid {
+            width: 98%;
+            background: #ffffff;
+            margin-bottom: 10px
+            /* height: 100vh;*/
+        }
+
+        .select2-container, .selection {
+            width: 100% !important;
+        }
+
+        .custom-label {
+            white-space: nowrap; /* Prevent text from wrapping */
+        }
+        /* ol styles */
+        /* Popup styling */
+        .ol-popup {
+            position: absolute;
+            background-color: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            bottom: 12px;
+            left: -50px;
+            min-width: 200px;
+            display: none;
+        }
+
+        /* Popup closer button */
+        .ol-popup-closer {
+            text-decoration: none;
+            position: absolute;
+            top: 2px;
+            right: 8px;
+        }
+        /* Style for highlighted features */
+        .highlight {
+            fill: #00FFFF; /* Cyan fill color */
+            stroke: #0000FF; /* Blue border color */
+            stroke-width: 2; /* Border width */
+        }
+
+        .label-overlay {
+            position: absolute;
+            /* background-color: white;
+                border: 1px solid #ccc;*/
+            padding: 1px;
+            font-size: 11px;
+        }
+
+
+        table {
+            border: 1px double lightgray !important;
+        }
+
+            table tr td {
+                color: #000000 !important;
+                font-weight: 400;
+                border: 1px thick white !important;
+            }
+
+        /* Start for form*/
+        .for_form {
+            position: absolute;
+            margin: 10% 0 0 0;
+            transition: 0.3s ease-in-out;
+        }
+
+            .for_form .card {
+                padding-left: 4px;
+                width: 240px;
+                transition: 0.3s ease-in-out;
+            }
+
+            .for_form .card-body {
+                position: absolute;
+                z-index: 1000;
+                background: #ffffffd6;
+                border: 1px solid #ababab;
+                border-radius: 5px;
+                top: 36px;
+            }
+
+            .for_form .select2 {
+                width: 181.625px;
+            }
+
+        .for_icon {
+            z-index: 401;
+            transition: 0.3s ease-in-out;
+        }
+
+            .for_icon .fa-caret-square-left {
+                font-size: 20px;
+                padding: 6px;
+                background: #ffffffd6;
+                border-radius: 0 5px 5px 0px;
+                color: #787878;
+                cursor: pointer;
+                margin: 38px 0 0 40px;
+            }
+
+
+        .for_show_form {
+            display: none;
+            z-index: 401;
+            position: absolute;
+            margin: 12px 0 0 21px;
+            cursor: pointer;
+            background: #090654;
+            vertical-align: middle;
+            padding: 10px 30px 10px 10px;
+            border-radius: 2px;
+            transition: 0.3s ease-in-out;
+            opacity: 0.8;
+        }
+
+            .for_show_form small {
+                font-size: 100%;
+                font-weight: 700;
+            }
+
+            .for_show_form .fa-caret-square-right {
+                color: white;
+            }
+
+        .for_map {
+            position: relative;
+            margin-bottom: 65px;
+        }
+
+        strong.for_icon {
+            position: relative;
+        }
+
+            strong.for_icon::after {
+                position: absolute;
+                content: "\f152";
+                height: 26px;
+                width: 22px;
+                right: -30px;
+                top: -1px;
+                color: white;
+                font-family: "Font Awesome 5 Free";
+            }
+
+        /* End for form*/
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        .leaflet-control-streetview {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .leaflet-control-streetview-active {
+            background: #0078ff;
+            color: white;
+            border-color: #0056c0;
+        }
+
+        .leaflet-control-streetview img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .polygon-label span {
+            background: white;
+            padding: 2px 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .info {
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+        }
+
+        .pano-canvas {
+            position: absolute !important;
+            width: 25%;
+            height: 100%;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: unset !important;
+            margin: 0;
+            padding: 0;
+            z-index: 1000;
+            display: none;
+            filter: invert(1);
+        }
+
+        .gm-compass {
+            filter: invert(1);
+        }
+
+        .pano-canvas > div:nth-of-type(2) {
+            display: none;
+        }
+
+        .SLHIdE-sv-links-control {
+            filter: invert(1);
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            line-height: 1.5;
+            font-size: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: none; /* Hide legend by default */
+            z-index: 1000; /* Ensure legend is always on top */
+        }
+
+        .switch {
+            position: absolute;
+            bottom: 70px;
+            right: 10px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+
+            .switch input {
+                display: none;
+            }
+
+        .slider {
+            position: relative;
+            width: 40px;
+            height: 20px;
+            background: #ccc;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+            .slider::before {
+                content: '';
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: 16px;
+                height: 16px;
+                background: white;
+                border-radius: 50%;
+                transition: transform 0.3s ease;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            }
+
+        input:checked + .slider {
+            background: #4caf50;
+        }
+
+            input:checked + .slider::before {
+                transform: translateX(20px);
+            }
+
+        .leaflet-pegman-v3-default .pegman-control {
+            width: 40px;
+            height: 45px !important;
+        }
+
+        .leaflet-container a {
+            color: #e1a822 !important;
+            font-size: 12px !important;
+            font-weight: bold !important;
+        }
+
+
+        /* this css for mobile-form */
+        .mobile-form {
+            display: none;
+        }
+
+        #featureModal {
+            z-index: 100000;
+        }
+
+        .leaflet-top {
+            display: flex !important;
+        }
+
+        .leaflet-right {
+            flex-direction: column-reverse !important;
+        }
+
+        @@media (max-width: 768px) {
+            .pano-canvas {
+                width: 65% !important;
+            }
+
+            .mobile-form {
+                display: flex;
+                justify-content: center;
+            }
+
+            .for_form {
+                display: none;
+            }
+
+            #map {
+                height: 450px !important;
+            }
+        }
+
+        .dag-label {
+            pointer-events: none;
+        }
+
+        .gm-iv-address-description {
+            min-width: 180px !important;
+        }
+
+        .gm-iv-profile-link {
+            padding-right: 90px !important;
+        }
+
+        .gm-iv-address {
+            width: 120% !important;
+        }
+
+
+        /*style for admin modal*/
+        .adminmodal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .adminmodal-content {
+            background: white;
+            padding: 10px 10px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .adminmodal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .adminclose {
+            font-size: 24px;
+            cursor: pointer;
+            color: #4f985f;
+        }
+
+        .adminmodal-body {
+            margin-top: 15px;
+            padding: 0px 68px 49px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .adminbutton {
+            width: 100%;
+            padding: 10px;
+            background: #4f985f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+            .adminbutton:hover {
+                background: #1a4d05bd;
+            }
+        /*style End for admin modal*/
+        @@media (max-width: 767.98px) {
+            .for_map_form {
+                display: none !important;
+            }
+        }
+
+        li {
+            margin: 0px 8px; /*for map selecting blinking issue*/
+        }
+
+        .leaflet-control-layers {
+            width: 40px !important;
+            position: absolute !important;
+            left: 87px !important;
+            top: -63px !important;
+        }
+
+            .leaflet-control-layers:hover {
+                width: 100px !important;
+            }
+    </style>
+}
+
+<div id="cover-spin">
+    @*@<span class="sr-only">Loading...</span>*@
+    <img src="~/assets/image/loading3.gif" class="img-fluid loading-img" alt="Alternate Text" />
+</div>
+
+<div id="prelaod" style="display:none;">
+    @Html.Partial("_Loader")
+</div>
+
+<link rel="stylesheet" href="~/Scripts/rezwan.css">
+
+@*for mobile form*@
+<div class="row mobile-form">
+    <div class="col-12 inside_form">
+        <div class="card text-left">
+            <div class="card-body">
+                <form action="" , method="post" onsubmit="return false">
+                    <div class="form-row division">
+                        <div class="col-md-12 mb-2">
+                            <label style="font-size:13px">বিভাগ: </label>
+                            <select class="select2-single form-control form-control-sm" name="divitionselect" id="divitionselect">
+                                <option value="" selected disabled></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 mb-2">
+                            <label for="districtSelect" style="font-size:13px">জেলা</label>
+                            <select class="select2-single form-control form-control-sm" name="districtSelect" id="districtSelect">
+                                <option value="" selected disabled>নির্বাচন করুণ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 mb-2">
+                            <label for="JORIPSELECT" style="font-size:13px">জরিপ</label>
+                            <select class="select2-single form-control form-control-sm" name="jorip1" id="jorip1">
+                                <option value="" selected disabled>নির্বাচন করুণ</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <div class="form-row">
+                        <div class="col-md-12 mb-2">
+                            <label for="mapThanaSelect" style="font-size:13px">উপজেলা/থানা</label>
+                            <select class="select2-single form-control form-control-sm" name="mapThanaSelect" id="mapThanaSelect">
+                                <option value="" selected disabled>নির্বাচন করুণ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 mb-2">
+                            <label for="mapMouzaSelect" style="font-size:13px">মৌজা</label>
+                            <select class="select2-single form-control form-control-sm" name="MouzaSelect" id="MouzaSelect">
+                                <option value="" selected disabled>নির্বাচন করুণ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 mb-2">
+                            <label for="mapSheetNo" style="font-size:13px">শিট নং</label>
+                            <select class="select2-single form-control form-control-sm" name="mapSheetNo" id="mapSheetNo">
+                                <option value="" selected disabled>নির্বাচন করুণ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 mb-2">
+                            <label for="mapDagNo01" style="font-size:13px">দাগ নং</label>
+                            <select class="select2-single form-control form-control-sm" name="" id="mapDagNo">
+                                <option value="default" selected>Select</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row d-none">
+                        <div class="col-md-6">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="customRadioInline1" name="customRadioInline1" class="custom-control-input">
+                                <label class="custom-control-label" for="customRadioInline1">খতিয়ান নং অনুযায়ী </label>
+                            </div>
+
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="customRadioInline2" name="customRadioInline1" class="custom-control-input">
+                                <label class="custom-control-label" for="customRadioInline2">শীট নং অনুযায়ী </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@*end mobile form*@
+
+<!-- open layer codes -->
+<div id="popup" class="ol-popup">
+    <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+    <div id="popup-content"></div>
+</div>
+
+ 
+@* start admin panel modal *@
+
+<div class="row d-flex justify-content-end">
+    @*<div class="col-md-6"></div>*@
+    @{
+        //var isLoggedIn = HttpContext.Session.GetString("isLoggedIn") != null && Convert.ToBoolean(HttpContext.Session.GetString("isLoggedIn"));
+
+    }
+    @* <div class="col-auto"> *@
+
+    @*     <a href="#" id="openModal" style="margin-left: 19px; display: @(isLoggedIn ? "none" : "inline");"> *@
+    @*         <i class="fa-solid fa-user"></i> &nbsp; ম্যাপ ও দাগের তথ্য পরিবর্তন *@
+    @*     </a> *@
+
+    @*     <a href="#" id="logOut" style="margin-left: 19px; display: @(isLoggedIn ? "inline" : "none");"> *@
+    @*         <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; লগ আউট *@
+    @*     </a> *@
+    @* </div> *@
+
+
+    @* <script> *@
+    @*     document.addEventListener("DOMContentLoaded", function () { *@
+    @*         var isLoggedIn = @(isLoggedIn.ToString().ToLower()); *@
+    @*         document.getElementById("openModal").style.display = isLoggedIn ? "none" : "inline"; *@
+    @*         document.getElementById("logOut").style.display = isLoggedIn ? "inline" : "none"; *@
+    @*         if (!isLoggedIn) { *@
+    @*             //document.querySelector(".leaflet-control-layers").style.display = "none"; *@
+    @*             document.querySelector(".leaflet-pm-toolbar").style.display = "none"; *@
+    @*             document.querySelector(".leaflet-pm-edit").style.display = "none"; *@
+    @*             document.querySelector(".leaflet-pm-options").style.display = "none"; *@
+    @*         } *@
+    @*     }); *@
+
+
+
+    @* </script> *@
+
+    <div class="adminmodal modal" id="loginModal">
+        <div class="adminmodal-content modal-content">
+            <span class="adminclose close text-right" id="closeModal">&times;</span>
+            <div class="adminmodal-header modal-header">
+                <h2 style="text-align:center; font-family:Kalpurush; margin:0 auto;">অ্যাডমিন লগইন প্যানেল</h2>
+
+                @*<p class="form-txt-danger">@TempData["msg"] </p>*@
+
+            </div>
+            <div class="adminmodal-body modal-body">
+
+                <p id="loginError" style="color:red; font-family:Kalpurush;font-size:18px;"></p>
+                <form id="adminLoginForm">
+                    <input name="usrname" type="text" placeholder="Username" required>
+                    <input name="usrpwd" type="password" placeholder="Password" required>
+                    <select id="zoneSelectMouza" name="usrcomcode">
+                        <option value="" selected disabled>--জোন--</option>
+                    </select>
+                    <button class="adminbutton" style="width:60%;margin-top:10px; font-family:Kalpurush;" type="submit">লগইন</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> <!-- Include SweetAlert2 -->
+
+    <script>
+        $(document).ready(function () {
+            $("#logOut").click(function (e) {
+                e.preventDefault(); // Prevent default link behavior
+
+                Swal.fire({
+                    title: "আপনি কি নিশ্চিত?",
+                    text: "আপনি লগ আউট করতে চান?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "হ্যাঁ, লগ আউট করুন",
+                    cancelButtonText: "না, থাকুক"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // If the user clicks "Yes", perform logout
+                        $.ajax({
+                            url: "/Map/AdminLogout",
+                            type: "POST",
+                            success: function (response) {
+                                location.reload();
+                                Swal.fire({
+                                    title: "লগ আউট সফল!",
+                                    text: "আপনি সফলভাবে লগ আউট হয়েছেন।",
+                                    icon: "success",
+                                    confirmButtonText: "ঠিক আছে"
+                                }).then(() => {
+                                    // Update UI after logout
+                                    location.reload();
+                                    $("#openModal").show();
+                                    $("#logOut").hide();
+                                });
+                            },
+                            error: function () {
+                                Swal.fire("ত্রুটি!", "লগ আউট ব্যর্থ হয়েছে, আবার চেষ্টা করুন।", "error");
+                            }
+                        });
+
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $.ajax(
+            {
+                type: "POST", //HTTP POST Method
+                url: "/Khatian/GetAllZonesInfoList", // Controller/View
+                dataType: 'json',
+                success: function (data) {
+                    $('#zoneSelectMouza').empty();
+                    var toAppend = '';
+                    toAppend = '<option value="" disabled selected>--জোন নির্বাচন করুন--</option>';
+                    for (var i = 0; i < data.length; i++) {
+                        toAppend += '<option  value="' + data[i]['sisterof'] + '">' + data[i]['comsnam'] + '</option>';
+                    }
+
+                    $('#zoneSelectMouza').append(toAppend);
+                },
+                error: function () {
+
+                }
+            });
+
+        $(document).ready(function () {
+            $("#adminLoginForm").submit(function (e) {
+                e.preventDefault(); // Prevent page reload
+
+                $.ajax({
+                    url: "/Map/AdminLogin",
+                    type: "POST",
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            $("#openModal").hide(); // Hide login
+                            $("#logOut").show(); // Show logout button
+                            $("#loginModal").hide(); // Close modal
+                            location.reload();
+                        } else {
+                            $("#loginError").text(response.message); // Show error message
+                        }
+                    },
+                    error: function () {
+                        $("#loginError").text("Server error, please try again.");
+                    }
+                });
+            });
+        });
+
+        document.getElementById('openModal').addEventListener('click', function () {
+            document.getElementById('loginModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeModal').addEventListener('click', function () {
+            document.getElementById('loginModal').style.display = 'none';
+        });
+
+        window.addEventListener('click', function (event) {
+            if (event.target === document.getElementById('loginModal')) {
+                document.getElementById('loginModal').style.display = 'none';
+            }
+        });
+
+        $(document).ready(function () {
+            $("#logOut").click(function (e) {
+                e.preventDefault(); // Prevent default link behavior
+
+                Swal.fire({
+                    title: "আপনি কি নিশ্চিত?",
+                    text: "আপনি লগ আউট করতে চান?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#a10b0b",
+                    cancelButtonColor: "#2f5b39",
+                    confirmButtonText: "হ্যাঁ,",
+                    cancelButtonText: "না,"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // If the user clicks "Yes", perform logout
+                        $.ajax({
+                            url: "/Map/AdminLogout",
+                            type: "POST",
+                            success: function (response) {
+                                Swal.fire({
+                                    title: "লগ আউট সফল!",
+                                    text: "আপনি সফলভাবে লগ আউট হয়েছেন।",
+                                    icon: "success",
+                                    confirmButtonText: "ঠিক আছে",
+                                    confirmButtonColor: "#2f5b39",
+                                }).then(() => {
+                                    // Update UI after logout
+                                    window.location.href = "/Map/mapsearch";
+                                    $("#openModal").show();
+                                    $("#logOut").hide();
+                                });
+                            },
+                            error: function () {
+                                Swal.fire("ত্রুটি!", "লগ আউট ব্যর্থ হয়েছে, আবার চেষ্টা করুন।", "error");
+                            }
+                        });
+                    }
+                });
+            });
+        });
+
+    </script>
+</div>
+
+@* End admin panel modal *@
+
+<div class="row for_map" style="font-family: Kalpurush;margin-bottom:65px;">
+    <div class="card-body for_map_form" style=" padding-inline: 1.25rem !important; padding:0px;">
+        <form action="" method="post" onsubmit="return false">
+            <div class="form-row d-flex flex-wrap justify-content-start align-items-center">
+
+                <div class="col-1 col-md-2 mb-2">
+                    <label style="font-size:13px">বিভাগ:</label>
+                    <select class="select2-single form-control form-control-sm" name="divitionselect" id="divitionselect">
+                        <option value="" selected disabled></option>
+                    </select>
+                </div>
+
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="districtSelect" style="font-size:13px">জেলা</label>
+                    <select class="select2-single form-control form-control-sm" name="districtSelect" id="districtSelect">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="JORIPSELECT" style="font-size:13px">জরিপ</label>
+                    <select class="select2-single form-control form-control-sm" name="jorip1" id="jorip1">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="mapThanaSelect" style="font-size:13px">উপজেলা/থানা</label>
+                    <select class="select2-single form-control form-control-sm" name="mapThanaSelect" id="mapThanaSelect">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+
+                <div class="col-1 col-md-2 mb-2">
+                    <label for="mapMouzaSelect" style="font-size:13px">মৌজা</label>
+                    <select class="select2-single form-control form-control-sm" name="MouzaSelect" id="MouzaSelect">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+
+                <div class="col-1 mb-2">
+                    <label for="mapSheetNo" style="font-size:13px">শিট নং</label>
+                    <select class="select2-single form-control form-control-sm" name="mapSheetNo" id="mapSheetNo">
+                        <option value="" selected disabled>নির্বাচন করুন</option>
+                    </select>
+                </div>
+
+                <div class="col-1 mb-2">
+                    <label for="mapDagNo01" style="font-size:13px">দাগ নং</label>
+                    <select class="select2-single form-control form-control-sm" name="" id="mapDagNo">
+                        <option value="default" selected>নির্বাচন করুন </option>
+                    </select>
+                </div>
+        
+
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card" style="position: relative;">
+            <div class="card-body">
+                <div id="map" style="width: 100%; height: 800px; position: relative;">
+                    @*Your map content goes here*@
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<br />
+
+
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="featureModal" tabindex="-1" role="dialog" aria-labelledby="featureModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="min-width:40%;">
+        <div class="modal-content" style="font-size:11px;">
+            <div class="modal-header d-flex justify-content-between">
+                <h5 class="modal-title" id="featureModalLabel">প্লট/দাগ নাম্বার <span id="featureDetails"></span> তথ্য বিবরণঃ </h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div id="dialog-win" class="ui-dialog-content ui-widget-content" style="width: auto; min-height: 92.2px; max-height: none; height: auto;">
+                    <style>
+                        .nav-link {
+                            display: block;
+                            padding: 0.25rem 1rem;
+                        }
+
+                        table tr td {
+                            padding: 2px 5px !important
+                        }
+                    </style>
+
+                    <style>
+
+                        #modalmsg {
+                            text-align: center;
+                            font-size: 20px;
+                            font-family: NikoshBAN;
+                            font-weight: bolder;
+                            background-color: #28a745; /* Green background */
+                            color: white; /* White text */
+                            border: 2px solid transparent; /* Initial transparent border */
+                            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+                            animation: borderBlink 1s linear infinite; /* Blinking border effect */
+                        }
+
+                        /* Keyframes for blinking border effect */
+                        @@keyframes borderBlink {
+                            0% {
+                                border-color: transparent;
+                            }
+
+                            50% {
+                                border-color: white;
+                            }
+                            /* Change to white (or any other color) */
+                            100% {
+                                border-color: transparent;
+                            }
+                        }
+                    </style>
+                    <div id="modalmsg" class="alert alert-warning">
+                        ViewBag.Message
+                    </div>
+
+                    <h5 style="color:#ff9900; margin-bottom:10px;">ভূমি তথ্য বিবরণঃ</h5>
+
+                    <div class="col-md-12" style="padding:0px;">
+                        
+                        <div class="tab-content">
+                            <div class="fade show">
+                                <div id="PlotDetails">
+                                    <table class="table table-bordered table-stripped">
+                                        <tbody>
+                                            <tr>
+                                                <td>প্লট/দাগ নাম্বার</td>
+                                                <td><span id="p_dag_no"></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>সার্ভের ধরণ</td>
+                                                <td>বিডিএস</td>
+                                            </tr>
+                                            <tr>
+                                                <td>মৌজা</td>
+                                                <td>
+                                                    <span id="mouza_des"></span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>মোট জমি</td>
+                                                <td>
+                                                    <span id="dag_area"></span>
+                                                </td>
+                                            </tr>
+                                            
+                                        </tbody>
+                                    </table>
+
+                                    <h5 style="margin-bottom:10px;color:#ff9900;">খতিয়ানের তথ্যঃ</h5>
+                                    <div class="col-md-12" style="min-width:400px;padding:0px;background-color: #ddd;">
+                                     
+                                        <div class="">
+                                            <div class="tab-pane fade show active" id="110">
+                                                <div id="khatianDetails" style="overflow:auto">
+                                                    <table class="table table-bordered table-striped">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="text-center align-items-center">খতিয়ান নং</th>
+                                                                <th class="text-center align-items-center">মালিকের নাম</th>
+                                                                <th class="text-center align-items-center">মালিকানা অংশ</th>
+                                                                <th class="text-center align-items-center">অংশে জমি</th>
+                                                                <th class="text-center align-items-center">চলমান স্তর</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="khatInfoTbl">
+                                                            <tr>
+                                                                <td class="text-center"></td>
+                                                                <td class="text-center"><pre></pre></td>
+                                                                <td class="text-center">
+                                                                    <a href="#" target="_blank" style="color: red;"></a>
+                                                                </td>
+                                                                <td class="text-center"></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+                //code for handle id while screen is mobile view
+                $(document).ready(function () {
+                    function updateMobileViewIds() {
+                        const $mobileForm = $('.mobile-form');
+                        const isMobileVisible = $mobileForm.css('display') !== 'none';
+                        const $childItems = $mobileForm.find('[id]');
+
+                        if (isMobileVisible) {
+                            $childItems.each(function () {
+                                const $item = $(this);
+                                if (!$item.data('original-id') && $item.attr('id')) {
+                                    $item.data('original-id', $item.attr('id'));
+                                }
+                                $item.attr('id', $item.data('original-id'));
+                            });
+                        } else {
+                            $childItems.each(function () {
+                                const $item = $(this);
+                                if (!$item.data('original-id')) {
+                                    $item.data('original-id', $item.attr('id'));
+                                }
+                                $item.removeAttr('id');
+                            });
+                        }
+                    }
+
+                    // Run the function on page load and whenever the window is resized
+                    updateMobileViewIds();
+                    $(window).on('resize', updateMobileViewIds);
+                });
+
+
+                $(document).ready(function () {
+                    function updateMobileViewIds() {
+                        // Get the mobile-form element
+                        const $mobileForm = $('.for_form');
+
+                        const isMobileVisible = $mobileForm.css('display') !== 'none';
+
+                        const $childItems = $mobileForm.find('[id]');
+
+                        if (isMobileVisible) {
+                            $childItems.each(function () {
+                                const $item = $(this);
+                                if (!$item.data('original-id') && $item.attr('id')) {
+                                    $item.data('original-id', $item.attr('id'));
+                                }
+                                $item.attr('id', $item.data('original-id'));
+                            });
+                        } else {
+                            $childItems.each(function () {
+                                const $item = $(this);
+                                if (!$item.data('original-id')) {
+                                    $item.data('original-id', $item.attr('id'));
+                                }
+                                $item.removeAttr('id');
+                            });
+                        }
+                    }
+
+                    updateMobileViewIds();
+                    $(window).on('resize', updateMobileViewIds);
+                });
+
+
+        $(".navItem").find('.active').removeClass("active");
+        $(".navItem").children('.n3').addClass("active");
+
+        var map;
+        var geojsonLayer;
+
+        function initMap() {
+            map = L.map('map', { attributionControl: false, zoomControl: false }).setView([23.6850, 90.3563], 7);
+
+            // Google Maps XYZ tiles
+            var googleMaps = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&size=512x512&scale=2', {
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                maxZoom: 21,
+            });
+
+            // Google Satellite XYZ tiles
+            var googleSatellite = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}&size=512x512&scale=2', {
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                maxZoom: 21,
+            });
+
+            // Google Hybrid XYZ tiles
+            var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&size=512x512&scale=2', {
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                maxZoom: 21,
+            });
+
+            // Esri World Imagery
+            const esriWorldImagery = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+            );
+
+            googleMaps.addTo(map);
+
+            // OpenStreetMap (OSM) tiles
+            var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                tileSize: 256,
+                detectRetina: true,
+                maxZoom: 19,
+            });
+
+            // Create a basemap switcher
+            var baseMaps = {
+                "Google Maps": googleMaps,
+                "Google Satellite": googleSatellite,
+                "Maxar Satellite": esriWorldImagery,
+                "Google Hybrid": googleHybrid,
+                "OpenStreetMap": osm,
+                // "Purbachal": purbachal
+            };
+
+            // Add the Basemaps List
+            L.control.layers(baseMaps).addTo(map);
+            var drawnItems = new L.FeatureGroup();
+            map.addLayer(drawnItems);
+
+
+            // Add Plot Fabrication Tool
+            map.pm.addControls({
+                position: 'topright',
+                drawCircleMarker: false,
+                drawMarker: true,
+                drawPolygon: true,
+                editPolygon: true,
+                deleteLayer: true,
+            });
+
+            //  map.pm.setGlobalOptions({ measurements: { measurement: true, displayFormat: 'metric' } });
+
+            // Listen for the 'r' key press
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'r' || event.key === 'R') {
+                    // Prompt user for radius in meters
+                    const radius = parseFloat(prompt("Enter the radius in meters:", "15"));
+                    if (isNaN(radius) || radius <= 0) {
+                        alert("Please enter a valid number greater than 0.");
+                        return;
+                    }
+
+                    // Start circle drawing mode with the specified radius
+                    map.pm.setGlobalOptions({
+                        minRadiusCircle: radius,
+                        maxRadiusCircle: radius
+                    });
+                }
+            });
+
+            map.on('pm:create', (e) => {
+                console.log('New layer created:', e.layer);
+                map.pm.disableDraw('Circle');
+                map.pm.setGlobalOptions({
+                    minRadiusCircle: null,
+                    maxRadiusCircle: null
+                });
+            });
+            map.pm.setGlobalOptions({ snappable: true, snapMiddle: true, snapSegment: true, snapVertex: true });
+
+
+            map.on(L.Draw.Event.CREATED, function (event) {
+                var layer = event.layer;
+                drawnItems.addLayer(layer);
+            });
+
+
+            // Google Streetview
+            var pegmanControl = new L.Control.Pegman({
+                position: 'topright',
+                theme: 'leaflet-pegman-v3-default',
+                googleMapsApiKey: 'YOUR_GOOGLE_MAPS_API_KEY'
+            });
+            pegmanControl.addTo(map);
+
+            //pegmanControl.on('click', function (e) {
+            //    console.log('Pegman viewpoint:', e.viewpoint);
+            //});
+
+            L.control.zoom({ position: 'topleft' }).addTo(map);
+            // PolylineMeasure control to the map
+            var polylineMeasure = L.control.polylineMeasure({
+                position: 'topleft',
+                unit: 'metres',
+                units: {
+                    metres: {
+                        factor: 1,
+                        display: 'Meters',
+                        decimals: 2
+                    },
+                    kilometres: {
+                        factor: 0.001,
+                        display: 'Kilometers',
+                        decimals: 2
+                    },
+                    feet: {
+                        factor: 3.28084,
+                        display: 'Feet',
+                        decimals: 2
+                    },
+                    landmiles: {
+                        factor: 0.000621371,
+                        display: 'Miles',
+                        decimals: 2
+                    },
+                    nauticalmiles: {
+                        factor: 0.000539957,
+                        display: 'Nautical Miles',
+                        decimals: 2
+                    }
+                },
+                clearMeasurementsOnStop: true,
+                useSubunits: true,
+                showBearings: true,
+                bearingTextIn: "In",
+                bearingTextOut: "Out",
+                showUnitControl: true
+            });
+            polylineMeasure.addTo(map);
+
+
+            // Lat, Long and Zoom Level Information
+            var info = L.control({ position: 'bottomright' });
+
+            info.onAdd = function (map) {
+                this._div = L.DomUtil.create('div', 'info');
+                this.update();
+                return this._div;
+            };
+
+            info.update = function (coords, zoom) {
+                this._div.innerHTML = `
+                        <strong>Coordinates:</strong> ${coords ? coords.lat.toFixed(5) + ", " + coords.lng.toFixed(5) : "Hover over the map"}<br>
+                        <strong>Zoom Level:</strong> ${zoom || map.getZoom()}
+                    `;
+            };
+
+            info.addTo(map);
+
+            map.on('mousemove', function (e) {
+                info.update(e.latlng, map.getZoom());
+            });
+
+            map.on('zoomend', function () {
+                info.update(null, map.getZoom());
+            });
+
+        }
+
+
+
+        $(document).ready(function () {
+
+        $(".for_icon").click(function () {
+            $(".inside_form").hide();
+            $(this).hide();
+            $(".for_show_form").show();
+        });
+        $(".for_show_form").click(function () {
+            $(".inside_form").show();
+            $(".for_icon").show();
+            $(this).hide();
+        });
+
+            let toAppend = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+            $('#divitionselect').append(toAppend);
+            $.ajax(
+                {
+                    type: "POST", //HTTP POST Method
+                    url: "/Khatian/GetDivisionList", // Controller/View
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $("#prelaod").show();
+                    },
+                    complete: function () {
+                        setTimeout(function () {
+                            $("#prelaod").hide();
+                        }, 400);
+                    },
+                    success: function (data) {
+                        // console.log(data);
+                        var toAppend = '';
+
+                        for (var i = 0; i < data.length; i++) {
+                            toAppend += '<option  value="' + data[i]['unitcod'] + '">' + data[i]['unitdesc1'] + '</option>';
+                        }
+
+                        $('#divitionselect').append(toAppend);
+                    },
+                    error: function () {
+
+                    }
+                });
+
+
+            $("#divitionselect").on("change", function (event) {
+                event.preventDefault();
+                let divid = $(this).val();
+                // console.log("Selected division ID:", divid);
+                var option = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+
+                // Clear and reset dependent dropdowns
+                $('#districtSelect').empty();
+                $('#jorip1').empty().append(option);
+                $('#mapThanaSelect').empty().append(option);
+                $('#MouzaSelect').empty().append(option);
+                $('#mapSheetNo').empty().append(option);
+                $('#mapDagNo').empty().append(option);
+
+                $.ajax({
+                    type: "POST",
+                    url: "/Khatian/GetDistrictListDivisionWise",
+                    data: { divid: divid },
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $("#prelaod").show();
+                    },
+                    complete: function () {
+                        setTimeout(function () {
+                            $("#prelaod").hide();
+                        }, 400);
+                    },
+                    success: function (data) {
+                        // console.log("Full API response:", data);
+
+                        // Handle district select options
+                        var toAppend = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+                        for (var i = 0; i < data.length; i++) {
+                            toAppend += '<option data-comcod="' + data[i]['comcod'] + '" ' +
+                                'data-maplat="' + data[i]['maplat'] + '" ' +
+                                'data-maplng="' + data[i]['maplng'] + '" ' +
+                                'value="' + data[i]['unitcod'] + '">' +
+                                data[i]['unitdesc1'] + '</option>';
+                        }
+                        $('#districtSelect').append(toAppend);
+                        // console.log("District select options:", toAppend);
+
+                        // Find first district with valid coordinates
+                        let districtWithCoords = data.find(item =>
+                            item.maplat &&
+                            item.maplng &&
+                            !isNaN(parseFloat(item.maplat)) &&
+                            !isNaN(parseFloat(item.maplng))
+                        );
+
+                        if (districtWithCoords) {
+                            const desiredCoordinates = {
+                                lat: parseFloat(districtWithCoords.maplat),
+                                lng: parseFloat(districtWithCoords.maplng)
+                            };
+                            const desiredZoomLevel = 11;  // Division level zoom
+
+                            //console.log("Using coordinates for division view:", {
+                            //    district: districtWithCoords.unitdesc1,
+                            //    coordinates: desiredCoordinates
+                            //});
+
+                            if (typeof map !== 'undefined') {
+                                map.panTo(desiredCoordinates);
+                                map.setZoom(desiredZoomLevel);
+                            }
+                        } else {
+                            console.warn("No valid coordinates found in the division data");
+                        }
+                    },
+                    error: function (error) {
+                        console.error("AJAX Error:", error);
+                        $.notify(error.message, {
+                            globalPosition: "top center",
+                            className: "danger"
+                        });
+                    }
+                });
+            });
+
+
+            $("#districtSelect").on("change", function (event) {
+                event.preventDefault();
+                var option = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+                let comcod = $(this).children("option:selected").attr("data-comcod");
+                let districtId = $(this).val();
+
+                // Get coordinates directly from the selected option
+                let selectedOption = $(this).children("option:selected");
+                let maplat = selectedOption.attr("data-maplat");
+                let maplng = selectedOption.attr("data-maplng");
+
+                // Clear and reset dependent dropdowns
+                $('#jorip1').empty();
+                $('#mapThanaSelect').empty().append(option);
+                $('#MouzaSelect').empty().append(option);
+                $('#mapSheetNo').empty().append(option);
+                $('#mapDagNo').empty().append(option);
+
+                // console.log("Selected district coordinates:", { lat: maplat, lng: maplng });
+
+                // Handle map coordinates if they exist
+                if (maplat && maplng && !isNaN(parseFloat(maplat)) && !isNaN(parseFloat(maplng))) {
+                    const desiredCoordinates = {
+                        lat: parseFloat(maplat),
+                        lng: parseFloat(maplng)
+                    };
+                    const desiredZoomLevel = 13;
+
+                    //console.log("Using coordinates for district:", {
+                    //    district: selectedOption.text(),
+                    //    coordinates: desiredCoordinates
+                    //});
+
+                    if (typeof map !== 'undefined') {
+                        map.panTo(desiredCoordinates);
+                        map.setZoom(desiredZoomLevel);
+                    }
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: "/Khatian/GetSurveyListDistrictWise",
+                    data: {
+                        districtid: districtId,
+                        comcod: comcod
+                    },
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $("#prelaod").show();
+                    },
+                    complete: function () {
+                        setTimeout(function () {
+                            $("#prelaod").hide();
+                        }, 400);
+                    },
+                    success: function (data) {
+                        // console.log("Survey data:", data);
+
+                        // Handle survey dropdown population
+                        var toAppend = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+                        for (var i = 0; i < data.length; i++) {
+                            toAppend += '<option value="' + data[i]['rsnum'] + '">' + data[i]['rsname'] + '</option>';
+                        }
+                        $('#jorip1').append(toAppend);
+                    },
+                    error: function (error) {
+                        console.error("AJAX Error:", error);
+                        $.notify(error.message, {
+                            globalPosition: "top center",
+                            className: "danger"
+                        });
+                    }
+                });
+            });
+
+
+            $("#jorip1").on("change", function (event) {
+                event.preventDefault();
+                let joripid = $(this).val();
+                let districtid = $("#districtSelect").val();
+                var option = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+
+                // Clear and reset dependent dropdowns
+                $('#mapThanaSelect').empty();
+                $('#MouzaSelect').empty().append(option);
+                $('#mapSheetNo').empty().append(option);
+                $('#mapDagNo').empty().append(option);
+
+                $.ajax({
+                    type: "POST",
+                    url: "/Khatian/GetThanaListBySurveyMap",
+                    data: {
+                        rsno1: joripid,
+                        districtid: districtid
+                    },
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $("#prelaod").show();
+                    },
+                    complete: function () {
+                        setTimeout(function () {
+                            $("#prelaod").hide();
+                        }, 400);
+                    },
+                    success: function (data) {
+                        // console.log("Thana data:", data);
+
+                        // Handle thana dropdown population
+                        var toAppend = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+                        for (var i = 0; i < data.length; i++) {
+                            toAppend += '<option value="' + data[i]['unitcod'] + '" ' +
+                                'data-maplat="' + data[i]['maplat'] + '" ' +
+                                'data-maplng="' + data[i]['maplng'] + '">' +
+                                engToBengali(data[i]['unitcod'].substring(4, 6)) + " - " + data[i]['upazila'] + '</option>';
+                        }
+                        $('#mapThanaSelect').append(toAppend);
+                        // console.log("Thana select options:", toAppend);
+
+                        // Find first entry with valid coordinates
+                        let thanaWithCoords = data.find(item =>
+                            item.maplat &&
+                            item.maplng &&
+                            !isNaN(parseFloat(item.maplat)) &&
+                            !isNaN(parseFloat(item.maplng))
+                        );
+
+                        if (thanaWithCoords) {
+                            const desiredCoordinates = {
+                                lat: parseFloat(thanaWithCoords.maplat),
+                                lng: parseFloat(thanaWithCoords.maplng)
+                            };
+                            const desiredZoomLevel = 14; // Zoom level for thana view
+
+                            console.log("Using coordinates for thana view:", {
+                                thana: thanaWithCoords.upazila,
+                                coordinates: desiredCoordinates
+                            });
+
+                            if (typeof map !== 'undefined') {
+                                map.panTo(desiredCoordinates);
+                                map.setZoom(desiredZoomLevel);
+                            } else {
+                                console.warn("Map object is not defined");
+                            }
+                        } else {
+                            console.warn("No valid coordinates found in the thana data");
+                        }
+                    },
+                    error: function (error) {
+                        console.error("AJAX Error:", error);
+                        $.notify(error.message, {
+                            globalPosition: "top center",
+                            className: "danger"
+                        });
+                    }
+                });
+            });
+
+
+            $("#mapThanaSelect").on("change", function (event) {
+                event.preventDefault();
+                var option = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+
+                // Get coordinates from selected thana option
+                let selectedOption = $(this).children("option:selected");
+                let maplat = selectedOption.attr("data-maplat");
+                let maplng = selectedOption.attr("data-maplng");
+                let thanaId = $(this).val();
+                let joripid = $("#jorip1").val();
+
+                // Clear and reset dependent dropdowns
+                $('#MouzaSelect').empty().append(option);
+                $('#mapSheetNo').empty().append(option);
+                $('#mapDagNo').empty().append(option);
+
+                // Handle map coordinates if they exist
+                if (maplat && maplng && !isNaN(parseFloat(maplat)) && !isNaN(parseFloat(maplng))) {
+                    const desiredCoordinates = {
+                        lat: parseFloat(maplat),
+                        lng: parseFloat(maplng)
+                    };
+                    const desiredZoomLevel = 15; // Higher zoom for thana level detail
+
+                    //console.log("Using coordinates for thana:", {
+                    //    thana: selectedOption.text(),
+                    //    coordinates: desiredCoordinates
+                    //});
+
+                    if (typeof map !== 'undefined') {
+                        map.panTo(desiredCoordinates);
+                        map.setZoom(desiredZoomLevel);
+                    } else {
+                        console.warn("Map object is not defined");
+                    }
+                } else {
+                    console.warn("No valid coordinates found for selected thana");
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: "/Khatian/GetMouzaListBySurveyMap",
+                    data: {
+                        rsno1: joripid,
+                        thanaid: thanaId
+                    },
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $("#prelaod").show();
+                    },
+                    complete: function () {
+                        setTimeout(function () {
+                            $("#prelaod").hide();
+                        }, 400);
+                    },
+                    success: function (data) {
+                        // console.log('Mouza data:', data);
+
+                        let toAppend = '';
+                        let addedUnitnam = new Set(); // Set to store unique unitnam values
+
+                        for (var i = 0; i < data.length; i++) {
+                            let unitnam = data[i]['unitnam'];
+                            if (!addedUnitnam.has(unitnam)) {
+                                addedUnitnam.add(unitnam);
+                                toAppend += '<option value="' + data[i]['unitcod'] + '">' +
+                                    engToBengali(data[i]['unitcod'].substring(6, 9)) + " - " +
+                                    unitnam + '</option>';
+                            }
+                        }
+
+                        $('#MouzaSelect').append(toAppend);
+                    //    console.log("Mouza select options:", toAppend);
+                    },
+                    error: function (error) {
+                        console.error("AJAX Error:", error);
+                        $.notify(error.message, {
+                            globalPosition: "top center",
+                            className: "danger"
+                        });
+                    }
+                });
+            });
+
+
+            $("#MouzaSelect").on("change", function (event) {
+                event.preventDefault();
+                let joripid = $("#jorip1").val();
+                var option = '<option value="" disabled selected>নির্বাচন করুণ</option>';
+                $('#mapSheetNo').empty();
+                $('#mapSheetNo').append(option);
+                $('#mapDagNo').empty();
+                $('#mapDagNo').append(option);
+                var mouzaId = $('#MouzaSelect').val();
+                let comcod = $("#districtSelect").children("option:selected").attr("data-comcod");
+                $.ajax(
+                    {
+                        type: "POST",
+                        url: "/Khatian/GetMouzaListBySurveyMap01",
+                        data: { //Passing data
+                            rsnum: joripid,
+                            mouzaId: mouzaId
+                        },
+                        dataType: 'json',
+                        beforeSend: function () {
+                            $("#prelaod").show();
+                        },
+                        complete: function () {
+                            setTimeout(function () {
+                                $("#prelaod").hide();
+                            }, 400);
+                        },
+                        success: function (data) {
+                            // console.log(data);
+
+                            let toAppend = '';
+                            for (var i = 0; i < data.length; i++) {
+                                toAppend += '<option value="' + data[i]['shetnum'] + '"> সিট - ' + engToBengali(data[i]['shetnum']) + '</option>';
+                            }
+
+                            $('#mapSheetNo').append(toAppend);
+
+                        },
+                        error: function () {
+                            $.notify(data.message, {
+                                globalPosition: "top center",
+                                className: "danger"
+                            })
+                        }
+                    });
+            });
+
+
+
+            function engToBengali(text) {
+                text = String(text);
+
+                const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+                return text.split('').map(char => {
+                    const digit = parseInt(char, 10);
+                    return isNaN(digit) ? char : bengaliDigits[digit];
+                }).join('');
+            }
+
+
+
+
+            $("#mapMouzaSelect").change(function () {
+
+                var moujaId = $('#mapMouzaSelect').val();
+                $("#mapSheetNo").empty();
+                $('#mapDagNo').empty();
+                $('#mapDagNo').append(option);
+                $.ajax({
+                    url: '@Url.Action("GetSheet", "Home")',
+                    data: { id: moujaId },
+                    cache: false,
+                    type: 'GET',
+                    dataType: 'JSON',
+                    success: function (data) {
+                        // console.log(data);
+                        $("#mapSheetNo").append('<option selected disabled value="">নির্বাচন করুণ</option>');
+                        $.each(data, function (i, obj) {
+                            var s = '<option value="' + obj.shetnum + '">শিট নং-' + obj.shetnum + '</option>';
+                            $("#mapSheetNo").append(s);
+                        });
+                    },
+                    error: function (err) {
+
+                    }
+                });
+            });
+
+
+        
+        function ShowData(dagNo) {
+            var mouzaId = $('#MouzaSelect').val();
+
+            $.ajax({
+                type: "POST",
+                url: '/Khatian/GetKhatianDataList_MapSearch',
+                data: '{"rsnum": "201901", "unitcod":"' + mouzaId + '","khatnum1":"","ownname":"","Father":"","Mother":"","nid":"","BirthId":"","FormerLedger":"","CurDag":"' + dagNo + '","FormerDag":"","CSDag":"","OwnAdd":"","spousenam":"","PhnNo":""}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    // console.log(JSON.stringify(data));
+
+                    if (data.message && data.message.trim() !== '') {
+                        $('#modalmsg').text(data.message).show();
+                        //showMessage(data.message);
+                        //return; // Stop further processing if there's a message
+                    } else {
+                        // Hide modalmsg if message is empty or null
+                        $('#modalmsg').hide();
+                    }
+ 
+
+
+                    // Clearing previous data
+                    $("#khatInfoTbl").empty();
+                    $('#p_dag_no').text('');
+                    $('#dag_area').text('');
+                    $('#mouza_des').text('');
+
+                    var dlist2 = data['RptKhtSearch01a'];
+                    let dlist1 = data['RptKhtSearch01b'];
+                    var dlist3 = data['RptKhtSearch01c'];
+
+                   
+                    // Safely access elements in dlist2 and dlist3
+                    let tpltarea = (dlist3[0].khtshare === 1.0 ? dlist3[0].kpltarea : dlist3[0].tpltarea);
+                    let mouzades = dlist2[0].mouzades;
+                    let pltnumber = dlist3[0].pltnum;
+
+                    $('#p_dag_no').text(replaceNumbers("" + pltnumber + ""));
+                    $('#dag_area').text(replaceNumbers("" + tpltarea + ""));
+                    $('#mouza_des').text(mouzades);
+
+                    let khatTblConst = "";
+                    let colorMap = {};
+
+                    dlist1.forEach(function (khatiandata) {
+                        let khtnm = khatiandata.khtnum;
+                        var url2 = "/Khatian/KhatianView";
+
+                        url2 += '?unitcod=' + khatiandata.unitcod + '&rsnum=' + khatiandata.rsnum + '&khatnum1=' + khatiandata.khtnum1;
+
+                        // Check if a color is already assigned to this khtnm
+                        if (!colorMap.hasOwnProperty(khtnm)) {
+                            colorMap[khtnm] = Object.keys(colorMap).length % 2 === 0 ? '#ffffff' : '#f2f2f2';
+                        }
+
+                        let rowColor = colorMap[khtnm];
+                        let khtObj = dlist3.find(obj => obj.khtnum === khtnm);
+                        let khtArea = khtObj ? khtObj.kpltarea : 0.00;
+                        //let ownerArea = dlist1.find(obj => obj.khtnum === khtnm) ? dlist1.find(obj => obj.khtnum === khtnm).ownrarea : "Not Available";
+                        let ownerArea = khatiandata.ownrarea;
+                        let ownAreaOriginal = (ownerArea * khtArea).toString();
+                        var ownArea = parseFloat(parseFloat(ownAreaOriginal).toFixed(4));
+                        let khatiansts = dlist2[0].khtstatus;
+                        khtnm = replaceNumbers("" + khtnm + "");
+
+                        khatTblConst += '<tr style="background-color:' + rowColor + '"><td class="text-center"><a target="_blank" href="' + url2 + '">' + khtnm + '</a></td><td class="text-left"><pre>' + khatiandata.ownname + '</pre></td><td class="text-center"><pre>' + replaceNumbers("" + khatiandata.ownrarea + "") + '</pre></td><td class="text-center">' + replaceNumbers("" + ownArea + "") + '</td><td class="text-center">' + khatiansts + '</td></tr>';
+                    });
+
+                    $("#khatInfoTbl").append(khatTblConst);
+                },
+                error: function (data) {
+                    alert(data);
+                }
+            });
+        }
+
+            let selectedFeature = null;
+            let layer = null;
+            $("#mapSheetNo").change(function () {
+                var sheetNo = $(this).val();
+                if (!sheetNo) {
+                    return;
+                }
+                let joripid = $("#jorip1").val();
+                var mouzaId = $('#MouzaSelect').val();
+                let comcod = $("#districtSelect").children("option:selected").attr("data-comcod");
+                let jsonData = "";
+
+                $.ajax({
+                    type: "POST",
+                    url: "/Khatian/GetSheetJsonBySurvey",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        rsnum: joripid,
+                        unitcod: mouzaId,
+                        comcod: comcod,
+                        sheetno: sheetNo
+                    }),
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $("#prelaod").show();
+                    },
+                    complete: function () {
+                        setTimeout(function () {
+                            $("#prelaod").hide();
+                        }, 400);
+                    },
+                    success: function (data) {
+
+                        layer = L.geoJSON(data, {
+                            style: {
+                                color: "blue",
+                                weight: 2,
+                                fillOpacity: .2,
+                            },
+                        }).addTo(map);
+
+
+                        setTimeout(function () {
+                            var bounds = layer.getBounds();
+                            var center = bounds.getCenter();
+
+                            map.flyTo(center, 18, {
+                                duration: 1,
+                                easeLinearity: 0.10
+                            });
+                        }, 100);
+
+
+                        let dagNumbers = [];
+
+                        layer.eachLayer(function (featureLayer) {
+                            var labelProperty = featureLayer.feature.properties.Dag_No;
+                            var content = labelProperty ? labelProperty.toString() : '';
+
+                            if (content) {
+                                dagNumbers.push(content);
+                            }
+
+                            var geometryType = featureLayer.feature.geometry.type;
+
+                            if (geometryType === 'Point') {
+                                var marker = L.marker(featureLayer.getLatLng(), {
+                                    icon: L.divIcon({
+                                        className: 'dag-label',
+                                        html: `<span>${content}</span>`,
+                                        iconSize: [50, 20],
+                                        interactive: false
+                                    }),
+                                    interactive: false
+                                }).addTo(map);
+
+                                marker._icon.classList.remove('leaflet-interactive');
+                            } else if (geometryType === 'Polygon' || geometryType === 'MultiPolygon') {
+                                var center = featureLayer.getBounds().getCenter();
+                                var label = L.marker(center, {
+                                    icon: L.divIcon({
+                                        className: 'dag-label',
+                                        html: `<span>${content}</span>`,
+                                        iconSize: [50, 20],
+                                        interactive: false,
+                                        color: 'white',
+                                    }),
+                                    interactive: false
+                                }).addTo(map);
+                                label._icon.classList.remove('leaflet-interactive');
+                            }
+                        });
+
+
+
+                        dagNumbers.sort(function (a, b) {
+                            return a - b;
+                        });
+
+                        dagNumbers.forEach(function (dag) {
+                            let fOption03 = $("<option>");
+                            fOption03.val(dag).text(replaceNumbers(dag));
+                            $("#mapDagNo").append(fOption03);
+                        });
+
+                        layer.on('click', function (event) {
+                            // Reset the selected feature
+                            if (selectedFeature) {
+                                selectedFeature.setStyle({
+                                    color: 'blue',
+                                    weight: 2,
+                                    fillOpacity: .2,
+                                });
+        }
+                            selectedFeature = event.layer;
+
+                            selectedFeature.setStyle({
+                                color: 'red',
+                                weight: 4,
+                                fillOpacity: .5
+                            });
+
+
+                            // code to display information or perform other actions //modal popup be here
+                            var content = event.layer.feature.properties.Dag_No;
+                            $('#featureDetails').html(replaceNumbers(content));
+                            $('#featureModal').modal('show');
+
+                            ShowData(content);
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        $.notify("An error occurred: " + error, {
+                            globalPosition: "top center",
+                            className: "danger"
+                        });
+                    }
+                });
+            });
+
+            //Changes made by Rezwan
+
+            $("#mapDagNo").on("change", function () {
+                let selectedDagNo = $(this).val().trim().toLowerCase();
+                // Reset the style of the previously selected feature
+                if (selectedFeature) {
+                    selectedFeature.setStyle({
+                        color: 'blue',
+                        weight: 2,
+                        fillOpacity: .5
+                    });
+                }
+
+                selectedFeature = null;
+
+                if (layer) {
+                    layer.eachLayer(function (featureLayer) {
+                        let dagNo = featureLayer.feature.properties.Dag_No
+                            ? featureLayer.feature.properties.Dag_No.toString().trim().toLowerCase()
+                            : '';
+
+                        if (dagNo === selectedDagNo) {
+                            selectedFeature = featureLayer;
+
+                            selectedFeature.setStyle({
+                                color: 'red',
+                                weight: 4
+                            });
+
+                            map.fitBounds(selectedFeature.getBounds(), {
+                                maxZoom: 18
+                            });
+                        }
+                    });
+                }
+            });
+          });
+ 
+
+        function showInfo(lang, e) {
+            $('.nav-link').removeClass('active');
+            $(e).addClass('active');
+            var html = '';
+        }
+
+                var finalEnlishToBanglaNumber = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9', '.': '.' };
+                var finalBanglaToEnglishNumber = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯', '.': '.' };
+
+                function replaceNumbers(input) {
+                    var output = [];
+                    for (var i = 0; i < input.length; ++i) {
+                        if (finalBanglaToEnglishNumber.hasOwnProperty(input[i])) {
+                            output.push(finalBanglaToEnglishNumber[input[i]]);
+
+                        } else {
+                            output.push(finalEnlishToBanglaNumber[input[i]]);
+                            output.push(input[i]);
+                        }
+                    }
+                    return output.join('');
+                }
+    </script>
+    <script>
+        function removeTargetDiv() {
+            const targetDivs = document.querySelectorAll("div");
+            targetDivs.forEach((div) => {
+                if (div.textContent.trim() === "For development purposes only") {
+                    div.remove();
+                }
+            });
+        }
+
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.nodeType === 1 && node.tagName === "DIV") {
+                        if (node.textContent.trim() === "For development purposes only") {
+                            node.remove();
+                        }
+                    }
+
+                    const canvas = document.querySelector('.mapsConsumerUiSceneCoreScene__canvas');
+                    const panoCanvas = document.querySelector('.pano-canvas');
+
+                    if (canvas && panoCanvas) {
+                        const filterValue = window.getComputedStyle(canvas).filter;
+
+                        if (filterValue.includes('invert(1)')) {
+                            panoCanvas.style.filter = 'invert(1)';
+                        } else {
+                            panoCanvas.style.filter = '';
+                        }
+                    }
+                });
+            });
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+    </script>
+
+}

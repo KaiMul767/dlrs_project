@@ -1,0 +1,128 @@
+﻿<Window
+    x:Class="Dlrs31Wpfc00.General.AppSplashWindow1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Loaded="Window_Loaded"
+    Style="{StaticResource AppSplashWindowStyle}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Background="LightYellow">
+        <Border BorderBrush="Red" BorderThickness="1.0">
+            <StackPanel>
+                <StackPanel
+                    x:Name="stkpTitle"
+                    Orientation="Horizontal"
+                    Visibility="Visible">
+                    <StackPanel>
+                        <Image
+                            x:Name="imgClIcon"
+                            Width="100"
+                            Height="100"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            Source="/Dlrs31Wpfc00;component/Images/BDLogo1.png"
+                            Stretch="Fill" />
+                    </StackPanel>
+                    <StackPanel Width="640" Height="100">
+                        <StackPanel Margin="0,20,0,0">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="28"
+                                FontWeight="Bold"
+                                Foreground="Blue"
+                                Text="অনলাইন ভূমি রেকর্ড ও জরিপ ব্যবস্থাপনা পদ্ধতি" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="24"
+                                FontWeight="Bold"
+                                Foreground="Blue"
+                                Text="ভূমি রেকর্ড ও জরিপ অধিদপ্তর" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Height="320">
+                    <StackPanel.Background>
+                        <ImageBrush ImageSource="/Dlrs31Wpfc00;component/Images/BDLand1a.jpg" Stretch="UniformToFill" />
+                    </StackPanel.Background>
+                    <Grid>
+                        <StackPanel Height="320">
+                            <StackPanel.Background>
+                                <ImageBrush ImageSource="/Dlrs31Wpfc00;component/Images/bdmap3.png" Stretch="Uniform" />
+                            </StackPanel.Background>
+                            <StackPanel
+                                x:Name="stkpMessage"
+                                Margin="0,120,0,0"
+                                Visibility="Visible">
+                                <Label
+                                    x:Name="lblUpdateMessage"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Content="অ্যাপ্লিকেশনটি চালু হচ্ছে, দয়া করে অপেক্ষা করুন......."
+                                    FontSize="24"
+                                    FontWeight="Bold"
+                                    Foreground="DarkMagenta" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel
+                            Width="100"
+                            Height="55"
+                            Margin="0,15,80,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top">
+                            <StackPanel.Background>
+                                <ImageBrush
+                                    ImageSource="/Dlrs31Wpfc00;component/Images/flag-400.png"
+                                    Opacity="0.5"
+                                    Stretch="Fill" />
+                            </StackPanel.Background>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                <StackPanel Margin="0,2,0,0" VerticalAlignment="Bottom">
+                    <Separator />
+                    <StackPanel Height="70" Margin="0,-3,0,0">
+                        <TextBlock
+                            Width="150"
+                            HorizontalAlignment="Left"
+                            FontSize="22"
+                            Text="কারিগরি সহায়তায়ঃ" />
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel>
+                                <Image
+                                    Width="60"
+                                    Height="50"
+                                    Margin="5,-5,0,0"
+                                    HorizontalAlignment="Left"
+                                    Source="/Dlrs31Wpfc00;component/Images/Pirthe_Logo1.png"
+                                    Stretch="Fill" />
+                            </StackPanel>
+                            <Viewbox
+                                Width="670"
+                                Height="50"
+                                Margin="0,-10,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center">
+                                <!--<TextBlock Text="সফটওয়্যার সাপোর্ট টিম, জোনাল সেটেলমেন্ট অফিস, ঢাকা, বাংলাদেশ।"
+                              বাড়িঃ ২৪/এ, সড়কঃ ৪২, গুলশান-২,
+                              FontWeight="Bold" />-->
+                                <StackPanel>
+                                    <TextBlock Foreground="Blue"><Hyperlink
+                                            Focusable="False"
+                                            Foreground="Chocolate"
+                                            NavigateUri="http://pirthe.com"
+                                            RequestNavigate="Hyperlink_RequestNavigate">
+                                            <Run Text="পৃথ্বী লিমিটেড," />
+                                        </Hyperlink>
+                                        বাংলাদেশ। যোগাযোগঃ +৮৮ ০১৮১৯৬১০৭৫৫, ০১৭৫০৭৭০০১৪</TextBlock>
+                                </StackPanel>
+                            </Viewbox>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

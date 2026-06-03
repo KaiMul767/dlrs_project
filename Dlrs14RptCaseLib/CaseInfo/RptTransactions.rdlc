@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DlrsAppCal">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>104c0389-7af2-47e9-b5ee-9261df02d6d5</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="RptDataSet1">
+      <Query>
+        <DataSourceName>DlrsAppCal</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="email">
+          <DataField>email</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="khtnum">
+          <DataField>khtnum</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="khtshare">
+          <DataField>khtshare</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="lscapplid">
+          <DataField>lscapplid</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ownershare">
+          <DataField>ownershare</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsaddress">
+          <DataField>prsaddress</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsbirth">
+          <DataField>prsbirth</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsfather">
+          <DataField>prsfather</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsmother">
+          <DataField>prsmother</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsname">
+          <DataField>prsname</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsnidnum">
+          <DataField>prsnidnum</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsphone">
+          <DataField>prsphone</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prsspouse">
+          <DataField>prsspouse</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="reptsl">
+          <DataField>reptsl</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="rowid">
+          <DataField>rowid</DataField>
+          <rd:TypeName>System.Int64</rd:TypeName>
+        </Field>
+        <Field Name="sharedplt">
+          <DataField>sharedplt</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="sidetype">
+          <DataField>sidetype</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="srvland">
+          <DataField>srvland</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="tpltarea">
+          <DataField>tpltarea</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DlrsAppCal</rd:DataSetName>
+        <rd:TableName>lsc_apply01</rd:TableName>
+        <rd:ObjectDataSourceType>DlrsAppCal.AppCustomClasses+lsc_apply01, DlrsAppCal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="Textbox1">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>ভূমি রেকর্ড ও জরিপ অধিদপ্তর						</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                      <FontSize>14pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox1</rd:DefaultName>
+            <Top>0.05in</Top>
+            <Left>1.77224in</Left>
+            <Height>0.28125in</Height>
+            <Width>2.1714in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Image Name="Image1">
+            <Source>Embedded</Source>
+            <Value>settlementbanner2</Value>
+            <Sizing>FitProportional</Sizing>
+            <Left>0.025in</Left>
+            <Height>0.68417in</Height>
+            <Width>0.89932in</Width>
+            <ZIndex>1</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+          <Textbox Name="Textbox2">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>ভূমি মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                      <FontSize>14pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox2</rd:DefaultName>
+            <Top>0.35917in</Top>
+            <Left>1.455in</Left>
+            <Height>0.25in</Height>
+            <Width>2.85133in</Width>
+            <ZIndex>2</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox9">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>বিভাগঃ</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox9</rd:DefaultName>
+            <Top>1.60083in</Top>
+            <Left>0.18209in</Left>
+            <Height>0.25in</Height>
+            <Width>0.41667in</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox10">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>জেলাঃ</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox9</rd:DefaultName>
+            <Top>1.60083in</Top>
+            <Left>4.39421in</Left>
+            <Height>0.25in</Height>
+            <Width>0.3608in</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox11">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>  থানাঃ</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox9</rd:DefaultName>
+            <Top>1.87083in</Top>
+            <Left>0.18209in</Left>
+            <Height>0.25in</Height>
+            <Width>0.41667in</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox12">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>মৌজাঃ</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox9</rd:DefaultName>
+            <Top>1.87083in</Top>
+            <Left>4.3942in</Left>
+            <Height>0.25in</Height>
+            <Width>0.3608in</Width>
+            <ZIndex>6</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox13">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>ঢাকা</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox13</rd:DefaultName>
+            <Top>1.60083in</Top>
+            <Left>0.6182in</Left>
+            <Height>0.25in</Height>
+            <Width>1in</Width>
+            <ZIndex>7</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox14">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>সাভার</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox13</rd:DefaultName>
+            <Top>1.87083in</Top>
+            <Left>0.6182in</Left>
+            <Height>0.25in</Height>
+            <Width>1in</Width>
+            <ZIndex>8</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox15">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>ঢাকা</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox13</rd:DefaultName>
+            <Top>1.60083in</Top>
+            <Left>4.775in</Left>
+            <Height>0.25in</Height>
+            <Width>1in</Width>
+            <ZIndex>9</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox16">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>ইছারকান্দি</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox13</rd:DefaultName>
+            <Top>1.87083in</Top>
+            <Left>4.775in</Left>
+            <Height>0.2512in</Height>
+            <Width>1in</Width>
+            <ZIndex>10</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Tablix Name="Tablix2">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.40497in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>4.31295in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.29735in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox17">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   মামলা নম্বর</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox17</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox19">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   41050105100260240700001</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox19</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <Top>2.24148in</Top>
+            <Left>0.05709in</Left>
+            <Height>0.29735in</Height>
+            <Width>5.71792in</Width>
+            <ZIndex>11</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+          <Tablix Name="Tablix3">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.40497in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>4.31295in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.31944in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox18">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   ট্রান্সজেকশন নম্বর</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox17</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox20">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   ৫৪৫৪৫৪৫৪৫৪৫৪৫৪৪৫২৪</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox19</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <Top>2.53883in</Top>
+            <Left>0.05709in</Left>
+            <Height>0.31944in</Height>
+            <Width>5.71792in</Width>
+            <ZIndex>12</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+          <Tablix Name="Tablix4">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.40497in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>4.31295in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.29293in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox21">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   ট্রান্সজেকশনের সময়</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox17</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox22">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   2024-07-27 16:28:00</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox19</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <Top>2.85827in</Top>
+            <Left>0.05709in</Left>
+            <Height>0.29293in</Height>
+            <Width>5.71792in</Width>
+            <ZIndex>13</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+          <Tablix Name="Tablix6">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.40497in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>4.31295in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.65366in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox29">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   ট্রান্সজেকশন সমূহ</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox29</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox31">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>   চার্জ - ১০০ টাকা</Value>
+                                  <Style>
+                                    <FontFamily>nikoshBAN</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox31</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <Top>3.1512in</Top>
+            <Left>0.05709in</Left>
+            <Height>0.65366in</Height>
+            <Width>5.71792in</Width>
+            <ZIndex>14</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+          <Image Name="Image2">
+            <Source>Embedded</Source>
+            <Value>settlementbanner1</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.0875in</Top>
+            <Left>4.42678in</Left>
+            <Height>0.55917in</Height>
+            <Width>1.32354in</Width>
+            <ZIndex>15</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+          <Textbox Name="Textbox35">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * </Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox35</rd:DefaultName>
+            <Top>0.86472in</Top>
+            <Height>0.18014in</Height>
+            <Width>5.80556in</Width>
+            <ZIndex>16</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox36">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *</Value>
+                    <Style>
+                      <FontFamily>nikoshBAN</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox35</rd:DefaultName>
+            <Top>1.36526in</Top>
+            <Height>0.20779in</Height>
+            <Width>5.80556in</Width>
+            <ZIndex>17</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox37">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>জাবেদা নকল আবেদন ফি এর রশিদ</Value>
+                    <Style>
+                      <FontFamily>kalpurush</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox37</rd:DefaultName>
+            <Top>1.04486in</Top>
+            <Height>0.27874in</Height>
+            <Width>5.80555in</Width>
+            <ZIndex>18</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Image Name="Image5">
+            <Source>Database</Source>
+            <Value>=Parameters!ParamQrCode.Value</Value>
+            <MIMEType>image/bmp</MIMEType>
+            <Sizing>FitProportional</Sizing>
+            <Top>3.91625in</Top>
+            <Left>0.05709in</Left>
+            <Height>0.67708in</Height>
+            <Width>0.86723in</Width>
+            <ZIndex>19</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+        </ReportItems>
+        <Height>4.74958in</Height>
+        <Style />
+      </Body>
+      <Width>5.80556in</Width>
+      <Page>
+        <PageHeight>11.69in</PageHeight>
+        <PageWidth>8.27in</PageWidth>
+        <LeftMargin>1.25in</LeftMargin>
+        <RightMargin>0.5in</RightMargin>
+        <TopMargin>0.75in</TopMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="ParmCompNam1">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ParmFooter1">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ParamQrCode">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ParmCompNam1</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ParmFooter1</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>2</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ParamQrCode</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <EmbeddedImages>
+    <EmbeddedImage Name="settlementbanner2">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="settlementbanner1">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>8c1ac840-2fe8-4df8-a54c-4e4f63146c9e</rd:ReportID>
+</Report>

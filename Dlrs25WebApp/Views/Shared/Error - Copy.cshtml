@@ -1,0 +1,80 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Oops! Something went wrong";
+}
+
+<style>
+    .error-container {
+        background-color: #f8f9fa;
+        padding: 60px 20px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .error-icon {
+        font-size: 5rem;
+        color: #dc3545;
+        margin-bottom: 20px;
+    }
+
+    .error-title {
+        font-size: 2.5rem;
+        color: #343a40;
+        font-weight: 600;
+    }
+
+    .error-message {
+        font-size: 1.25rem;
+        color: #6c757d;
+        margin-bottom: 30px;
+    }
+
+    .request-id {
+        font-size: 1rem;
+        color: #6c757d;
+        margin-top: 20px;
+    }
+
+    .dev-warning {
+        font-size: 0.95rem;
+        color: #856404;
+        background-color: #fff3cd;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 30px;
+        display: inline-block;
+        max-width: 600px;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="error-container">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="error-title">Oops! Something went wrong.</div>
+        <div class="error-message">
+            @(ViewBag.ErrorMessage ?? "An unexpected/null error occurred while processing your request.")
+        </div>
+
+        @if (Model.ShowRequestId)
+        {
+            <div class="request-id">
+                <strong>Request ID:</strong> <code>@Model.RequestId</code>
+            </div>
+        }
+
+        <div class="dev-warning">
+            <strong>Development Mode:</strong><br />
+            To view detailed error information, enable the <code>Development</code> environment by setting the
+            <code>ASPNETCORE_ENVIRONMENT</code> variable to <code>Development</code> and restart the application.
+            <br /><br />
+            <strong>Note:</strong> Do not use Development mode in production!
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome CDN (for the warning icon) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />

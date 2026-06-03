@@ -1,0 +1,37 @@
+﻿@{
+    ViewBag.Title = "Transaction Details";
+}
+
+<h2>Transaction Details</h2>
+
+@if (ViewBag.TransactionDetails != null)
+{
+    <table class="table">
+        <tr>
+            <th>Transaction ID</th>
+            <td>@ViewBag.TransactionDetails.trnx_info.trnx_id</td>
+        </tr>
+        <tr>
+            <th>Amount</th>
+            <td>@ViewBag.TransactionDetails.trnx_info.trnx_amt @ViewBag.TransactionDetails.trnx_info.trnx_currency</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>@ViewBag.TransactionDetails.msg_det</td>
+        </tr>
+        <tr>
+            <th>Payment Timestamp</th>
+            <td>@ViewBag.TransactionDetails.pi_det_info.pay_timestamp</td>
+        </tr>
+        <tr>
+            <th>Payment Instrument</th>
+            <td>@ViewBag.TransactionDetails.pi_det_info.pi_name</td>
+        </tr>
+    </table>
+}
+else
+{
+    <p>No transaction details available.</p>
+}
+
+<p><a href="@Url.Action("Index", "Payment")" class="btn btn-primary">Back to Payment</a></p>

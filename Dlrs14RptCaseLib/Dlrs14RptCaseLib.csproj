@@ -1,0 +1,72 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+	 <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="CaseInfoWeb\Report1W.rdlc" />
+    <None Remove="CaseInfoWeb\RptApilW.rdlc" />
+    <None Remove="CaseInfoWeb\RptCourtFeeReg1W.rdlc" />
+    <None Remove="CaseInfoWeb\RptGenRegister1W.rdlc" />
+    <None Remove="CaseInfoWeb\RptObjection1W.rdlc" />
+    <None Remove="CaseInfoWeb\RptObjectionDraftW.rdlc" />
+    <None Remove="CaseInfoWeb\RptObjectionNotice1W.rdlc" />
+    <None Remove="CaseInfoWeb\RptOrderLetter1W.rdlc" />
+    <None Remove="CaseInfoWeb\RptTransactionsDupW.rdlc" />
+    <None Remove="CaseInfoWeb\RptTransactionsW.rdlc" />
+    <None Remove="CaseInfo\RptApilForm.rdlc" />
+    <None Remove="CaseInfo\RptapilOrderLetter2.rdlc" />
+    <None Remove="CaseInfo\RptApilProtibedon.rdlc" />
+    <None Remove="CaseInfo\RptAplNotice1.rdlc" />
+    <None Remove="CaseInfo\RptCourtFeeReg1.rdlc" />
+    <None Remove="CaseInfo\RptGenRegister1.rdlc" />
+    <None Remove="CaseInfo\RptMoujaOwariReg.rdlc" />
+    <None Remove="CaseInfo\RptObjectDraft.rdlc" />
+    <None Remove="CaseInfo\RptObjection1.rdlc" />
+    <None Remove="CaseInfo\RptObjectionNotice1.rdlc" />
+    <None Remove="CaseInfo\RptOrderLetter1.rdlc" />
+    <None Remove="CaseInfo\RptTransactions.rdlc" />
+    <None Remove="CaseInfo\RptTransactionsCaseApply.rdlc" />
+    <None Remove="CaseInfo\RptTransactionsNew.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="CaseInfoWeb\Report1W.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptApilW.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptCourtFeeReg1W.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptGenRegister1W.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptObjection1W.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptObjectionDraftW.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptObjectionNotice1W.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptOrderLetter1W.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptTransactionsDupW.rdlc" />
+    <EmbeddedResource Include="CaseInfoWeb\RptTransactionsW.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptApilForm.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptapilOrderLetter2.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptApilProtibedon.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptAplNotice1.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptCourtFeeReg1.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptGenRegister1.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptMoujaOwariReg.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptObjectDraft.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptObjection1.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptObjectionNotice1.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptOrderLetter1.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptTransactions.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptTransactionsCaseApply.rdlc" />
+    <EmbeddedResource Include="CaseInfo\RptTransactionsNew.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.26" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dlrs00EntityLib\Dlrs00EntityLib.csproj" />
+  </ItemGroup>
+
+</Project>

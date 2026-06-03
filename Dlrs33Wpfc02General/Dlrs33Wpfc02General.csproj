@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+	<UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.7.25104.5739" />
+    <PackageReference Include="GMap.NET.Core" Version="2.1.7" />
+    <PackageReference Include="GMap.NET.WinForms" Version="2.1.7" />
+    <PackageReference Include="ProjNet" Version="2.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dlrs00EntityLib\Dlrs00EntityLib.csproj" />
+    <ProjectReference Include="..\Dlrs06AppUil\Dlrs06AppUil.csproj" />
+    <ProjectReference Include="..\Dlrs12RptKhatianLib\Dlrs12RptKhatianLib.csproj" />
+    <ProjectReference Include="..\Dlrs31Wpfc00\Dlrs31Wpfc00.csproj" />
+  </ItemGroup>
+
+</Project>

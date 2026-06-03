@@ -1,0 +1,224 @@
+﻿
+
+.main-content {
+/*    width: 80%;*/
+    border-radius: 20px;
+    box-shadow: 0 5px 5px rgba(0,0,0,.4);
+/*    float: right;*/
+    display: flex;
+}
+
+@@media (min-width: 992px) {
+    .main-content {
+        width: 70% !important;
+    }
+}
+
+.company__info {
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+}
+
+@@media screen and (max-width: 640px) {
+    .signIn-form {
+        margin-top: 10px !important;
+    }
+
+    #main-contents {
+        background: #ffffff !important;
+        margin-top: 20px;
+        z-index: 1;
+    }
+
+    #MamlaHead {
+        margin-bottom: 0rem;
+    }
+
+    .form__input {
+        /*                width:100% !important;*/
+        padding: 0.3em .5em .5em;
+        margin: 0.3rem auto !important;
+    }
+
+    .login_form h2 {
+        font-size: 16px;
+    }
+
+    .btn {
+        font-size: 14px;
+        width: 100%;
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+    }
+
+    p {
+        padding-bottom: 0.5em;
+    }
+
+    .login_form {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        width: 90%;
+    }
+
+    .company__info {
+        display: none;
+    }
+}
+
+@@media screen and (min-width: 642px) and (max-width: 800px) {
+    .main-content {
+        width: 70%;
+    }
+}
+
+.login_form {
+    /*            border-top-left-radius: 20px;
+                    border-bottom-left-radius: 20px;*/
+    border-radius: 20px;
+    background-color: #fff;
+    border-top: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    padding: 20px
+}
+
+form {
+    padding: 0 2em;
+}
+
+.form__input {
+    width: 75% !important;
+    border: 0px solid transparent;
+    border-radius: 0;
+    border-bottom: 1px solid #aaa;
+    padding: 1em .5em .5em;
+    padding-left: 2em;
+    outline: none;
+    margin: 1.5em auto;
+    transition: all .5s ease;
+}
+
+    .form__input:focus {
+        border-bottom-color: #008080;
+        box-shadow: 0 0 5px rgba(0,80,80,.4);
+        border-radius: 4px;
+    }
+
+.btn {
+    transition: all .5s ease;
+    width: 50%;
+    border-radius: 30px;
+    color: #008080;
+    font-weight: 600;
+    background-color: #F5F5F5;
+    border: 0.5px solid #008080;
+    margin-top: 1.5em;
+    margin-bottom: 1em;
+}
+
+    .btn:hover, .btn:focus {
+        background-color: #008080;
+        color: #fff;
+    }
+
+.login_form h2 {
+    text-align: center;
+    width: 100%;
+}
+
+#btnSubmit {
+    justify-content: center;
+}
+
+.btnReg {
+    justify-content: center;
+}
+
+.otp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .otp-row .btn {
+        flex: 1;
+        margin-right: 10px;
+    }
+
+    .otp-row .form__input {
+        flex: 2;
+        margin-right: 0;
+    }
+
+.signIn-form .captcha {
+    margin: 15px 0px;
+}
+
+    .signIn-form .captcha .preview {
+        color: #555;
+        width: 100%;
+        text-align: center;
+        height: 40px;
+        line-height: 40px;
+        letter-spacing: 8px;
+        border: 1px dashed #888;
+        font-family: "monospace";
+    }
+
+        .signIn-form .captcha .preview span {
+            display: inline-block;
+            user-select: none;
+        }
+
+    .signIn-form .captcha .captcha-form {
+        display: flex;
+    }
+
+        .signIn-form .captcha .captcha-form input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #888;
+        }
+
+        .signIn-form.captcha .captcha-form .captcha-refresh {
+            width: 40px;
+            border: none;
+            outline: none;
+            width: 40px;
+            border: none;
+            outline: none;
+            background: #888;
+            color: #eee;
+            cursor: pointer;
+        }
+
+/*stared css form slider part  :*/
+ 
+
+.citizen {
+    margin: 0px auto;
+}
+
+    .citizen .login-left {
+        padding-top: 45px !important;
+        padding-left: 50px !important;
+        width: 100% !important;
+    }
+
+@@media screen and (min-width: 200px) and (max-width: 767px) {
+    .navbar-collapse .navbar-nav {
+        background: #f5f7f6 !important;
+        border-radius: 5px;
+        padding: 10px;
+        position: absolute;
+        top: 45px !important;
+        width: 92% !important;
+        z-index: 1000;
+    }
+}

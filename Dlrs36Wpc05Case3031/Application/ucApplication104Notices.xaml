@@ -1,0 +1,1347 @@
+﻿<UserControl
+    x:Class="Dlrs36Wpc05Case3031.Application.ucApplication104Notices"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls;assembly=Dlrs31Wpfc00"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs36Wpc05Case3031.Application"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="মামলার নোটিশ"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel>
+            <StackPanel
+                Height="55"
+                Margin="0,2,0,0"
+                Background="LightYellow"
+                Orientation="Horizontal">
+                <StackPanel
+                    x:Name="stkpSelectMouza"
+                    IsEnabled="True"
+                    Orientation="Horizontal">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ComboBox
+                                x:Name="cmbCaseType"
+                                Uid=""
+                                Width="180"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                IsEnabled="False"
+                                SelectedIndex="0"
+                                SelectionChanged="cmbCaseType_SelectionChanged">
+                                <ComboBoxItem
+                                    Uid="আপত্তি"
+                                    Content="আপত্তি মামলার নোটিশ"
+                                    Foreground="DarkViolet"
+                                    Tag="OBJ" />
+                                <ComboBoxItem
+                                    Uid="আপিল"
+                                    Content="আপিল মামলার নোটিশ"
+                                    Foreground="Black"
+                                    Tag="APL" />
+                            </ComboBox>
+
+                        </StackPanel>
+                        <StackPanel
+                            x:Name="stkpZoneSelect"
+                            Height="24"
+                            Margin="0,2,0,0"
+                            Orientation="Horizontal">
+                            <ComboBox
+                                x:Name="cmbZoneToFind"
+                                Width="180"
+                                Padding="5,5,0,0"
+                                HorizontalAlignment="Left"
+                                AlternationCount="2"
+                                BorderThickness="0"
+                                FontSize="16"
+                                FontWeight="Bold"
+                                ItemContainerStyle="{StaticResource ResourceKey=CmboBoxAlternativeStyle}"
+                                SelectedIndex="0"
+                                SelectionChanged="cmbZoneToFind_SelectionChanged" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel Height="24" Orientation="Horizontal">
+                            <Label
+                                Width="90"
+                                HorizontalContentAlignment="Right"
+                                Content="জরিপের নাম :" />
+                            <ComboBox
+                                x:Name="cmbRSNum"
+                                Width="130"
+                                DisplayMemberPath="rsname"
+                                FontWeight="Bold"
+                                SelectedIndex="0"
+                                SelectedValuePath="rsnum"
+                                SelectionChanged="CmbRSNum_SelectionChanged"
+                                ToolTip="{Binding ElementName=cmbRSNum, Path=Text}">
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="{x:Type ComboBoxItem}">
+                                        <Setter Property="ToolTip">
+                                            <Setter.Value>
+                                                <TextBlock Margin="3" Text="{Binding Path=rsname}" />
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel
+                            Height="24"
+                            Margin="0,2,0,0"
+                            Orientation="Horizontal">
+                            <Label
+                                Width="90"
+                                Padding="0,2,5,0"
+                                HorizontalContentAlignment="Right"
+                                Content="সম্পাদন স্তর :"
+                                Foreground="{Binding ElementName=cmbKhatStatus, Path=Foreground}" />
+                            <ComboBox
+                                x:Name="cmbKhatStatus"
+                                Width="130"
+                                Background="Transparent"
+                                FontWeight="Bold"
+                                IsEnabled="False"
+                                IsTabStop="False"
+                                SelectedIndex="3"
+                                SelectionChanged="CmbKhatStatus_SelectionChanged">
+                                <ComboBoxItem
+                                    Content="বুঝারত স্তর"
+                                    Foreground="DarkBlue"
+                                    Tag="0" />
+                                <ComboBoxItem
+                                    Content="তসদিক স্তর"
+                                    Foreground="Red"
+                                    Tag="1" />
+                                <ComboBoxItem
+                                    Content="খসড়া প্রকাশনা স্তর"
+                                    Foreground="Maroon"
+                                    Tag="2" />
+                                <ComboBoxItem
+                                    Content="আপত্তি মামলা"
+                                    Foreground="DarkViolet"
+                                    Tag="3" />
+                                <ComboBoxItem
+                                    Content="আপিল মামলা"
+                                    Foreground="Black"
+                                    Tag="4" />
+                                <ComboBoxItem
+                                    Content="চূড়ান্ত যাঁচ স্তর"
+                                    Foreground="Black"
+                                    Tag="5" />
+                                <ComboBoxItem
+                                    Content="চূড়ান্ত প্রকাশনা স্তর"
+                                    Foreground="Black"
+                                    Tag="6" />
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal">
+                                <Label
+                                    Width="47"
+                                    HorizontalContentAlignment="Right"
+                                    Content="বিভাগ :" />
+                                <Label
+                                    x:Name="lblDiviName"
+                                    Width="119"
+                                    Height="24"
+                                    Padding="5,2,0,0"
+                                    Background="#FFEAEAEA"
+                                    BorderBrush="Silver"
+                                    BorderThickness="1"
+                                    FontWeight="Bold"
+                                    Tag="" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label
+                                Width="47"
+                                HorizontalContentAlignment="Right"
+                                Content="জেলা :" />
+                            <CUC:AutoComplete
+                                x:Name="autoDistSearch"
+                                Width="120"
+                                Height="24"
+                                Delay="500"
+                                DisplayMemberPath="unitdesc1"
+                                FontWeight="Bold"
+                                GotFocus="AutoDistSearch_GotFocus"
+                                MouseDoubleClick="AutoAreaSearch_MouseDoubleClick"
+                                PatternChanged="AutoDistSearch_PatternChanged"
+                                SelectedValuePath="unitcod"
+                                SelectionChanged="AutoAreaSearch_SelectionChanged"
+                                Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                ToolTip="সকল জেলার তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                <CUC:AutoComplete.ContextMenu>
+                                    <ContextMenu Width="215" MaxHeight="500" />
+                                </CUC:AutoComplete.ContextMenu>
+                            </CUC:AutoComplete>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label
+                                Width="84"
+                                HorizontalContentAlignment="Right"
+                                Content="উপজেলা/থানা :" />
+                            <CUC:AutoComplete
+                                x:Name="autoThanaSearch"
+                                Width="120"
+                                Height="24"
+                                Delay="500"
+                                DisplayMemberPath="unitdesc1"
+                                FontWeight="Bold"
+                                GotFocus="AutoThanaSearch_GotFocus"
+                                MouseDoubleClick="AutoAreaSearch_MouseDoubleClick"
+                                PatternChanged="AutoThanaSearch_PatternChanged"
+                                SelectedValuePath="unitcod"
+                                SelectionChanged="AutoAreaSearch_SelectionChanged"
+                                Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                ToolTip="সকল উপজেলা/থানার তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                <CUC:AutoComplete.ContextMenu>
+                                    <ContextMenu Width="190" MaxHeight="500" />
+                                </CUC:AutoComplete.ContextMenu>
+                            </CUC:AutoComplete>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label
+                                Width="84"
+                                HorizontalContentAlignment="Right"
+                                Content="মৌজা ও জে.এল:" />
+                            <CUC:AutoComplete
+                                x:Name="autoMouzaSearch"
+                                Width="120"
+                                Height="24"
+                                Delay="500"
+                                DisplayMemberPath="unitdesc1"
+                                FontWeight="Bold"
+                                GotFocus="AutoMouzaSearch_GotFocus"
+                                MouseDoubleClick="AutoAreaSearch_MouseDoubleClick"
+                                PatternChanged="AutoMouzaSearch_PatternChanged"
+                                SelectedValuePath="unitcod"
+                                SelectionChanged="AutoAreaSearch_SelectionChanged"
+                                Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                ToolTip="সকল মৌজার তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                <CUC:AutoComplete.ContextMenu>
+                                    <ContextMenu Width="190" MaxHeight="500" />
+                                </CUC:AutoComplete.ContextMenu>
+                            </CUC:AutoComplete>
+                        </StackPanel>
+
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="10,0,0,0">
+
+                    <StackPanel
+                        Margin="0,5,0,0"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+
+                        <Button
+                            x:Name="btnNewNext"
+                            Width="120"
+                            Height="24"
+                            HorizontalAlignment="Left"
+                            Click="BtnNewNext_Click"
+                            Content="মৌজাটি নির্বাচিত হোক"
+                            Style="{StaticResource StdBtnStyle02}" />
+
+
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel
+                    x:Name="stkPrintRpt01"
+                    Orientation="Horizontal"
+                    Visibility="Collapsed">
+                    <StackPanel Margin="5,0,0,0">
+                        <StackPanel Height="24" Orientation="Horizontal">
+                            <Label
+                                Width="70"
+                                HorizontalContentAlignment="Right"
+                                Content="মুদ্রণের ধরণ :" />
+                        </StackPanel>
+                        <StackPanel Margin="0,5,0,0" HorizontalAlignment="Left">
+                            <Label
+                                Width="70"
+                                HorizontalContentAlignment="Right"
+                                Content="প্রতিবেদন :" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Margin="5,0,0,0">
+                        <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+
+
+                            <StackPanel Height="24" Orientation="Horizontal">
+                                <CUC:ComboOutputOption
+                                    x:Name="cmbOutputOption"
+                                    Width="150"
+                                    Height="24" />
+                                <StackPanel HorizontalAlignment="Right">
+                                    <Button
+                                        x:Name="btnGenerate"
+                                        Width="90"
+                                        Height="24"
+                                        Margin="10,0,0,0"
+                                        HorizontalAlignment="Right"
+                                        Click="btnGenerate_Click"
+                                        Content="প্রতিবেদন মুদ্রণ"
+                                        FontWeight="Bold"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+
+                            </StackPanel>
+
+                            <StackPanel>
+                                <ComboBox
+                                    x:Name="cmbRptName"
+                                    Height="24"
+                                    Margin="0,5,0,0"
+                                    FontWeight="Bold"
+                                    SelectedIndex="0"
+                                    SelectionChanged="cmbRptName_SelectionChanged">
+                                    <ComboBoxItem
+                                        Uid="NOTICE01"
+                                        Content="মামলা নোটিশ"
+                                        Foreground="Blue"
+                                        Tag="NOTICE01" />
+
+                                </ComboBox>
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </StackPanel>
+            </StackPanel>
+            <Grid x:Name="gridshownotice01" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal">
+
+                    <StackPanel
+                        x:Name="searchview01"
+                        Width="900"
+                        HorizontalAlignment="Left">
+
+                        <Border
+                            Padding="10"
+                            BorderBrush="Maroon"
+                            BorderThickness="1"
+                            CornerRadius="5">
+                            <StackPanel
+                                Height="80"
+                                Margin="0,10,0,0"
+                                Orientation="Vertical">
+                                <StackPanel
+                                    Height="24"
+                                    Margin="0,0,0,0"
+                                    VerticalAlignment="Top"
+                                    Orientation="Horizontal">
+                                    <TextBlock VerticalAlignment="Center" Text="অনুমোদনের তারিখ:" />
+                                    <xctk:DateTimePicker
+                                        x:Name="dtpDateFrom"
+                                        Width="92"
+                                        FontFamily="NikoshBAN"
+                                        FormatString="dd-MM-yyyy"
+                                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                                    <TextBlock
+                                        Width="70"
+                                        VerticalAlignment="Center"
+                                        Text="হতে"
+                                        TextAlignment="Center" />
+                                    <xctk:DateTimePicker
+                                        x:Name="dtpDateTo"
+                                        Width="92"
+                                        FontFamily="NikoshBAN"
+                                        FormatString="dd-MM-yyyy"
+                                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                                    <TextBlock
+                                        Width="30"
+                                        VerticalAlignment="Center"
+                                        Text="  পর্যন্ত"
+                                        TextAlignment="Center" />
+
+
+                                    <TextBlock
+                                        Width="70"
+                                        VerticalAlignment="Center"
+                                        Text="মামলা নম্বর: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox x:Name="txtCaseApplicantName1" Width="110" />
+                                    <TextBlock
+                                        Width="80"
+                                        VerticalAlignment="Center"
+                                        Text="খতিয়ান নম্বর: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox x:Name="khtnum1" Width="110" />
+
+                                </StackPanel>
+
+                                <StackPanel
+                                    Height="24"
+                                    Margin="0,10,0,0"
+                                    Orientation="Horizontal">
+
+                                    <TextBlock
+                                        Width="84"
+                                        VerticalAlignment="Center"
+                                        Text="সাবেক দাগ: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox x:Name="txtCasenoticedag01" Width="92" />
+                                    <TextBlock
+                                        Width="70"
+                                        VerticalAlignment="Center"
+                                        Text="দাগ নম্বর: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox x:Name="txtCasedagnum1s" Width="92" />
+
+                                    <TextBlock
+                                        Width="100"
+                                        VerticalAlignment="Center"
+                                        Text="মোবাইল নম্বর: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox x:Name="prsphnum01" Width="110" />
+                                    <TextBlock
+                                        Width="80"
+                                        VerticalAlignment="Center"
+                                        Text="পর্যায়: "
+                                        TextAlignment="Right" />
+                                    <ComboBox
+                                        x:Name="cmbcase"
+                                        Width="110"
+                                        SelectedIndex="0">
+                                        <ComboBoxItem
+                                            Uid="APPROVED"
+                                            Content="অনুমোদিত আবেদন"
+                                            Tag="অনুমোদিত আবেদন" />
+                                        <ComboBoxItem
+                                            Uid="noticestatus01"
+                                            Content="নোটিশকৃত"
+                                            Tag="নোটিশকৃত" />
+                                    </ComboBox>
+                                    <Button
+                                        x:Name="btnShowApplyList"
+                                        Width="90"
+                                        Height="24"
+                                        Margin="20,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        Click="btnShowApplyList_Click"
+                                        Content="তালিকা"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Margin="0,0,0,0">
+                            <DataGrid
+                                x:Name="dgvApplicationList"
+                                Height="300"
+                                Margin="0,10,0,0"
+                                AlternatingRowBackground="#FFFFF9F9"
+                                AlternationCount="2"
+                                AutoGenerateColumns="False"
+                                Background="Transparent"
+                                CanUserAddRows="False"
+                                CanUserDeleteRows="False"
+                                Cursor="Hand"
+                                FontFamily="NikoshBAN"
+                                FrozenColumnCount="4"
+                                HeadersVisibility="Column"
+                                HorizontalGridLinesBrush="LightGray"
+                                ItemsSource="{Binding DataList}"
+                                KeyUp="dgvApplicationList_KeyUp"
+                                MouseDoubleClick="dgvApplicationList_MouseDoubleClick"
+                                PreviewKeyDown="dgvApplicationList_PreviewKeyDown"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                SelectionUnit="FullRow"
+                                VerticalGridLinesBrush="LightGray">
+
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Width="30">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <CheckBox
+                                                    x:Name="HeaderCheckBox"
+                                                    Click="HeaderCheckBox_Click"
+                                                    Content="✓" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Click="CheckBox_Click_1"
+                                                    IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+
+
+
+
+                                    <DataGridTemplateColumn Width="70">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Width="70"
+                                                    VerticalAlignment="Top"
+                                                    Text="ক্রমিক নম্বর"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="0,2,2,0"
+                                                    Text="{Binding slnum}"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+
+
+                                    <DataGridTemplateColumn Width="70">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Width="70"
+                                                    VerticalAlignment="Top"
+                                                    Text="দাগ নম্বর"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="0,2,2,0"
+                                                    Text="{Binding pltnum}"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+
+                                    <DataGridTemplateColumn Width="90">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Width="90"
+                                                    VerticalAlignment="Top"
+                                                    Text="আবেদন নং"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="0,2,2,0"
+                                                    Text="{Binding applid1}"
+                                                    TextAlignment="Center"
+                                                    ToolTip="{Binding lscapplid}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!--  DataGridTemplateColumn for "খতিয়ান নম্বর"  -->
+                                    <DataGridTemplateColumn Width="90">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Width="90"
+                                                    VerticalAlignment="Top"
+                                                    Text="খতিয়ান নম্বর"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="0,2,2,0"
+                                                    Text="{Binding khtnum}"
+                                                    TextAlignment="Center"
+                                                    ToolTip="{Binding khtnum}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!--  DataGridTemplateColumn for "আবেদনকারী নাম, পিতার নাম ও ফোন নং"  -->
+                                    <DataGridTemplateColumn Width="450">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    VerticalAlignment="Top"
+                                                    Text="আবেদনকারী নাম, পিতার নাম ও ফোন নং"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" ToolTip="{Binding prsaddress1a}">
+                                                    <TextBlock
+                                                        Padding="0,2,2,0"
+                                                        Text="{Binding sidetype1a}"
+                                                        TextAlignment="Center" />
+                                                    <TextBlock Text=" : " />
+                                                    <TextBlock
+                                                        Padding="0,2,2,0"
+                                                        Text="{Binding prsname1a}"
+                                                        TextAlignment="Center" />
+                                                    <TextBlock Text=", জা.প. নং : " />
+                                                    <TextBlock Text="{Binding prsnidnum1a}" />
+                                                    <TextBlock Text=", পিতা : " />
+                                                    <TextBlock Text="{Binding prsfather1a}" />
+                                                    <TextBlock Text=", ফোন : " />
+                                                    <TextBlock Text="{Binding prsphone1a}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!--  DataGridTemplateColumn for "প্রতিপক্ষের নাম, পিতার নাম ও ফোন নং"  -->
+                                    <DataGridTemplateColumn Width="450">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    VerticalAlignment="Top"
+                                                    Text="প্রতিপক্ষের নাম, পিতার নাম ও ফোন নং"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" ToolTip="{Binding prsaddress2o}">
+                                                    <TextBlock
+                                                        Padding="0,2,2,0"
+                                                        Text="{Binding sidetype2o}"
+                                                        TextAlignment="Center" />
+                                                    <TextBlock Text=" : " />
+                                                    <TextBlock
+                                                        Padding="0,2,2,0"
+                                                        Text="{Binding prsname2o}"
+                                                        TextAlignment="Center" />
+                                                    <TextBlock Text=", জা.প. নং : " />
+                                                    <TextBlock Text="{Binding prsnidnum2o}" />
+                                                    <TextBlock Text=", পিতা : " />
+                                                    <TextBlock Text="{Binding prsfather2o}" />
+                                                    <TextBlock Text=", ফোন : " />
+                                                    <TextBlock Text="{Binding prsphone2o}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!--  DataGridTemplateColumn for "মামলার পর্যায়"  -->
+                                    <DataGridTemplateColumn Width="100">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Width="90"
+                                                    VerticalAlignment="Top"
+                                                    Text="মামলার পর্যায়"
+                                                    TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel
+                                                    Margin="0,0,2,0"
+                                                    HorizontalAlignment="Center"
+                                                    Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Padding="0,2,0,0"
+                                                        Text="{Binding aplystat}"
+                                                        TextAlignment="Center" />
+                                                    <TextBlock Text="" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                        </StackPanel>
+
+                        <StackPanel>
+                            <Button
+                                x:Name="btnntc01"
+                                Width="110"
+                                Height="24"
+                                Margin="0,20,10,0"
+                                HorizontalAlignment="Right"
+                                Click="btnntc01_Click"
+                                Content="নোটিশ এর জন্য প্রস্তুত"
+                                Style="{StaticResource StdBtnStyle02}" />
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <StackPanel
+                        Width="1"
+                        Margin="5,0,5,0"
+                        Background="Red"
+                        Orientation="Vertical" />
+
+                    <StackPanel Width="400">
+                        <Border
+                            Padding="6,10,0,10"
+                            BorderBrush="Maroon"
+                            BorderThickness="1"
+                            CornerRadius="5">
+                            <StackPanel Height="90" Margin="0,0,0,0">
+                                <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="65"
+                                        VerticalAlignment="Center"
+                                        Text="নোটিশ তারিখ: "
+                                        TextAlignment="Right" />
+                                    <xctk:DateTimePicker
+                                        x:Name="dtpDateFrom1"
+                                        Width="92"
+                                        Height="20"
+                                        HorizontalContentAlignment="Left"
+                                        FontFamily="NikoshBAN"
+                                        FormatString="dd-MM-yyyy"
+                                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                                    <TextBlock
+                                        Width="32"
+                                        VerticalAlignment="Center"
+                                        Text="হতে"
+                                        TextAlignment="Center" />
+                                    <xctk:DateTimePicker
+                                        x:Name="dtpDateTo1"
+                                        Width="92"
+                                        Height="20"
+                                        HorizontalContentAlignment="Left"
+                                        FontFamily="NikoshBAN"
+                                        FormatString="dd-MM-yyyy"
+                                        Style="{StaticResource StdDateTimePickerStyle01}" />
+                                    <TextBlock
+                                        Width="30"
+                                        VerticalAlignment="Center"
+                                        Text="পর্যন্ত"
+                                        TextAlignment="Center" />
+                                    <Button
+                                        x:Name="searchbtn01"
+                                        Width="70"
+                                        Height="24"
+                                        Margin="5,0,0,0"
+                                        Click="searchbtn01_Click"
+                                        Content="তালিকা"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    Height="24"
+                                    Margin="0,10,0,0"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="50"
+                                        VerticalAlignment="Center"
+                                        Text="নোটিশ নং: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtnotice01"
+                                        Width="50"
+                                        Height="20" />
+                                    <TextBlock
+                                        Width="60"
+                                        VerticalAlignment="Center"
+                                        Text="দাগ নম্বর: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtdag01"
+                                        Width="60"
+                                        Height="20" />
+                                    <TextBlock
+                                        Width="67"
+                                        VerticalAlignment="Center"
+                                        Text="খতিয়ান নং: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtkht01"
+                                        Width="80"
+                                        Height="20" />
+                                    <!--<Button x:Name="searchbtn01" Content="তালিকা" Style="{StaticResource StdBtnStyle02}" Height="24" Width="40" Margin="15,0,0,0" Click="searchbtn01_Click"/>-->
+                                </StackPanel>
+
+                                <StackPanel
+                                    Height="24"
+                                    Margin="0,10,0,0"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="50"
+                                        VerticalAlignment="Center"
+                                        Text="মামলা নং: "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtappid"
+                                        Width="170"
+                                        Height="20"
+                                        FontSize="12" />
+                                    <TextBlock
+                                        Width="57"
+                                        Margin="10,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Text="প্রিন্ট সংখ্য়া: " />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="NumberOfSetsTextBox"
+                                        Width="80"
+                                        Height="20" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Width="400">
+                            <DataGrid
+                                x:Name="dgvNoticeList"
+                                Width="400"
+                                Height="300"
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Left"
+                                AutoGenerateColumns="False"
+                                Background="Transparent"
+                                CanUserResizeRows="False"
+                                Cursor="Hand"
+                                FontSize="12"
+                                FontWeight="Normal"
+                                HeadersVisibility="Column"
+                                HorizontalGridLinesBrush="LightCoral"
+                                IsReadOnly="True"
+                                KeyUp="dgvNoticeList_KeyUp"
+                                MouseDoubleClick="dgvNoticeList_MouseDoubleClick"
+                                PreviewKeyDown="dgvNoticeList_PreviewKeyDown"
+                                RowBackground="Azure"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                SelectionUnit="FullRow"
+                                VerticalGridLinesBrush="LightCoral">
+                                <DataGrid.Columns>
+
+
+                                    <DataGridTemplateColumn Width="30" Header="">
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <CheckBox
+                                                    x:Name="SelectAllCheckBox"
+                                                    HorizontalAlignment="Center"
+                                                    Click="SelectAllCheckBox_Click" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="40" Header="ক্রমিক">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                                    <TextBlock
+                                                        VerticalAlignment="Top"
+                                                        FontFamily="NikoshBAN"
+                                                        Text="{Binding slnum}" />
+                                                    <TextBlock VerticalAlignment="Top" Text=") " />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTemplateColumn Width="50" Header="নোটিশ নং">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="5,0,0,0"
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding lscntcid}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTemplateColumn Width="70" Header="পূর্ববর্তী নোটিশ">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="5,0,0,0"
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding refntcid}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTemplateColumn Width="70" Header="মামলা নং">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="5,0,0,0"
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding LscapplidLast09Digits}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTemplateColumn Width="50" Header="দাগ নম্বর">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="5,0,0,0"
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding pltnum}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="50" Header="খতিয়ান">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="5,0,0,0"
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding khtnum}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+
+                                    <DataGridTemplateColumn Width="80" Header="নোটিশ ইস্যুর তারিখ">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="5,0,0,0"
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding lscntcdat, StringFormat='dd/MM/yyyy'}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTemplateColumn Width="80" Header="শুনানির তারিখ">
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                <Setter Property="FontWeight" Value="Bold" />
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Padding="5,0,0,0"
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding heardat, StringFormat='dd/MM/yyyy'}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <Grid
+                x:Name="gridshownotice02"
+                Margin="0,20,0,0"
+                Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1159*" />
+                    <ColumnDefinition Width="176*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
+
+                    <StackPanel Width="305" Margin="0,0,0,0">
+                        <StackPanel>
+                            <StackPanel
+                                x:Name="stkpOwnerNav1"
+                                Height="20"
+                                Margin="137,0,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Background="#FFEEEDE4"
+                                IsEnabled="{Binding ElementName=dgvApplicant, Path=IsEnabled}"
+                                Orientation="Horizontal"
+                                Visibility="Visible">
+
+                                <Button
+                                    x:Name="btnOwnerNav1Top"
+                                    Width="30"
+                                    Padding="0,0,0,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Content="|&lt;"
+                                    Focusable="False"
+                                    ToolTip="First record" />
+                                <Button
+                                    x:Name="btnOwnerNav1Prev"
+                                    Width="25"
+                                    Margin="5,0,0,0"
+                                    Padding="0,0,0,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Content="&lt;"
+                                    Focusable="False"
+                                    ToolTip="Previous record" />
+                                <Button
+                                    x:Name="btnOwnerNav1Next"
+                                    Width="25"
+                                    Margin="5,0,0,0"
+                                    Padding="0,0,0,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Content="&gt;"
+                                    Focusable="False"
+                                    ToolTip="Next record" />
+                                <Button
+                                    x:Name="btnOwnerNav1Bottom"
+                                    Width="30"
+                                    Margin="5,0,0,0"
+                                    Padding="0,0,0,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Content="&gt;|"
+                                    Focusable="False"
+                                    ToolTip="Last record" />
+                                <Button
+                                    x:Name="btnOwnerNav1Delete"
+                                    Width="30"
+                                    Margin="10,0,0,0"
+                                    Padding="0,0,0,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Click="btnOwnerNav1_Click"
+                                    Content="[ x ]"
+                                    Focusable="False"
+                                    ToolTip="Delete record" />
+
+                            </StackPanel>
+                        </StackPanel>
+                        <DataGrid
+                            x:Name="dgvHearingPressentobjec1"
+                            Width="300"
+                            Height="400"
+                            AutoGenerateColumns="False"
+                            CanUserResizeRows="False"
+                            Cursor="Hand"
+                            FontSize="12"
+                            FontWeight="Normal"
+                            HeadersVisibility="Column"
+                            HorizontalGridLinesBrush="LightCoral"
+                            IsReadOnly="True"
+                            RowBackground="Azure"
+                            ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            SelectionMode="Single"
+                            SelectionUnit="FullRow"
+                            VerticalGridLinesBrush="LightCoral">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="35" Header="ক্রমিক">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                        </Style>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Margin="0,0,5,0"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                FontFamily="NikoshBAN"
+                                                Text="{Binding slnum}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Width="80" Header="দাগ নম্বর">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                        </Style>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Margin="0,0,5,0"
+                                                VerticalAlignment="Top"
+                                                FontFamily="NikoshBAN"
+                                                Text="{Binding pltnum}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Width="100" Header="আবেদন নং">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                        </Style>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Padding="5,0,0,0"
+                                                FontFamily="NikoshBAN"
+                                                Text="{Binding applid1}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Width="100" Header="খতিয়ান নম্বর">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                        </Style>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Padding="5,0,0,0"
+                                                FontFamily="NikoshBAN"
+                                                Text="{Binding khtnum}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+
+                    <StackPanel
+                        Width="650"
+                        Height="420"
+                        Margin="10,0,10,0"
+                        Background="Azure">
+                        <Viewbox
+                            Margin="5,5,5,5"
+                            VerticalAlignment="Top"
+                            Stretch="Fill">
+                            <StackPanel>
+                                <TextBlock
+                                    x:Name="txtbNoticeTitle"
+                                    HorizontalAlignment="Center"
+                                    FontWeight="Bold"
+                                    Text="প্রজাস্বত্ব বিধিমালা ১৯৫৫ এর ৩০ বিধিমতে আপত্তি মামলার নোটিশ" />
+                                <TextBlock
+                                    Margin="0,10,0,10"
+                                    HorizontalAlignment="Center"
+                                    FontSize="20"
+                                    FontWeight="Bold"
+                                    Text="নোটিশ" />
+
+                                <StackPanel Margin="0,10,0,0">
+                                    <TextBlock x:Name="txtbNoticeLine1" Text="যেহেতু প্রজাস্বত্ব বিধিমালা ১৯৫৫ এর ৩০ বিধি মোতাবেক উপরোল্লিখিত আপত্তি মামলা দায়ের করা হইয়াছে এবং বিচারের জন্য" />
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                    <TextBlock
+                                        x:Name="txtbNoticeDate"
+                                        Uid="01-Jun-2024"
+                                        Width="90"
+                                        Background="Azure"
+                                        FontWeight="Bold"
+                                        Foreground="Maroon"
+                                        Text="০১/জুন/২০২৪"
+                                        TextAlignment="Center" />
+                                    <xctk:DateTimePicker
+                                        x:Name="dtpNoticeExeDate1"
+                                        Width="20"
+                                        FontFamily="NikoshBAN"
+                                        Style="{StaticResource StdDateTimePickerStyle01}"
+                                        ValueChanged="dtpNoticeExeDate1_ValueChanged" />
+                                    <TextBlock Text=" ইং তারিখ ধার্য্য করা হইয়াছে," />
+                                </StackPanel>
+                                <StackPanel Margin="0,15,0,5" Orientation="Horizontal">
+                                    <TextBlock Text="সেমতে আপনাকে এতদ্বারা অবগত করা যাইতেছে যে, আগামী " />
+                                    <TextBlock Text="{Binding ElementName=txtbNoticeDate, Path=Text}" />
+                                    <TextBlock Text=" ইং তারিখে " />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtAttndTime"
+                                        Width="120"
+                                        Height="22"
+                                        Padding="5,0,0,2"
+                                        Background="Transparent"
+                                        BorderBrush="Maroon" />
+                                    <TextBlock Text=" ঘটিকার সময় " />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="উপজেলা সেটেলমেন্ট অফিস, " />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtAttndOffice"
+                                        Width="180"
+                                        Height="22"
+                                        Padding="5,0,0,2"
+                                        Background="Transparent"
+                                        BorderBrush="Maroon" />
+                                    <TextBlock Text=" কার্যালয়ে সশরীরে অথবা যথোপযুক্ত প্রতিনিধির মাধ্যমে" />
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                    <TextBlock x:Name="txtbNoticeLine5" Text="হাজির হয়ে আপনার আপত্তি মামলার স্বপক্ষে দালিলিক সাক্ষ্য ও প্রমাণাদি উপস্থাপন করবেন। আপনি নির্দিষ্ট সময়ে উপস্থিত না হলে" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="আইনানুযায়ী ব্যবস্থা গ্রহণ করা হবে।" />
+                                </StackPanel>
+                                <StackPanel Margin="0,15,0,5" Orientation="Horizontal">
+                                    <TextBlock Text="প্রকাশ থাকে যে, দ্বিতীয়পক্ষ প্রথম নোটিশের সঙ্গে আরজির একটি কপি পাবেন।" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,20,0,0"
+                                    VerticalAlignment="Top"
+                                    Orientation="Horizontal">
+
+                                    <TextBlock
+                                        Width="50"
+                                        Text="তারিখ : "
+                                        TextAlignment="Right" />
+                                    <TextBlock
+                                        x:Name="txtbNoticeCirDate"
+                                        Uid="01-Jun-2024"
+                                        Width="90"
+                                        Background="Azure"
+                                        FontWeight="Bold"
+                                        Foreground="Maroon"
+                                        Text="০১/জুন/২০২৪"
+                                        TextAlignment="Center" />
+                                    <xctk:DateTimePicker
+                                        x:Name="dtpNoticeCirDate1"
+                                        Width="20"
+                                        FontFamily="NikoshBAN"
+                                        Style="{StaticResource StdDateTimePickerStyle01}"
+                                        ValueChanged="dtpNoticeCirDate1_ValueChanged" />
+                                    <TextBlock
+                                        Width="70"
+                                        Text="নোটিশ নং : "
+                                        TextAlignment="Right" />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtNoticeNum"
+                                        Uid="0000"
+                                        Width="50"
+                                        FontFamily="NikoshBAN"
+                                        IsEnabled="False"
+                                        Style="{StaticResource wtxtBx}"
+                                        Text="0000" />
+                                    <TextBlock
+                                        Width="60"
+                                        Margin="5,0,0,0"
+                                        Text="সুত্র নং : " />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtNoticeRefNo"
+                                        Uid="92035"
+                                        Width="60"
+                                        FontFamily="NikoshBAN"
+                                        IsEnabled="False"
+                                        Style="{StaticResource wtxtBx}" />
+                                    <Label
+                                        Width="60"
+                                        Padding="0"
+                                        HorizontalContentAlignment="Right"
+                                        Content="মোকাম : " />
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtHearingPlace"
+                                        Width="100"
+                                        Height="22"
+                                        Padding="5,0,0,2"
+                                        Background="Transparent"
+                                        BorderBrush="Maroon" />
+
+                                </StackPanel>
+                                <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                    <TextBlock Text="রাজস্ব কর্মকর্তার নাম ও পদবী: " />
+                                    <CUC:AutoComplete
+                                        x:Name="autoUserSearch"
+                                        Width="450"
+                                        Height="24"
+                                        Delay="500"
+                                        DisplayMemberPath="resdesc1"
+                                        FontFamily="NikoshBAN"
+                                        IsEditable="False"
+                                        IsEnabled="False"
+                                        SelectedValuePath="rescode"
+                                        Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                        ToolTip="সকল সম্ভাভ্য ব্যবহারকারীর তালিকা">
+                                        <CUC:AutoComplete.ContextMenu>
+                                            <ContextMenu Width="700" Height="500" />
+                                        </CUC:AutoComplete.ContextMenu>
+                                    </CUC:AutoComplete>
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,5,5,0"
+                                    HorizontalAlignment="Right"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        x:Name="txtbNoticeUpdateMessage"
+                                        HorizontalAlignment="Center"
+                                        FontWeight="Bold"
+                                        Foreground="Red"
+                                        Text="[New Entry]" />
+                                    <Button
+                                        x:Name="btnNoticeUpdate"
+                                        Width="110"
+                                        Height="24"
+                                        Margin="200,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        Click="btnNoticeUpdate_Click"
+                                        Content="তথ্যভান্ডারে সংরক্ষণ"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Viewbox>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

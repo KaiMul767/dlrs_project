@@ -1,0 +1,348 @@
+﻿
+
+@{
+    ViewBag.Title = "CasePasswordRecovery";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    @model Dlrs00EntityLib.CustomClasses.Messages
+}
+
+
+@section Styles {
+    <style>
+        #resetOtpBtn {
+            background-color: #4f985f;
+        }
+
+            #resetOtpBtn:hover {
+                background-color: green;
+            }
+    </style>
+}
+
+
+
+
+<!-- Modal -->
+@* css: *@
+<style>
+    * {
+        font-family: Kalpurush;
+    }
+    /* Modal styles */
+    .modal {
+        /*display: none;*/ /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(10, 10, 10,0.8); /* Dimmed background */
+    }
+
+    /*    #passwordModal {
+        display: none;
+    }*/
+
+    /* Modal content */
+    .modal-content {
+        position: absolute;
+        top: 54%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #c0d8e8f5;
+        padding: 20px;
+        border-radius: 30px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 400px;
+        height: 380px;
+    }
+
+    @@media (min-width: 700px) {
+        .modal-content {
+            width: 560px;
+            height: 363px;
+            padding-top: 64px;
+            box-shadow: 0px 4px 6px rgb(149 144 140 / 92%);
+            background-color: white;
+        }
+    }
+
+    .modal-content h2 {
+        padding-top: 12px;
+        color: darkgreen;
+        font-weight: bold;
+    }
+    /* Close button */
+    .modal-content .close {
+        position: absolute;
+        top: 8px;
+        right: 24px;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        color: black;
+    }
+
+    /* Input and button styling */
+    #otpInput {
+        padding: 10px;
+        /*        margin: 30px auto;*/
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        width: 170px;
+    }
+
+    .modal-content .btn {
+        padding: 10px 20px;
+        background-color: #2d6e2b;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        margin: 0px auto;
+        width: auto
+    }
+
+    .btn:hover {
+        background-color: green;
+    }
+
+    #newPassword, #confirmPassword {
+        padding: 10px;
+        margin: 0px auto;
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        width: 200px;
+    }
+
+    .closebtn, .updatebtn {
+        color: white;
+        padding: 10px 15px;
+        margin: 0px auto;
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        width: auto;
+    }
+
+    .updatebtn {
+        background-color: #4f985f;
+    }
+
+        .updatebtn:hover {
+            background-color: green;
+        }
+
+    .closebtn {
+        background-color: #303b34 !important;
+    }
+
+        .closebtn:hover {
+            background-color: black;
+        }
+
+    .buttons {
+        margin-top: 24px;
+    }
+
+    #resendOtpBtn {
+        border-radius: 15px;
+        padding: 9px 10px;
+        width: auto;
+        background-color: #7c7c7c;
+    }
+
+        #resendOtpBtn:hover {
+            background-color: darkolivegreen;
+        }
+
+        #resendOtpBtn:disabled {
+            pointer-events: none; /* Prevents clicking & hovering */
+            opacity: 0.5; /* Reduce opacity to indicate disabled state */
+            cursor: not-allowed; /* Change cursor to indicate it's disabled */
+        }
+
+    .resendui {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 24px;
+    }
+</style>
+
+<!-- Modal -->
+<div id="otpModal" class="">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>ওটিপি ভেরিফিকেশন </h2>
+        <form method="post" action="/Case/OtpIsValid">
+            <div>
+
+                <p style="color: #be1425; text-align: center; font-family: kalpurush; margin-bottom:0px;">@(TempData["Message"] ?? "")</p>
+                <p id="countdownTimer" style="font-size: 20px; font-weight: bold; color: red; font-family:NikoshBAN"></p>
+
+
+                <div class="resendui">
+                    <input type="text" name="submitotp" id="otpInput" placeholder="ওটিপি লিখুন (ইংরেজীতে)" />
+                    <p id="resendCountdown" style="font-size: 16px; font-weight: bold; color: blue; width:55px; margin-bottom:0px; margin-top:10px;  font-family:NikoshBAN"></p>
+                    <button id="resendOtpBtn" style="border:none; color:white;"> আবার পাঠান  </button>
+                </div>
+                <br />
+            </div>
+
+            <button type="submit" id="verifyOtpBtn" class="btn">ওটিপি যাচাই </button>
+        </form>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        var countdownDuration = 10 * 60 * 1000; // 10 minutes in milliseconds
+        var endTime = localStorage.getItem("otpEndTime");
+        var otpExpired = sessionStorage.getItem("otpExpired"); // Use sessionStorage to track expiration per session
+
+        // Initially set countdown text as empty
+        $("#countdownTimer").text("");
+
+        if (!endTime && !otpExpired) {
+            // First visit or after navigation to a new page
+            endTime = new Date().getTime() + countdownDuration;
+            localStorage.setItem("otpEndTime", endTime);
+        }
+
+        function updateTimerDisplay() {
+            var currentTime = new Date().getTime();
+            var timeLeft = endTime - currentTime;
+
+            if (timeLeft > 0) {
+                var minutes = Math.floor((timeLeft / 1000) / 60);
+                var seconds = Math.floor((timeLeft / 1000) % 60);
+                $("#countdownTimer").text("ওটিপির মেয়াদ " + minutes + " মিনিট " + (seconds < 10 ? "0" : "") + seconds + " সেকেন্ড");
+            } else {
+                clearInterval(timerInterval);
+                localStorage.removeItem("otpEndTime");
+                sessionStorage.setItem("otpExpired", "true"); // Mark OTP as expired only for this session
+                $("#countdownTimer").text("");
+            }
+        }
+
+        if (!otpExpired) {
+            updateTimerDisplay(); // Initial display
+            var timerInterval = setInterval(updateTimerDisplay, 1000); // Update every second
+        } else {
+            $("#countdownTimer").text("ওটিপির মেয়াদ শেষ, আবার চেষ্টা করুন");
+        }
+
+        // Reset OTP only when navigating to another page (not on refresh)
+        $(window).on("unload", function () {
+            sessionStorage.removeItem("otpExpired"); // Reset expiration only when user leaves the page
+        });
+    });
+
+</script>
+
+    @* <script>
+        $(document).ready(function () {
+            var countdownDuration = 1 * 60 * 1000; // 10 minutes in milliseconds
+            var endTime = localStorage.getItem("otpEndTime");
+
+            if (!endTime) {
+                endTime = new Date().getTime() + countdownDuration;
+                localStorage.setItem("otpEndTime", endTime);
+            }
+
+            function updateTimerDisplay() {
+                var currentTime = new Date().getTime();
+                var timeLeft = endTime - currentTime;
+
+                if (timeLeft > 0) {
+                    var minutes = Math.floor((timeLeft / 1000) / 60);
+                    var seconds = Math.floor((timeLeft / 1000) % 60);
+                    $("#countdownTimer").text("ওটিপির মেয়াদ "+minutes + " মিনিট " + (seconds < 1 ? "0" : "") + seconds + " সেকেন্ড");
+                } else {
+                    $("#countdownTimer").text("ওটিপির মেয়াদ শেষ, আবার চেষ্টা করুন");
+                    clearInterval(timerInterval);
+                    localStorage.removeItem("otpEndTime");
+                   // redirectToHome();
+                }
+            }
+
+            //function redirectToHome() {
+            //    $.ajax({
+            //        url: "/Case/CasePasswordRecovery", // Change this to your actual home page URL
+            //        type: "GET",
+            //        success: function () {
+            //            window.location.href = "/Case/CasePasswordRecovery"; // Redirect after successful AJAX call
+            //        },
+            //        error: function () {
+            //            console.log("Error in redirecting");
+            //        }
+            //    });
+            //}
+
+            updateTimerDisplay(); // Initial call to display timer immediately
+            var timerInterval = setInterval(updateTimerDisplay, 1000); // Update every second
+        });
+    </script>*@
+ 
+<script>
+    $(document).ready(function () {
+        function startCountdown(durationInSeconds, autoStart = false) {
+            var currentTime = new Date().getTime();
+            var endTime = autoStart && localStorage.getItem("resendOtpEndTime")
+                ? parseInt(localStorage.getItem("resendOtpEndTime"))  // Use stored time if available
+                : currentTime + durationInSeconds * 1000;  // Otherwise, start new countdown
+
+            localStorage.setItem("resendOtpEndTime", endTime); // Store in localStorage
+            $("#resendOtpBtn").prop("disabled", true).css("pointer-events", "none"); // Disable button + prevent hover click
+
+            function updateCountdown() {
+                var now = new Date().getTime();
+                var timeLeft = Math.floor((endTime - now) / 1000);
+
+                if (timeLeft > 0) {
+                    var minutes = Math.floor(timeLeft / 60);
+                    var seconds = timeLeft % 60;
+                    $("#resendCountdown").text(minutes + "ঃ" + (seconds < 10 ? "0" : "") + seconds);
+
+                    setTimeout(updateCountdown, 1000);
+                } else {
+                    $("#resendCountdown").text(""); // Clear countdown text
+                    $("#resendOtpBtn").prop("disabled", false).css("pointer-events", "auto"); // Enable button
+                    localStorage.removeItem("resendOtpEndTime"); // Clear storage
+                }
+            }
+
+            updateCountdown();
+        }
+
+        // **Auto start countdown when page loads** (if countdown was already running)
+        var savedEndTime = localStorage.getItem("resendOtpEndTime");
+        if (savedEndTime && new Date().getTime() < savedEndTime) {
+            startCountdown(Math.floor((savedEndTime - new Date().getTime()) / 1000), true);
+        } else {
+            startCountdown(120, true); // Start automatically when page loads for the first time
+        }
+
+        // **Click event for Resend OTP button**
+        $("#resendOtpBtn").click(function () {
+            var pubid = '@(TempData["pubid"] ?? "")';  // Fetch session variable
+            var pubnam = '@(TempData["pubnam"] ?? "")';  // Fetch session variable
+
+            $.ajax({
+                url: "/Case/SendMessage",
+                type: "POST",
+                data: { pubid: pubid,pubname: pubnam }, // Pass session[pubid] to server
+                success: function (response) {
+                    console.log("OTP Resent Successfully!");
+                },
+                error: function () {
+                    console.log("Error sending OTP!");
+                }
+            });
+
+            startCountdown(120, false); // Restart countdown
+        });
+    });
+</script>
+

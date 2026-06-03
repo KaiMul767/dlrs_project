@@ -1,0 +1,268 @@
+﻿@{
+    ViewBag.Title = "DuplicateApplication";
+    string selectedMamlaType = "created session";
+    string mamlaTypeId = "created session";
+    string userId = ViewBag.UserId as string;
+
+    var paymentStatus = TempData["PaymentStatus"] as string;
+    var transactionId = TempData["TransactionId"] as string;
+    var errorMessage = TempData["ErrorMessage"] as string;
+    int count = ViewBag.Count ?? 0;
+
+    var lscapplid = ViewBag.LSCApplID as string;
+}
+
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link href="~/css/caseduplicate.css" rel="stylesheet" />
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
+ 
+
+@if (ViewBag.Skhtnum != null && ViewBag.Spltnum != null)
+{
+    <script>
+        localStorage.setItem('skhtnum', '@ViewBag.Skhtnum');
+        localStorage.setItem('spltnum', '@ViewBag.Spltnum');
+    </script>
+}
+<div class="page-body" style="font-family: SolaimanLipi;">
+    <div class="site_section_title">
+        <div class="secTitleEdit">জাবেদা নকলের আবেদন</div>
+    </div>
+    <br />
+    <div>
+        <fieldset id="MainFeild" class="custom-fieldset">
+            <div class="form-group row ml-3 mr-3">
+                <label class="col-sm-1 pt-0">বিভাগ:</label>
+                <div class="col-sm-2">
+                    <select class="form-control form-control-sm custom-select select2" name="divSelect1" id="divSelect1" style="width: 100%; border-radius: 5px;">
+                        <option value="" selected disabled>নির্বাচন করুণ</option>
+                    </select>
+                </div>
+                <label class="col-sm-1 pt-0">জেলা:</label>
+                <div class="col-sm-2">
+                    <select class="form-control form-control-sm custom-select select2" name="districtSelect" id="districtSelect" style="width: 100%; border-radius: 5px;">
+                        <option value="" selected disabled>নির্বাচন করুণ</option>
+                    </select>
+                </div>
+                <label class="col-sm-1 pt-0">জরিপ:</label>
+                <div class="col-sm-2">
+                    <select class="form-control form-control-sm custom-select select2" name="jorip1" id="jorip1" style="width: 100%; border-radius: 5px;">
+                        <option value="" selected disabled>নির্বাচন করুণ</option>
+                    </select>
+                </div>
+                <label class="col-sm-1 pt-0">উপজেলা:</label>
+                <div class="col-sm-2">
+                    <select class="form-control form-control-sm custom-select select2" name="psSelect" id="psSelect" style="width: 100%; border-radius: 5px;">
+                        <option value="" selected disabled>নির্বাচন করুণ</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <div class="form-group row ml-3 mr-3">
+                <label for="" class="col-sm-1">মৌজা:</label>
+                <div class="col-sm-2">
+                    <select class="form-control form-control-sm custom-select select2" name="mouzaSelect" id="mouzaSelect" style="width: 100%; border-radius: 5px; margin-top:4px;">
+                        <option value="" selected disabled>নির্বাচন করুণ</option>
+                    </select>
+                </div>
+
+                <label for="" class="col-sm-1">মামলার ধরন :</label>
+                <div class="col-sm-2">
+                    <select class="form-control form-control-sm custom-select select2" name="" id="MamlaType" style="width: 100%; border-radius: 5px; margin-top:4px;">
+                        <option value="" selected disabled>নির্বাচন করুণ</option>
+                    </select>
+                </div>
+                <label for="AplyNo1" class="col-sm-1">আবেদন নং:</label>
+                <div class="col-sm-2">
+                    <select class="form-control form-control-sm custom-select select2" name="" id="AplyNo1" style="width: 100%; border-radius: 5px; margin-top:4px;">
+                        <option value="" selected disabled>নির্বাচন করুণ</option>
+                    </select>
+                </div>
+
+
+                <div class="col-sm-3 mt-2">
+                    <div class="text-end">
+                        <button type="button" id="add_first_step" class="btn btn-success">নির্বাচন করুণ</button>
+                        <button type="button" id="add_first_step_re" class="btn btn-success d-none">অন্য মৌজা নির্বাচন করুণ</button>
+                    </div>
+
+                </div>
+            </div>
+        </fieldset>
+
+
+    </div>
+
+    <input type="hidden" id="hiddenSkhtnum" name="hiddenSkhtnum" />
+    <input type="hidden" id="hiddenSpltnum" name="hiddenSpltnum" />
+
+    <div style="display:none" id="allFieldset">
+        <fieldset class="custom-fieldset" id="MamlaFieldset">
+            <legend class="custom-legend">মামলার বিবরণ</legend>
+            <div class="form-row">
+                <div class="col-12">
+                    <div class="table-container table-responsive">
+                        <table class="table-bordered table">
+                            <thead>
+                                <tr>
+                                    <th>@(selectedMamlaType) কারীর নাম</th>
+                                    <th>বিবাদীর নাম</th>
+                                    <th>@(selectedMamlaType) মামলা নং</th>
+                                    <th>@(selectedMamlaType) অফিসারের নাম</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dynamicTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+
+
+        <fieldset class="custom-fieldset" id="ApplyFieldset">
+            <legend class="custom-legend">আবেদনকারীর তথ্য</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="form-group">
+                        <label style="font-size: 18px; font-weight:600">জাতীয় পরিচয়পত্র নং <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control bangla-input" id="NidNo" placeholder="জাতীয় পরিচয়পত্র নং (ইংরেজি)" required>
+                        <label id="nid_no-error" class="text-danger" for="NidNo">&nbsp; এই তথ্যটি অবশ্যক।</label>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="form-group" id="dobgroup">
+                        <label style="font-size: 18px; font-weight:600">জন্ম তারিখ <span class="text-danger">*</span></label>
+                        <input type="text" id="BirthDate" placeholder="দিন-মাস-বছর" required>
+                        <label id="BirthDate-error" class="text-danger" for="BirthDate">&nbsp;এই তথ্যটি অবশ্যক।</label>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="form-group">
+                        <label style="font-size: 18px; font-weight:600">আবেদনকারীর নাম <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control bangla-input" id="ApplyName" placeholder="আবেদনকারীর নাম" required>
+                        <label id="ApplyName-error" class="text-danger" for="ApplyName">&nbsp; এই তথ্যটি অবশ্যক।</label>
+
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="form-group">
+                        <label style="font-size: 18px; font-weight:600"> মোবাইল নম্বর <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control bangla-input" id="MobileNumber" placeholder="মোবাইল নং" required>
+                        <label id="MobileNumber-error" class="text-danger" for="MobileNumber">&nbsp;সঠিক মোবাইল নম্বর দিন</label>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="form-group">
+                        <label style="font-size: 18px; font-weight:600"> ইমেইল</label>
+                        <input type="email" class="form-control bangla-input" id="EmailID" placeholder="ইমেইল আইডি">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="form-group">
+                        <label style="font-size: 18px; font-weight:600"> ঠিকানা <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control bangla-input" id="Address" placeholder="গ্রাম (বাড়ি, রোড, ওয়ার্ড নং)" required>
+                        <label id="Address-error" class="text-danger" for="nid_no">&nbsp; এই তথ্যটি অবশ্যক।</label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+
+        <div class="custom-box">
+            <fieldset id="FeeFld" class="custom-fieldset Apotti">
+                <legend class="custom-legend" data-toggle="collapse" data-target="#Apotti1">জাবেদা নকল ফি</legend>
+                <div id="Apotti1" class="show collapse">
+                    <div class="row BasicInfo">
+                        <div class="col-md-4 mb-3">
+                            <div class="form-group">
+                                <label for="process-fee-1" style="font-size: 18px; font-weight:600">আবেদন ফি</label>
+                                <input disabled placeholder="১০০ টাকা" id="process-fee-1" class="form-control" value="100" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+
+        <fieldset class="custom-fieldset" id="PaymentFld">
+            <legend class="custom-legend">ফি পরিশোধের মাধ্যম</legend>
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="payment-methods">
+                        <div class="payment-method" data-method="Sonali">
+                            <img src="~/assets/image/solanicash.jpg" alt="Sonali Bank PLC">
+                        </div>
+                        <div class="payment-method disabled" data-method="Bkash">
+                            <img src="~/assets/image/bkash-logo.png" alt="Bkash">
+                        </div>
+                        <div class="payment-method disabled" data-method="Nagad">
+                            <img src="~/assets/image/Nagad-Logo.png" alt="Nagad">
+                        </div>
+                        <div class="payment-method disabled" data-method="Rocket">
+                            <img src="~/assets/image/Rocket_Logo.png" alt="Rocket">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2" style="padding: 15px 0px;">
+                    <div class="form-group">
+                        <button type="submit" id="PaymentBtn" class="btn btn-primary">জমা দিন</button>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <div class="row mt-3">
+            <div class="col-md-12 text-right">
+            </div>
+        </div>
+
+        <fieldset class="custom-fieldset" id="InfoFld" style="display:none">
+            <legend class="custom-legend">পেমেন্ট সংক্রান্ত তথ্য</legend>
+            <div class="ml-3">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4 id="paymentStatusMessage"></h4>
+                    </div>
+                </div>
+
+                <div class="row" style="padding:10px">
+                    <div class="col-md-12 d-flex justify-content-end mt-2">
+                        <button id="BackMainBtn" class="btn btn-success btn-spacing">মূল পেজে ফিরে যান</button>
+                        <button id="AgainPayBtn" class="btn btn-success btn-spacing">পুনরায় পেমেন্ট করুন</button>
+                        <button id="CaseFormRptBtn" class="btn btn-success btn-spacing" style="display: none;">আবেদনের নকল</button>
+
+                        <button id="SunaniRptBtn" class="btn btn-success btn-spacing" style="display: none;">আদেশের নকল</button>
+                        <button id="PaymentRecptRptBtn" class="btn btn-success btn-spacing" style="display: none;">পেমেন্ট রিসিপ্ট</button>
+
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+</div>
+<br />
+<br />
+<div id="prelaod" style="display:none;">
+    <partial name="_Loader" />
+</div>
+
+<script>
+
+      
+
+</script>

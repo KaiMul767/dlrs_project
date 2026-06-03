@@ -1,0 +1,6 @@
+@Dlrs21WebAPI_HostAddress = http://localhost:5092
+
+GET {{Dlrs21WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

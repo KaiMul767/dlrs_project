@@ -1,0 +1,277 @@
+﻿@model List<Dlrs00EntityLib.CustomClasses.PaymentResultModel>
+
+@{
+    ViewData["Title"] = "Payment Confirmation";
+}
+
+<style>
+    .container {
+        max-width: 720px;
+        width: 100%;
+        background: #fff;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 25px 40px rgba(37, 117, 252, 0.2);
+    }
+
+    h2 {
+        font-weight: 600;
+        font-size: 2.25rem;
+        text-align: center;
+        color: #2575fc;
+        letter-spacing: 1.1px;
+    }
+
+    .payment-card {
+        background: linear-gradient(145deg, #f0f4ff, #d9e4ff);
+        border-radius: 20px;
+        box-shadow: 5px 5px 15px #b7c3f3, -5px -5px 15px #ffffff;
+        padding: 15px 30px; /* reduced vertical padding */
+        margin-bottom: 10px; /* reduced margin */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+        .payment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 8px 8px 20px #a3b1f7, -8px -8px 20px #ffffff;
+        }
+
+    .payment-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1b3a8a;
+        margin-bottom: 10px; /* slightly reduced */
+        text-align: center;
+        letter-spacing: 0.8px;
+    }
+
+    .scroll-table-container {
+        max-height: 300px; /* adjust height as needed */
+        overflow-y: auto;
+        border: 1px solid #ccc; /* subtle border */
+        border-radius: 12px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1.1rem;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px 18px;
+        text-align: left;
+    }
+
+        td strong {
+            color: #2575fc;
+            font-weight: 600;
+        }
+
+    .amount-cell {
+        color: #1e40af;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-align: right;
+    }
+
+    .total-row {
+        background-color: #d9e4ff;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-align: right;
+        color: #1b3a8a;
+    }
+
+    .btn-primary {
+        display: inline-block;
+        background: #2575fc;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 15px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 0 10px 20px rgba(37, 117, 252, 0.4);
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+        user-select: none;
+    }
+
+        .btn-primary:hover {
+            background: #1b4fd8;
+            box-shadow: 0 12px 24px rgba(27, 79, 216, 0.6);
+            text-decoration: none;
+            color: #fff;
+        }
+
+    p.no-data {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #888;
+        font-weight: 500;
+        margin-top: 50px;
+    }
+
+    .button-group {
+        text-align: center;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 600px) {
+        .container {
+            padding: 25px 15px;
+        }
+
+        .payment-card {
+            padding: 12px 20px; /* smaller padding on mobile */
+            margin-bottom: 12px;
+        }
+
+        .payment-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        td {
+            font-size: 1rem;
+            padding: 10px 12px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .button-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+</style>
+
+
+<div class="container">
+    <h2>Payment Confirmation</h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <p class="no-data">No data found.</p>
+    }
+    else
+    {
+        var firstModel = Model[0];
+
+        <!-- Customer Info -->
+        <div id="payment-receipt">
+            <div class="payment-title">
+                <br />
+                <span><img src="~/images/logo.png" width="55" alt="Alternate Text" /></span> ডি.এল.আর.এস পেমেন্ট ভাউচার
+            </div>
+            <div class="payment-card" style="box-shadow: none; background: #f9fafc;">
+                <div class="payment-title" style="color: #2575fc;">
+                    গ্রাহকের তথ্য
+                </div>
+                <table>
+                    <tr>
+                        <td><strong>নাম:</strong> @firstModel.CustomerName</td>
+                        <td><strong>মোবাইল:</strong> @firstModel.CustomerPhone</td>
+                        <td><strong>ইমেইল:</strong> @firstModel.CustomerEmail</td>
+                    </tr>
+                    <tr>
+                        <td><strong>জন্ম তারিখ:</strong> @firstModel.CustomerDob</td>
+                        <td><strong>জাতীয় পরিচয়পত্র:</strong> @firstModel.CustomerNid</td>
+                        <td><strong>ট্রানজেকশন নাম্বার:</strong> @firstModel.TransactionId</td>
+
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Scrollable Khatian List with Total -->
+            <div class="payment-card">
+                <div class="payment-title">
+                    খতিয়ান তালিকা
+                </div>
+                <div class="scroll-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>খতিয়ান নম্বর</th>
+                                <th>টাকা</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var models in Model)
+                            {
+                                <tr>
+                                    <td>@models.khtnum</td>
+                                    <td class="amount-cell">৳ @models.Amount</td>
+                                </tr>
+                            }
+                            <tr class="total-row">
+                                <td style="text-align: left;">মোট টাকা</td>
+                                <td>৳ @Model.Sum(m => decimal.Parse(m.Amount))</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <!-- Combined Encrypted ID -->
+
+        string combinedParam = string.Join(";", Model.Select(m => $"{m.unitcod}|{m.khtnum}|{m.rsnum}|{m.comcod}"));
+        string encryptedCombinedId = Dlrs25WebApp.app_start.EncryptionHelper.Encode(combinedParam);
+        string safeEncryptedCombinedId = Uri.EscapeDataString(encryptedCombinedId);
+
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <a href="@Url.Action("PrintKhatianForAllKhatianMerge", "Khatian", new { id = safeEncryptedCombinedId })" target="_blank" class="btn-primary">
+                প্রিন্ট করুন (একত্রিত PDF)
+            </a>
+            <button onclick="downloadPDF()" class="btn-primary" style="cursor:pointer;">
+                পেমেন্ট ভাউচার প্রিন্ট করুন
+            </button>
+        </div>
+    }
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+    async function downloadPDF() {
+       // convertNumbersToBangla();
+        const { jsPDF } = window.jspdf;
+
+        const element = document.getElementById("payment-receipt");
+
+        if (!element) {
+            alert("Payment receipt element not found!");
+            return;
+        }
+
+
+        const canvas = await html2canvas(element, {
+            backgroundColor: '#ffffff',
+            scale: 2
+        });
+
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF();
+        const imgProps = pdf.getImageProperties(imgData);
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+        pdf.save("payment-receipt.pdf");
+    }
+</script>

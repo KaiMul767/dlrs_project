@@ -1,0 +1,309 @@
+﻿<UserControl
+    x:Class="Dlrs31Wpfc00.General.ucMainDashboard1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    d:DesignHeight="550"
+    d:DesignWidth="1300"
+    FontSize="14"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel Background="Transparent">
+            <StackPanel Height="550" Orientation="Horizontal">
+                <StackPanel>
+                    <StackPanel.Background>
+                        <ImageBrush
+                            ImageSource="/Dlrs31Wpfc00;component/Images/ucBack1.jpg"
+                            Opacity="0.7"
+                            Stretch="Fill" />
+                    </StackPanel.Background>
+                    <StackPanel
+                        Height="22"
+                        HorizontalAlignment="Left"
+                        Background="Azure"
+                        Opacity="0.4"
+                        Orientation="Horizontal">
+                        <Button
+                            x:Name="btnTvExpand"
+                            Width="25"
+                            Margin="0,2,0,2"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="btnTvManage_Click"
+                            Content="+"
+                            Focusable="False"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            ToolTip="Expand all menu items" />
+                        <Button
+                            x:Name="btnTvCollapsed"
+                            Width="25"
+                            Margin="3,2,0,2"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="btnTvManage_Click"
+                            Content="-"
+                            Focusable="False"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            ToolTip="Collapse all menu items" />
+                        <Button
+                            x:Name="btnWinFind"
+                            Width="15"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Content="W"
+                            Focusable="False"
+                            FontSize="12"
+                            ToolTip="Find menu item" />
+                        <CUC:AutoComplete
+                            x:Name="AutoCompleteMenuItem"
+                            Width="180"
+                            Margin="0,0,0,0"
+                            Delay="500"
+                            DisplayMemberPath="mnHeader"
+                            DropDownClosed="AutoCompleteMenuItem_DropDownClosed"
+                            FontSize="12"
+                            IsTabStop="False"
+                            PatternChanged="AutoCompleteMenuItem_PatternChanged"
+                            SelectedValuePath="mnUid"
+                            Style="{StaticResource AutoCompleteComboBoxWithoutButton}" />
+
+                        <Button
+                            x:Name="btnTvFind"
+                            Width="20"
+                            Margin="3,2,0,2"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="btnTvManage_Click"
+                            Focusable="False"
+                            ToolTip="Find menu item">
+                            <Button.Content>
+                                <Image Source="/Dlrs31Wpfc00;component/Images/LookupGlass.png" Stretch="Fill" />
+                            </Button.Content>
+                            <!--<Button.Background>
+                              <ImageBrush ImageSource="/Dlrs31Wpfc00;component/Images/LookupGlass.png" Stretch="Fill" />
+                          </Button.Background>-->
+                        </Button>
+                    </StackPanel>
+                    <TreeView
+                        x:Name="tvMenu1"
+                        Width="250"
+                        Height="520"
+                        x:FieldModifier="public"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        FontSize="18"
+                        ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                        ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                        TabIndex="1">
+                        <TreeViewItem Header="aaaa">
+                            <TreeViewItem Header="a-xxxx" />
+                            <TreeViewItem Header="a-yyyy" />
+                            <TreeViewItem Header="a-zzzz" />
+                        </TreeViewItem>
+                        <TreeViewItem Header="bbbb">
+                            <TreeViewItem Header="b-xxxx" />
+                            <TreeViewItem Header="b-yyyy" />
+                            <TreeViewItem Header="b-zzzz" />
+                        </TreeViewItem>
+                        <TreeViewItem Header="cccc">
+                            <TreeViewItem Header="c-xxxx" />
+                            <TreeViewItem Header="c-yyyy" />
+                            <TreeViewItem Header="c-zzzz" />
+                        </TreeViewItem>
+                        <TreeViewItem Header="dddd">
+                            <TreeViewItem Header="d-xxxx" />
+                            <TreeViewItem Header="d-yyyy" />
+                            <TreeViewItem Header="d-zzzz" />
+                        </TreeViewItem>
+                    </TreeView>
+                </StackPanel>
+                <StackPanel Height="580" VerticalAlignment="Top">
+                    <StackPanel.Background>
+                        <ImageBrush
+                            ImageSource="/Dlrs31Wpfc00;component/Images/BDLand1a.jpg"
+                            Opacity="0.75"
+                            Stretch="UniformToFill" />
+                    </StackPanel.Background>
+                    <StackPanel x:Name="xctkGrapg" Visibility="Visible">
+                        <StackPanel
+                            Width="1055"
+                            Height="22"
+                            HorizontalAlignment="Left"
+                            Background="Azure"
+                            Opacity="0.5"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                Width="750"
+                                VerticalAlignment="Center"
+                                Text="অনলাইন ভূমি রেকর্ড ও জরিপ - এর বিভিন্ন প্রতিবেদনের ড্যাশবোর্ড"
+                                TextAlignment="Center" />
+                            <CheckBox
+                                x:Name="chkDashboardItems"
+                                Width="20"
+                                VerticalContentAlignment="Center"
+                                Click="chkDashboardItems_Click"
+                                IsChecked="True"
+                                Visibility="Hidden" />
+                            <Button
+                                x:Name="btnDashBoard"
+                                Width="150"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Click="btnDashBoard_Click"
+                                Content="ড্যাশবোর্ড দৃশ্যমান হোক"
+                                IsEnabled="{Binding ElementName=chkDashboardItems, Path=IsChecked}"
+                                IsTabStop="False"
+                                Visibility="Hidden">
+                                <Button.ContextMenu>
+                                    <ContextMenu x:Name="cmbtnDashBoard">
+                                        <CheckBox x:Name="chkBoard1" Content="মেনু বোর্ড" />
+                                        <CheckBox x:Name="chkBoard2" Content="জরিপের অগ্রগতি" />
+                                        <CheckBox x:Name="chkBoard3" Content="পরিকল্পনা ও বাস্তবায়ন" />
+                                        <CheckBox x:Name="chkBoard4" Content="প্রকাশনা প্রতিবেদন" />
+                                        <Button
+                                            x:Name="btnDbOk"
+                                            Width="150"
+                                            Click="btnDbOk_Click"
+                                            Content="নির্বাচিত ড্যাশবোর্ড দেখাও" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                        </StackPanel>
+                        <Border
+                            x:Name="bordertabCtrlDash1"
+                            Width="1080"
+                            Height="525"
+                            BorderBrush="Goldenrod"
+                            BorderThickness="0.5"
+                            Visibility="Visible">
+                            <TabControl
+                                x:Name="tabCtrlDash1"
+                                Width="1080"
+                                Height="525"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                FontSize="13"
+                                IsTabStop="False"
+                                SelectionChanged="tabCtrlDash1_SelectionChanged">
+                                <TabItem
+                                    x:Name="tabMenu"
+                                    Width="140"
+                                    FontWeight="Bold"
+                                    Header="০১. মেনু বোর্ড"
+                                    IsTabStop="False"
+                                    Style="{StaticResource StdTabItemStyle02}"
+                                    Tag="00">
+                                    <Grid>
+                                        <StackPanel
+                                            Width="480"
+                                            Height="480"
+                                            Margin="0,-20,10,0"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top">
+                                            <StackPanel.Background>
+                                                <ImageBrush ImageSource="/Dlrs31Wpfc00;component/Images/bdmap3.png" Stretch="Fill" />
+                                            </StackPanel.Background>
+                                        </StackPanel>
+                                        <!--<StackPanel Height="70" Width="120" Margin="10,10,150,0" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                          <StackPanel.Background>
+                                              <ImageBrush ImageSource="/Dlrs31Wpfc00;component/Images/flag-400.png" Stretch="Fill"  Opacity="0.30" />
+                                          </StackPanel.Background>
+                                      </StackPanel>-->
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <ScrollViewer
+                                                Width="1000"
+                                                Height="450"
+                                                HorizontalScrollBarVisibility="Auto"
+                                                VerticalScrollBarVisibility="Auto">
+                                                <StackPanel
+                                                    x:Name="stkpMenu"
+                                                    Margin="5,5,5,0"
+                                                    x:FieldModifier="public"
+                                                    Orientation="Horizontal" />
+                                            </ScrollViewer>
+                                            <GroupItem
+                                                Margin="0,0,10,0"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Bottom"
+                                                Cursor="Hand"
+                                                Focusable="False"
+                                                FontFamily="SolaimanLipi"
+                                                FontSize="14"
+                                                FontWeight="Light">
+                                                <StackPanel Width="520" Orientation="Horizontal">
+                                                    <MenuItem
+                                                        x:Name="mnuCloseTabs"
+                                                        Uid="CLEAR_ALL_TABS"
+                                                        Width="100"
+                                                        Padding="-30,0,-45,0"
+                                                        x:FieldModifier="public"
+                                                        Header="সকল ট্যাব পৃষ্ঠা বন্ধ"
+                                                        Tag="ClearTabs" />
+                                                    <MenuItem
+                                                        x:Name="mnuCloseWindows"
+                                                        Uid="CLEAR_ALL_WINDOWS"
+                                                        Width="100"
+                                                        Margin="10,0,0,0"
+                                                        Padding="-30,0,-40,0"
+                                                        x:FieldModifier="public"
+                                                        Header="পৃথক ফরমসমূহ বন্ধ"
+                                                        Tag="ClearWindows" />
+                                                    <Label
+                                                        Margin="20,0,0,0"
+                                                        Padding="0"
+                                                        VerticalAlignment="Center"
+                                                        Content="মেনু বোর্ডের নির্দেশটি দেখানোর স্থান "
+                                                        Cursor="Arrow" />
+                                                    <RadioButton
+                                                        x:Name="rbtnTab"
+                                                        VerticalAlignment="Center"
+                                                        x:FieldModifier="public"
+                                                        Content="ট্যাব"
+                                                        Foreground="Blue"
+                                                        IsChecked="True" />
+                                                    <RadioButton
+                                                        x:Name="rbtnWindow"
+                                                        Margin="10,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        x:FieldModifier="public"
+                                                        Content="পৃথক ফরম"
+                                                        Foreground="Blue" />
+                                                </StackPanel>
+                                            </GroupItem>
+                                        </StackPanel>
+
+                                    </Grid>
+                                </TabItem>
+                            </TabControl>
+                        </Border>
+
+                        <ScrollViewer
+                            x:Name="scrlvGrapg"
+                            Width="950"
+                            Height="630"
+                            Margin="0,5,0,0"
+                            VerticalScrollBarVisibility="Auto"
+                            Visibility="Collapsed">
+                            <WrapPanel>
+                                <!--<local:frmPieSeries HorizontalAlignment="Stretch"/>-->
+                                <!--<local:frmDashboardG1 HorizontalAlignment="Stretch" Margin="0,0,0,0" Tag="G1" MouseDoubleClick="frmDashboardG1_MouseDoubleClick"/>
+                              <local:frmDashboardG2 HorizontalAlignment="Stretch" Margin="10,0,10,0" Tag="G2" MouseDoubleClick="frmDashboardG1_MouseDoubleClick"/>
+                              <local:frmDashboardG3 HorizontalAlignment="Stretch" Margin="0,0,0,0" Tag="G3" MouseDoubleClick="frmDashboardG1_MouseDoubleClick"/>
+                              <local:frmDashboardG4 HorizontalAlignment="Stretch" Margin="0,10,0,0" Tag="G4" MouseDoubleClick="frmDashboardG1_MouseDoubleClick"/>-->
+                            </WrapPanel>
+                        </ScrollViewer>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

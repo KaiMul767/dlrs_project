@@ -1,0 +1,259 @@
+﻿@using Dlrs00EntityLib
+@{
+    @model CustomClasses.PublicUsersignInfo
+    ViewBag.Title = "User Login";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Adjust the path to your layout page if necessary
+}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<link href="~/css/userlogin.css" rel="stylesheet" />
+@*this link for slider part *@
+ 
+<link href="~/css/login.min.css" rel="stylesheet" />
+ 
+
+
+<div class="row login-slider container p-0 signIn-form " style="margin-top: -50px; font-family: Kalpurush; margin:auto">
+    <div class="col-md-6 col-12" style="margin-top: 6%;">
+        <div class="row main-content text-center" id="main-contents">
+            <div class="col-md-12 col-xs-12 col-sm-12 login_form">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12">
+
+                            @if (ViewBag.Error != null)
+                            {
+                                <script>
+                                    toastr.options = {
+                                        "positionClass": "toast-top-center"
+                                    };
+                                    toastr.error('@ViewBag.Error');
+                                </script>
+                            }
+                            <div>
+                                <h2 id="MamlaHead" style="color: #07530a; font-weight: 600;">
+                                    @ViewBag.MamlaHead
+                                </h2>
+                            </div>
+
+                            <form id="SignIn_form" asp-action="Login" asp-controller="Case" method="post" class="form-group mncls">
+                                @Html.AntiForgeryToken()
+
+                                <div class="row mb-7">
+                                    <input type="text" asp-for="usrnid" class="form__input" placeholder="এনআইডি নম্বর (ইংরেজিতে লিখুন)" />
+                                    <span asp-validation-for="usrnid" class="text-danger"></span>
+                                </div>
+
+                                <div class="row mb-7">
+                                    <input type="password" asp-for="usrpwd" class="form__input" placeholder="পাসওয়ার্ড" />
+                                    <span asp-validation-for="usrpwd" class="text-danger"></span>
+                                </div>
+
+                              @*   <div class="row otp-row mb-6" style="display:none">
+                                    <button type="button" class="btn">ওটিপি পাঠান</button>
+                                    <input type="text" asp-for="usrmsgotp" id="otp" class="form__input" placeholder="ওটিপি লিখুন" />
+                                </div> *@
+
+                                <div class="row mb-6" id="btnSubmit">
+                                    <button type="submit" id="submitBtn" class="btn">লগইন</button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                    <div class="row btnReg">
+                        <p class="txtreg">অ্যাকাউন্ট নেই? <a href="/Case/SignUp" style="color: red;">নিবন্ধন করুন</a>
+                    </div>
+
+                    <div class="row btnReg">
+                        <p class="txtreg">পাসওয়ার্ড ভূলে গেছেন ? <a href="/Case/CasePasswordRecovery" style="color: dodgerblue;">পাসওয়ার্ড পুনরুদ্ধার</a></p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    @*for slider part*@
+    <div class="col-md-6 col-12" style="margin-top: 4%;">
+        <div class="citizen">
+            <div class="topbar">
+
+                <div class="px-5 topbar-bottom">
+                </div>
+            </div>
+            <div class="account-pages pt-0">
+                <div class="d-flex flex-wrap">
+
+                    <div class="login-left">
+                        <h2 class="py-2 fw-bold">নির্দেশিকা</h2>
+                        <div class="d-flex flex-column">
+                            <div class="carousel carousel-main order-2" data-flickity='{"pageDots": false }'>
+                                <div class="carousel-cell">
+                                    <ul style="box-sizing: inherit; margin: 0px; padding: 0px; list-style: none; font-family: font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">১। পূর্বে অ্যাকাউন্ট না থাকলে নিবন্ধন করুন। </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">২। আপনার এনআইডি ও পাসওয়ার্ড প্রদান করে লগইন বাটনে ক্লিক করুন। </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">৩। পাসওয়ার্ড ভুলে গেলে পাসওয়ার্ড পুনরুদ্ধার এ ক্লিক করুন।</span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">৪। যে কোন প্রকার সমস্যার জন্য জোনাল সেটেলমেন্ট অফিসে যোগাযোগ করুন। </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="carousel-cell">
+                                    <ul style="box-sizing: inherit; margin: 0px; padding: 0px; list-style: none; font-family: font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: normal; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            ১। পর্যায়ক্রমে বিভাগ, জেলা হইতে দাগ নম্বর পর্যন্ত পূরণ করুন ও নির্বাচন করুন এ
+                                            ক্লিক করুন।
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: normal; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            ২। যে খতিয়ানে মামলা করবেন তা ডিপি খতিয়ান থেকে
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: normal; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            ২। যে খতিয়ানে মামলা করবেন তা ডিপি খতিয়ান থেকে নির্বাচন করুন ও পক্ষ নির্ধারণ করে সংযোজন এ ক্লকিক করুন।
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: normal; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            ৩। খতিয়ান বহির্ভুত কোনো ব্যক্তি সংযোজনের জনা উক্ত ‘এই খতিয়ানে নাম না থাকিলে’ তে ক্লিক করুন।
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: normal; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            ৪। সকল তথ্য যথাযথ ভাবে পূরণ করে পরবর্তী বাটনে ক্লিক করুন ও তথ্য যাচাই শেষ এ অনলাইনে পেমেন্ট করুন।
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: normal; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            ৫। অনলাইনে প্রদানকৃত মামলার প্রিন্ট ও রিসিট সংরক্ষন করুন।
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="carousel-cell">
+                                    <ul style="box-sizing: inherit; margin: 0px; padding: 0px; list-style: none; font-family: font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ১। পর্যায়ক্রমে বিভাগ, জেলা হইতে দাগ নম্বর পর্যন্ত পূরণ করুন ও নির্বাচন করুন এ
+                                                ক্লিক করুন।
+                                            </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ২। যে আপত্তি মামলার উপর আপিল মামলা করবেন তা নির্বাচন করুন ও পক্ষ
+                                                নির্ধারণ করে সংযোজন এ ক্লকিক করুন।
+
+                                            </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ৩। সকল তথ্য যথাযথ ভাবে পূরণ করে পরবর্তী বাটনে ক্লিক করুন ও তথ্য যাচাই
+                                                শেষ এ অনলাইনে পেমেন্ট করুন।
+                                            </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ৪। অনলাইনে প্রদানকৃত মামলার প্রিন্ট ও রিসিট সংরক্ষন করুন।
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="carousel-cell">
+                                    <ul style="box-sizing: inherit; margin: 0px; padding: 0px; list-style: none; font-family: font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ১। পর্যায়ক্রমে বিভাগ, জেলা হইতে মৌজা পর্যন্ত পূরণ করুন ও নির্বাচন করুন এ
+                                                ক্লিক করুন।
+                                            </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ২। প্রদর্শনকৃত তথ্যের নূন্যতম একটি পূরণ পূর্বক ফলাফল দেখাও বাটনে ক্লিক
+                                                করুন।
+                                            </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ৩। খতিয়ান তালিকা, মালিকানা তথ্য তালিকা ও দাগের তথ্য তালিকা থেকে আপনার
+                                                কাঙ্খিত তথ্য অনুসন্ধান করুন।
+                                            </span>
+                                        </li>
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: 1; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            <span style="font-size: 12pt;">
+                                                ৪। বিস্তারিত তথ্য দেখতে কাঙ্খিত খতিয়ান নাম্বারের উপর ক্লকিক করুন।
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="carousel-cell">
+                                    <ul style="box-sizing: inherit; margin: 0px; padding: 0px; list-style: none; font-family: font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+                                        <li style="box-sizing: inherit; list-style: none; font-size: 15px; line-height: normal; padding: 7px 0px 6px; display: block; border-bottom: 1px solid #ffffff;">
+                                            ১। ডেভেলপমেন্ট এর আওতাভুক্ত!
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <div class="carousel carousel-nav order-1"
+                                 data-flickity='{ "asNavFor": ".carousel-main", "contain": true, "pageDots": false }'>
+                                <div class="carousel-cell">
+                                    <h3>লগইন নির্দেশনা</h3>
+                                </div>
+                                <div class="carousel-cell">
+                                    <h3>আপত্তি মামলা </h3>
+                                </div>
+                                <div class="carousel-cell">
+                                    <h3>আপিল মামলা </h3>
+                                </div>
+                                <div class="carousel-cell">
+                                    <h3>খতিয়ান অনুসন্ধান </h3>
+                                </div>
+                                <div class="carousel-cell">
+                                    <h3>জাবেদা নকল সংগ্রহ </h3>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<br />
+
+ 
+@*script for slider part*@
+<script src="~/js/flickity.pkgd.min.js"></script>
+<script>
+    function historyClean() {
+        history.pushState(null, null, "/"); // Change to your home page after login
+        return true;
+
+    }
+
+
+    var flkty = new Flickity('.carousel', {
+        autoPlay: true,
+        pageDots: false,
+    });
+    document.body.classList.add('citizen-body');
+    window.onscroll = function () {
+        var header = document.querySelector('.topbar-bottom');
+
+        if (window.scrollY > 20) {
+            header.classList.add("sticky-header");
+        } else {
+            header.classList.remove("sticky-header");
+        }
+    };
+</script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

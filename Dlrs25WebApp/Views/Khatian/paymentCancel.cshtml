@@ -1,0 +1,88 @@
+﻿<style>
+
+    .main-container {
+        background-color: #ffffff;
+        margin:20px auto;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 600px;
+        width: 100%;
+    }
+
+        .main-container .alert {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+        }
+
+    @@media (max-width: 768px) {
+        .main-container .alert
+
+    {
+        font-size: 12px;
+    }
+
+    }
+
+    .main-container .img-fluid {
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 2rem;
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+    }
+
+    .message-text {
+        font-size: 14px;
+        color: #8f0a0a;
+        margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+        text-decoration: none;
+        color: #1b5504;
+        transition: color 0.3s ease;
+    }
+
+        .back-link:hover {
+            color: #5a7e12;
+            text-decoration: underline;
+        }
+
+    .ekpay_logo {
+        width: 50%;
+        margin: 0 auto;
+    }
+</style>
+ 
+<div class="main-container" style="font-family: SolaimanLipi">
+    <div class="alert alert-danger" role="alert">
+        <i class="fas fa-times-circle me-2"></i>
+        আপনার পেমেন্ট বাতিল করা হয়েছে
+    </div>
+
+    <div class=".ekpay_logo">
+        <img src="https://ekpay.gov.bd/assets/newDesigns/ekpay-logo.png" class="img-fluid" alt="EkPay Logo">
+    </div>
+
+    <div>
+        <p class="message-text">
+            দুঃখিত, আপনার পেমেন্ট প্রক্রিয়াটি সফলভাবে সম্পন্ন হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন অথবা আপনার
+            পেমেন্ট পদ্ধতির বিবরণ পরীক্ষা করে দেখুন।
+        </p>
+    </div>
+
+    <div>
+        <a asp-controller="Khatian" asp-action="Search"  class="back-link">
+            <i class="fas fa-arrow-left me-2"></i>
+            মূল পেইজে ফিরে যান
+        </a>
+    </div>
+</div>

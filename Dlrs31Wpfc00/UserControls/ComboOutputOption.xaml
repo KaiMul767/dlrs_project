@@ -1,0 +1,22 @@
+﻿<ComboBox
+    x:Class="Dlrs31Wpfc00.UserControls.ComboOutputOption"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    HorizontalContentAlignment="Left"
+    AlternationCount="2"
+    ContextMenuOpening="ComboBox_ContextMenuOpening"
+    Cursor="Hand"
+    FontFamily="SolaimanLipi"
+    FontWeight="Bold"
+    Initialized="ComboBox_Initialized"
+    ItemContainerStyle="{StaticResource ResourceKey=CmboBoxAlternativeStyle}"
+    SelectedIndex="0"
+    SelectionChanged="ComboBox_SelectionChanged">
+    <ComboBoxItem
+        Content="মুদ্রণের জন্য পর্দায় দৃশ্যমান"
+        Foreground="Black"
+        Tag="PP"
+        ToolTip="Print preview" />
+
+</ComboBox>
+

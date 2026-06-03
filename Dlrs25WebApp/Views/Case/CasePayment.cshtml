@@ -1,0 +1,965 @@
+﻿@{
+    ViewBag.Title = "CasePayment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var apply00 = ViewBag.Apply00 as Dlrs00EntityLib.CustomClasses.lsc_apply00;
+    var apply01 = ViewBag.Apply01 as List<Dlrs00EntityLib.CustomClasses.lsc_apply01>;
+
+    string mamlaHeadVal = Context.Session.GetString("MamlaHeadVal");
+    string mamlaTypeId = Context.Session.GetString("MamlaTypeId");
+    string userSession = Context.Session.GetString("UserId");
+    string userId = ViewBag.UserId as string;
+
+    var paymentStatus = TempData["PaymentStatus"] as string;
+    var transactionId = TempData["TransactionId"] as string;
+    var errorMessage = TempData["ErrorMessage"] as string;
+    int count = ViewBag.Count ?? 0;
+}
+
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<style>
+
+
+    body {
+        font-family: 'NikoshBAN', sans-serif;
+    }
+
+    .custom-fieldset {
+        border: 1px solid #5f9ea036;
+        padding: 15px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        margin-bottom: 20px;
+        display: block;
+        overflow: hidden;
+    }
+
+    .custom-legend {
+        cursor: pointer;
+        color: #1ed085;
+        font-size: 1.4em;
+        width: fit-content;
+        font-weight: bold;
+        padding: 0 10px;
+    }
+
+    .table th, .table td {
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .container {
+        
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        font-size: 18px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .payment-methods {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .payment-method {
+        flex: 0 0 calc(25% - 15px);
+        max-width: calc(25% - 15px);
+        aspect-ratio: 1.6;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 10px;
+    }
+
+        .payment-method:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .payment-method.selected {
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px #4CAF50;
+        }
+
+        .payment-method img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+    .btn-spacing {
+        margin-right: 10px;
+    }
+
+        .btn-spacing:last-child {
+            margin-right: 0;
+        }
+
+    .preview-section {
+        border: 1px double black;
+        padding: 20px;
+        width: 100%;
+        margin: auto;
+        font-size: 14px;
+        font-family: 'NikoshBAN';
+    }
+
+        .preview-section table {
+            border-collapse: collapse;
+        }
+
+        .preview-section .fs-24 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1C06CC;
+        }
+
+        .preview-section th {
+            background-color: #F8F7FE;
+        }
+
+        .preview-section th,
+        .preview-section td,
+        .fs-18 {
+            font-size: 18px;
+        }
+
+    .site_section_title {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 50px;
+        background-color: #4f985f;
+        font-family: Kalpurush, 'NikoshBAN', sans-serif;
+        font-size: 30px;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: .01em;
+        padding: 0 15px;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 991px) {
+        .payment-method {
+            flex: 0 0 calc(33.33% - 15px);
+            max-width: calc(33.33% - 15px);
+        }
+    }
+
+    @@media (max-width: 767px) {
+        .payment-method {
+            flex: 0 0 calc(50% - 15px);
+            max-width: calc(50% - 15px);
+        }
+
+        .custom-legend {
+            font-size: 1.2em;
+        }
+
+        .preview-section th,
+        .preview-section td,
+        .fs-18 {
+            font-size: 16px;
+        }
+
+        .site_section_title {
+            font-size: 24px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .payment-method {
+            flex: 0 0 calc(100% - 15px);
+            max-width: calc(100% - 15px);
+        }
+
+        .custom-legend {
+            font-size: 1em;
+        }
+
+        .preview-section {
+            border: none;
+            padding: 10px;
+        }
+
+            .preview-section th,
+            .preview-section td,
+            .fs-18 {
+                font-size: 14px;
+            }
+
+        .site_section_title {
+            font-size: 20px;
+        }
+    }
+
+    /* Form-specific responsive adjustments */
+    @@media (max-width: 767px) {
+        .form-group label {
+            font-size: 14px;
+        }
+
+        #captcha {
+            width: 100%;
+            height: auto;
+        }
+
+        .btn-success {
+            width: 100%;
+            margin-top: 10px;
+        }
+    }
+
+
+
+    .custom-fieldset {
+        border: 1px solid #5f9ea036;
+        padding: 15px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        margin-bottom: 20px;
+    }
+
+    .custom-legend {
+        cursor: pointer;
+        color: #1ed085;
+        font-size: 1.4em;
+        width: fit-content;
+        font-weight: bold;
+        padding: 0 10px;
+    }
+
+    .form-label {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .captcha-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .captcha-box {
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+        padding: 5px;
+        margin-right: 10px;
+    }
+
+    #captcha {
+        display: block;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 767px) {
+        .custom-legend {
+            font-size: 1.2em;
+        }
+
+        .form-label {
+            font-size: 16px;
+        }
+
+        .captcha-container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .captcha-box {
+            margin-bottom: 10px;
+        }
+
+        #refresh-captcha {
+            width: 100%;
+        }
+
+        .input-group {
+            flex-direction: column;
+        }
+
+        #captcha-input {
+            margin-bottom: 10px;
+        }
+
+        #CheckNid {
+            width: 100%;
+        }
+    }
+
+    @@media (max-width: 575px) {
+        .col-md-3 {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+    }
+</style>
+
+
+<div style="font-family: SolaimanLipi" class="mt-5">
+    @*<p>Skhtnum: @ViewBag.Skhtnum</p>
+        <p>Spltnum: @ViewBag.Spltnum</p>*@
+
+
+    <div class="modal fade" id="PaymentModal" role="dialog" tabindex="-1" aria-labelledby="PaymentModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header site_section_title" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 class="modal-title" id="PaymentModalLabel">পেমেন্ট গেটওয়ে</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                            style="
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+    ">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+                    <fieldset class="custom-fieldset" id="PaymentFld">
+                        <legend class="custom-legend">ফি পরিশোধের মাধ্যম</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="payment-methods disabled">
+
+                                    <div class="ekpay_logo">
+                                        
+                                        <img src="~/images/ekpay01.png" />
+                                    </div>
+
+                                    <label for="Nirdeshika" class="col-sm-5 col-form-label" style="border: 1px solid #920f0f; padding: 0px 13px; color: #b81616;">
+                                        অনলাইনে <span id="payment-des" style="font-family:NikoshBAN"></span> টাকা ফি পরিশোধের মাধ্যমে খতিয়ান সংগ্রহ করুন
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-5 mb-3" style="margin-top:33px">
+                                <div class="form-group">
+                                    <label for="payment-amount">Amount (BDT):</label>
+                                    <input type="text" disabled id="payment-amount" name="payment-amount" class="form-control" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3 text-right">
+                                <div class="form-group">
+                                    <button id="pay-btn-Case" type="button" class="btn btn-primary">পেমেন্ট</button>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="custom-box">
+        <fieldset id="FeeFld" class="custom-fieldset Apotti">
+            <legend class="custom-legend" data-toggle="collapse" data-target="#Apotti1">মামলার সকল ফি সমূহ</legend>
+            <div id="Apotti1" class="show collapse">
+                <div class="row BasicInfo">
+                    <div class="col-md-2 mb-3">
+                        <div class="form-group">
+                            <label for="Crtfee" class="form-label">কোর্ট ফি</label>
+                            <input disabled placeholder="২০ টাকা" id="Crtfee" class="form-control" value="20" />
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="form-group">
+                            <label for="process-fee-1" class="form-label">আপত্তি প্রতি কেসের প্রতি ঠিকানায় প্রসেস ফি</label>
+                            <input disabled id="process-fee-1" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">ক্যাপচা</label>
+                        <div class="captcha-container">
+                            <div class="captcha-box">
+                                <canvas id="captcha" width="135" height="42"></canvas>
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="refresh-captcha">
+                                <i class="fa fa-refresh"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="captcha-input" class="form-label">যোগফল লিখুন</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="captcha-input" placeholder="ইংরেজীতে লিখুন" required>
+                            <button id="CheckNid" class="btn btn-success ml-2">পরবর্তী</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+
+    <fieldset class="custom-fieldset" id="InfoFld">
+        <legend class="custom-legend">মামলা সংক্রান্ত তথ্য</legend>
+        <div class="ml-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 id="paymentStatusMessage"></h4>
+                </div>
+            </div>
+
+            <div class="row" style="padding:10px">
+                <div class="col-md-12 d-flex justify-content-end mt-2">
+                    <button id="BackMainBtn" class="btn btn-success btn-spacing">মূল পেজে ফিরে যান</button>
+                    <button id="AgainPayBtn" class="btn btn-success btn-spacing">পুনরায় পেমেন্ট করুন</button>
+                    <button id="PaymentRecptRptBtn" class="btn btn-success btn-spacing" style="display: none;"
+                            data-lscapplid="@ViewBag.LSCApplID"
+                            data-mouza="@ViewBag.SelectedMouza"
+                            data-skhtnum="@ViewBag.Skhtnum"
+                            data-spltnum="@ViewBag.Spltnum">
+                        পেমেন্ট রিসিপ্ট
+                    </button>
+                    @*<button id="PaymentRecptRptBtn" class="btn btn-success btn-spacing" style="display: none;">পেমেন্ট রিসিপ্ট</button>*@
+                    @*<button id="CasePrintBtn" class="btn btn-success btn-spacing" style="display: none;">মামলা প্রিন্ট</button>*@
+
+                    <button id="CasePrintBtn" class="btn btn-success btn-spacing" style="display: none;"
+                            data-mouza="@ViewBag.SelectedMouza"
+                            data-jela="@ViewBag.SelectedDist"
+                            data-thana="@ViewBag.SelectedThana"
+                            data-sheetno="@ViewBag.SelectedSheetno"
+                            data-dagno="@ViewBag.SelectedDagno"
+                            data-lscapplid="@ViewBag.LSCApplID"
+                            data-skhtnum="@ViewBag.Skhtnum"
+                            data-spltnum="@ViewBag.Spltnum">
+                        মামলা প্রিন্ট
+                    </button>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+@*<p>Selected Mouza: @ViewBag.SelectedMouza</p>
+    <p>Selected District: @ViewBag.SelectedDist</p>
+    <p>Selected Thana: @ViewBag.SelectedThana</p>
+    <p>Selected sheet: @ViewBag.SelectedSheetno</p>
+    <p>Selected dag: @ViewBag.SelectedDagno</p>*@
+@if (!string.IsNullOrEmpty(ViewBag.SuccessMessage))
+{
+    <script>
+        showCustomAlertWarning("", '@ViewBag.SuccessMessage');
+    </script>
+}
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <script>
+        showCustomAlertWarning("", '@ViewBag.ErrorMessage');
+    </script>
+}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+     const userSession1 = @Html.Raw(Json.Serialize(userSession));
+
+
+    $('#InfoFld').hide();
+    $('#AgainPayBtn').hide();
+
+    let userSessions = '@userId';
+
+    // Captcha Start
+        generateCaptcha();
+
+    $("#refresh-captcha").click(function () {
+            generateCaptcha();
+        $("#captcha-input").val("");
+    });
+
+
+    $("#CheckNid").click(function () {
+        if (!userSessions) {
+            // If userSessions is null or empty, redirect to login
+            window.location.href = '/Case/UserLogin';
+        }
+
+        var captchaInput = $("#captcha-input").val();
+        var captchaCode = sessionStorage.getItem("captchaCode");
+        if (captchaInput === "") {
+            const msg = "অনুগ্রহ করে ক্যাপচা ইনপুট দিন!";
+            showCustomAlertWarning("", msg);
+            return;
+        }
+
+        if (parseInt(captchaInput) !== parseInt(captchaCode)) {
+            const msg = "ভুল যোগফল। অনুগ্রহ করে আবার চেষ্টা করুন!";
+            showCustomAlertWarning("", msg);
+                generateCaptcha();
+            $("#captcha-input").val("");
+            return;
+        }
+
+        // Set a flag in sessionStorage to show the modal after reload
+        sessionStorage.setItem('showPaymentModal', 'true');
+
+        // Reload the page
+        location.reload();
+    });
+
+    $(document).ready(function () {
+        // Check if the flag is set after the page reload
+        if (sessionStorage.getItem('showPaymentModal') === 'true') {
+            // Show the modal after reload
+            $('#PaymentModal').modal('show');
+
+            // Remove the flag from sessionStorage so it doesn't show again
+            sessionStorage.removeItem('showPaymentModal');
+        }
+    });
+
+
+       function generateCaptcha() {
+        var canvas = $("#captcha")[0];
+        var ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        var num1 = Math.floor(Math.random() * 9) + 1;
+        var num2 = Math.floor(Math.random() * 9) + 1;
+        var sum = num1 + num2;
+
+        var captchaText = num1 + " + " + num2 + " = ?";
+        ctx.font = "30px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgb(" + Math.floor(Math.random() * 256) + "," +
+            Math.floor(Math.random() * 256) + "," +
+            Math.floor(Math.random() * 256) + ")";
+        ctx.fillText(captchaText, canvas.width / 2, canvas.height / 2);
+
+        // Save the answer to sessionStorage
+        sessionStorage.setItem("captchaCode", sum.toString());
+    }
+
+    // Captcha End
+
+
+
+
+
+    $('.payment-method').click(function () {
+    $('.payment-method').removeClass('selected');
+    $(this).addClass('selected');
+    });
+
+    $('#PaymentModal').on('shown.bs.modal', function () {
+        $('.payment-methods .payment-method').removeClass('disabled');
+    });
+
+    $('.payment-methods .payment-method').click(function () {
+        if (!$(this).hasClass('disabled')) {
+            $('.payment-methods .payment-method').removeClass('selected');
+            $(this).addClass('selected');
+        }
+    });
+
+
+
+       $(document).on('click', '#pay-btn-Case', function () {
+        const amount = $('#payment-amount').val();
+
+        if (!amount) {
+            alert('Please enter the amount.');
+            return;
+        }
+
+        $('#PaymentModal').modal('hide');
+
+        // Prepare data to send
+        const postData = {
+            amount: amount,
+            userpubid: userSession1,
+            Apply00: @Html.Raw(Json.Serialize(apply00)), // Single object
+            Apply01: @Html.Raw(Json.Serialize(apply01)),
+            mamlaHeadVal: '@mamlaHeadVal',               // from session
+            mamlaTypeId: '@mamlaTypeId'
+
+            };
+
+        $.ajax({
+            type: "POST",
+            url: "/Case/GetPaymentInfoPraent",
+            data: JSON.stringify(postData),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+                if (data.status === "Success") {
+                    // ✅ Add CSS styles for loading overlay
+                    const style = document.createElement('style');
+                    style.innerHTML = `
+                        .loading-overlay {
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(255, 255, 255, 0.9);
+                            z-index: 9999;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                        }
+                        .spinner {
+                            border: 10px solid #f3f3f3;
+                            border-top: 10px solid #3498db;
+                            border-radius: 50%;
+                            width: 80px;
+                            height: 80px;
+                            animation: spin 1s linear infinite;
+                        }
+                        .loading-text {
+                            margin-top: 20px;
+                            font-size: 18px;
+                            color: #333;
+                            font-family: 'Segoe UI', sans-serif;
+                        }
+                        @@keyframes spin {
+                            0% { transform: rotate(0deg); }
+                            100% { transform: rotate(360deg); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+
+                    // ✅ Create and show loading overlay
+                    const overlay = document.createElement('div');
+                    overlay.className = 'loading-overlay';
+                    overlay.innerHTML = `
+                        <div class="spinner"></div>
+                        <div class="loading-text">আপনাকে পেমেন্ট গেটওয়েতে পাঠানো হচ্ছে...</div>
+                    `;
+                    document.body.appendChild(overlay);
+
+                    // ✅ Redirect to payment gateway after 1 sec
+                    setTimeout(function () {
+                        window.location.href = data.redirectUrl;
+                    }, 1000);
+                } else {
+                    alert("পেমেন্ট তথ্য আনতে ব্যর্থ হয়েছে!");
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", error);
+                alert("একটি ত্রুটি ঘটেছে: " + xhr.responseText);
+            }
+        });
+    });
+
+
+
+
+    
+
+    $('#next-step-btn').click(function () {
+        $('.preview-section').hide();
+        $('#BackMainBtn').hide();
+        $('#FeeFld').show();
+        $('#next-step-btn').hide();
+    });
+
+    $('#AgainPayBtn').click(function () {
+        $('#PaymentModal').modal('show');
+    });
+
+    @*$('#BackMainBtn').click(function () {
+        window.location.href = '@Url.Action("CaseApplication", "Case")';
+    });*@
+    $('#BackMainBtn').click(function () {
+    $.ajax({
+        url: '@Url.Action("ClearSession", "Case")',
+        type: 'GET',
+        success: function (response) {
+            if (response.success) {
+                window.location.href = '@Url.Action("CaseApplication", "Case")';
+            } else {
+                alert("Failed to clear session. Please try again.");
+            }
+        },
+        error: function () {
+            alert("Error while clearing session.");
+        }
+    });
+});
+
+
+
+
+    flatpickr("#BirthDate", {
+        dateFormat: "d-m-Y",
+        locale: "bn",
+        altInput: true,
+        altFormat: "d-m-Y",
+        allowInput: true
+    });
+
+
+       let verifiedCount = @(ViewBag.VerifiedCount ?? 0);
+        let processFee = 180;
+
+        $('#process-fee-1').val(processFee);
+        let courtFee = parseFloat($('#Crtfee').val()) || 20;
+        let totalBalance = courtFee + processFee;
+        $('#payment-amount').val(totalBalance);
+        $('#payment-des').text(totalBalance);
+
+
+
+
+
+        const paymentStatus = '@ViewBag.PaymentStatus';
+        const transactionId = '@ViewBag.TransactionId';
+        const lscapplid = '@ViewBag.LSCApplID';
+        const extractedLscapplid = lscapplid.slice(-9);
+        localStorage.setItem('transactionId', transactionId);
+        localStorage.setItem('lscapplid', extractedLscapplid);
+        localStorage.setItem('totalBalance', totalBalance);
+
+        const errorMessage = '@ViewBag.ErrorMessage';
+
+        if (paymentStatus === 'success') {
+            $('#InfoFld').show();
+            $('#FeeFld').hide();
+            $('#paymentStatusMessage').html(
+                `মামলা নম্বর: &nbsp ${extractedLscapplid}<br>ট্রানজেকশন নম্বর: &nbsp ${transactionId}<br>পেমেন্ট সফল হয়েছে।`
+            );
+            $('#PaymentRecptRptBtn').show();
+            $('#CasePrintBtn').show();
+            if (extractedLscapplid == '') {
+                window.location.href = '@Url.Action("CaseApplication", "Case")';
+            }
+        } else if (paymentStatus === 'failure') {
+            $('#InfoFld').show();
+            $('#FeeFld').hide();
+            $('#paymentStatusMessage').text(errorMessage);
+            $('#AgainPayBtn').show();
+        } else if (paymentStatus === 'cancel') {
+            $('#InfoFld').show();
+            $('#FeeFld').hide();
+            $('#paymentStatusMessage').text(errorMessage);
+            $('#AgainPayBtn').show();
+        } else {
+            $('#InfoFld').hide();
+            $('#FeeFld').show();
+    }
+
+
+
+
+
+    $("#PaymentRecptRptBtn").on("click", function () {
+
+        var $button = $(this);
+        var lscapplid = $button.data('lscapplid') || '';
+        var skhtnum = $button.data('skhtnum') || '';
+        var spltnum = $button.data('spltnum') || '';
+        var mouza = $button.data('mouza') || '';
+        var storedTransactionId = localStorage.getItem('transactionId');
+        var storedLscapplid = localStorage.getItem('lscapplid');
+        var storedTotalBalance = localStorage.getItem('totalBalance');
+
+        console.log("Stored TransactionId:", storedTransactionId);
+        console.log("Stored LSCApplID:", storedLscapplid);
+        console.log("Stored Total Balance:", storedTotalBalance);
+
+        $.ajax({
+            url: '/Case/GeneratePaymentRecptRpt',
+            method: 'GET',
+            data: {
+                transactionId: storedTransactionId,
+                lscapplid: lscapplid,
+                totalBalance: storedTotalBalance,
+                mouza: mouza,
+                skhtnum: skhtnum,
+                spltnum: spltnum
+            },
+            xhrFields: {
+                responseType: 'blob'
+            },
+            success: function (data) {
+                var blob = new Blob([data], { type: 'application/pdf' });
+                var url = window.URL.createObjectURL(blob);
+                window.open(url, '_blank');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error generating report:", error);
+                alert("An error occurred while generating the report. Please try again.");
+            }
+        });
+    });
+
+
+
+
+
+
+
+    $("#CasePrintBtn").on("click", function () {
+        var $button = $(this);
+        var mouza = $button.data('mouza') || '';
+        var jela = $button.data('jela') || '';
+        var thana = $button.data('thana') || '';
+        var sheetno = $button.data('sheetno') || '';
+        var dagno = $button.data('dagno') || '';
+        var lscapplid = $button.data('lscapplid') || '';
+        var skhtnum = $button.data('skhtnum') || '';
+        var spltnum = $button.data('spltnum') || '';
+        var ownr = '';
+
+        var url = '/Case/GenerateReportAsync?' +
+            'mouza=' + encodeURIComponent(mouza) +
+            '&jela=' + encodeURIComponent(jela) +
+            '&thana=' + encodeURIComponent(thana) +
+            '&sheetno=' + encodeURIComponent(sheetno) +
+            '&dagno=' + encodeURIComponent(dagno) +
+            '&lscapplid1=' + encodeURIComponent(lscapplid) +
+            '&skhtnum=' + encodeURIComponent(skhtnum) +
+            '&spltnum=' + encodeURIComponent(spltnum) +
+            '&ownr=' + encodeURIComponent(ownr);
+
+        console.log('URL:', url);
+        window.open(url, '_blank');
+    });
+
+    function showCasePrintButton() {
+        $("#CasePrintBtn").show();
+    }
+
+
+
+    function showCustomAlertWarning(redirectUrl = null, msg) {
+        const newmsg = msg;
+
+        // Create the modal overlay
+        let modalOverlay = document.createElement('div');
+        modalOverlay.id = 'customAlert';
+        modalOverlay.style.position = 'fixed';
+        modalOverlay.style.top = '0';
+        modalOverlay.style.left = '0';
+        modalOverlay.style.width = '100%';
+        modalOverlay.style.height = '100%';
+        modalOverlay.style.zIndex = '11';
+        modalOverlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modalOverlay.style.display = 'flex';
+        modalOverlay.style.justifyContent = 'center';
+        modalOverlay.style.alignItems = 'center';
+
+        // Create the modal content
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = 'white';
+        modalContent.style.padding = '40px';
+        modalContent.style.borderRadius = '5px';
+        modalContent.style.textAlign = 'center';
+        modalContent.style.color = 'green';
+        modalContent.style.maxWidth = '380px';
+        modalContent.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.3)';
+        modalContent.style.position = 'relative'; // Ensure relative positioning for the close button
+
+        // Add the close button
+        let closeButton = document.createElement('button');
+        closeButton.textContent = '✖'; // Unicode for close icon
+        closeButton.style.position = 'absolute';
+        closeButton.style.top = '10px';
+        closeButton.style.right = '10px';
+        closeButton.style.backgroundColor = 'black';
+        closeButton.style.color = 'white';
+        closeButton.style.border = 'none';
+        closeButton.style.borderRadius = '50%';
+        closeButton.style.width = '25px';
+        closeButton.style.height = '25px';
+        closeButton.style.cursor = 'pointer';
+        closeButton.style.display = 'flex';
+        closeButton.style.justifyContent = 'center';
+        closeButton.style.alignItems = 'center';
+        closeButton.style.boxShadow = '0 2px 5px rgba(0, 0, 0, 0.2)';
+        closeButton.style.fontSize = '14px';
+
+        // Close the modal on close button click
+        closeButton.onclick = function () {
+            document.body.removeChild(modalOverlay);
+        };
+
+        modalContent.appendChild(closeButton);
+
+        // Add the message
+        let message = document.createElement('p');
+        message.textContent = newmsg;
+        modalContent.appendChild(message);
+
+        // Add the OK button
+        let okButton = document.createElement('button');
+        okButton.textContent = 'ঠিক আছে';
+        okButton.style.marginTop = '10px';
+        okButton.style.padding = '5px 10px';
+        okButton.style.border = 'none';
+        okButton.style.borderRadius = '3px';
+        okButton.style.backgroundColor = '#4f985f';
+        okButton.style.color = 'white';
+        okButton.style.cursor = 'pointer';
+
+        // Button hover effect
+        okButton.onmouseover = function () {
+            okButton.style.backgroundColor = '#006a4e';
+        };
+        okButton.onmouseout = function () {
+            okButton.style.backgroundColor = '#09b336';
+        };
+
+        // Close the modal on OK button click
+        okButton.onclick = function () {
+            document.body.removeChild(modalOverlay);
+            if (redirectUrl) {
+                window.location.href = redirectUrl; // Redirect to the specified URL
+            }
+        };
+
+        modalContent.appendChild(okButton);
+        modalOverlay.appendChild(modalContent);
+
+        // Append the modal to the body
+        document.body.appendChild(modalOverlay);
+    }
+
+</script>

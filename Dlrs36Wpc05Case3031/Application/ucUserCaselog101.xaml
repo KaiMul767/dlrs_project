@@ -1,0 +1,517 @@
+﻿<UserControl
+    x:Class="Dlrs36Wpc05Case3031.Application.ucUserCaselog101"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls;assembly=Dlrs31Wpfc00"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs36Wpc05Case3031.Application"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded">
+
+    <Grid>
+        <StackPanel>
+            <StackPanel>
+                <GroupItem FontSize="16" FontWeight="Bold">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel x:Name="stkpKhatSelect" Orientation="Horizontal">
+                            <StackPanel>
+                                <StackPanel Height="24" Orientation="Horizontal">
+                                    <Label
+                                        Width="90"
+                                        HorizontalContentAlignment="Right"
+                                        Content="জরিপের নাম :" />
+                                    <ComboBox
+                                        x:Name="cmbRSNum"
+                                        Width="180"
+                                        DisplayMemberPath="rsname"
+                                        SelectedIndex="0"
+                                        SelectedValuePath="rsnum"
+                                        SelectionChanged="CmbRSNum_SelectionChanged"
+                                        ToolTip="{Binding ElementName=cmbRSNum, Path=Text}">
+                                        <ComboBox.ItemContainerStyle>
+                                            <Style TargetType="{x:Type ComboBoxItem}">
+                                                <Setter Property="ToolTip">
+                                                    <Setter.Value>
+                                                        <TextBlock Margin="3" Text="{Binding Path=rsname}" />
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ComboBox.ItemContainerStyle>
+                                    </ComboBox>
+
+                                </StackPanel>
+                                <StackPanel
+                                    Height="24"
+                                    Margin="0,5,0,0"
+                                    Orientation="Horizontal">
+                                    <Label
+                                        Width="90"
+                                        Padding="0,2,5,0"
+                                        HorizontalContentAlignment="Right"
+                                        Content="সম্পাদন স্তর :"
+                                        Foreground="{Binding ElementName=cmbKhatStatus, Path=Foreground}" />
+                                    <ComboBox
+                                        x:Name="cmbKhatStatus"
+                                        Width="180"
+                                        Background="Transparent"
+                                        IsTabStop="False"
+                                        SelectedIndex="0"
+                                        SelectionChanged="CmbKhatStatus_SelectionChanged">
+                                        <ComboBoxItem
+                                            Content="আপত্তি স্তর"
+                                            Foreground="DarkViolet"
+                                            Tag="আপত্তি স্তর" />
+                                        <ComboBoxItem
+                                            Content="আপিল স্তর"
+                                            Foreground="Black"
+                                            Tag="আপিল স্তর" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Label
+                                            Width="90"
+                                            HorizontalContentAlignment="Right"
+                                            Content="বিভাগ :" />
+                                        <Label
+                                            x:Name="lblDiviName"
+                                            Width="180"
+                                            Height="24"
+                                            Padding="5,2,0,0"
+                                            Background="#FFEAEAEA"
+                                            BorderBrush="Silver"
+                                            BorderThickness="1"
+                                            Tag="" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label
+                                        Width="90"
+                                        HorizontalContentAlignment="Right"
+                                        Content="জেলা :" />
+                                    <CUC:AutoComplete
+                                        x:Name="autoDistSearch"
+                                        Width="180"
+                                        Height="24"
+                                        Delay="500"
+                                        DisplayMemberPath="unitdesc1"
+                                        GotFocus="AutoDistSearch_GotFocus"
+                                        MouseDoubleClick="AutoAreaSearch_MouseDoubleClick"
+                                        PatternChanged="AutoDistSearch_PatternChanged"
+                                        SelectedValuePath="unitcod"
+                                        SelectionChanged="AutoAreaSearch_SelectionChanged"
+                                        Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                        ToolTip="সকল জেলার তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                        <CUC:AutoComplete.ContextMenu>
+                                            <ContextMenu Width="250" MaxHeight="500" />
+                                        </CUC:AutoComplete.ContextMenu>
+                                    </CUC:AutoComplete>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label
+                                        Width="90"
+                                        HorizontalContentAlignment="Right"
+                                        Content="উপজেলা/থানা :" />
+                                    <CUC:AutoComplete
+                                        x:Name="autoThanaSearch"
+                                        Width="180"
+                                        Height="24"
+                                        Delay="500"
+                                        DisplayMemberPath="unitdesc1"
+                                        GotFocus="AutoThanaSearch_GotFocus"
+                                        MouseDoubleClick="AutoAreaSearch_MouseDoubleClick"
+                                        PatternChanged="AutoThanaSearch_PatternChanged"
+                                        SelectedValuePath="unitcod"
+                                        SelectionChanged="AutoAreaSearch_SelectionChanged"
+                                        Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                        ToolTip="সকল উপজেলা/থানার তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                        <CUC:AutoComplete.ContextMenu>
+                                            <ContextMenu Width="250" MaxHeight="500" />
+                                        </CUC:AutoComplete.ContextMenu>
+                                    </CUC:AutoComplete>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label
+                                        Width="90"
+                                        HorizontalContentAlignment="Right"
+                                        Content="মৌজা :" />
+                                    <CUC:AutoComplete
+                                        x:Name="autoMouzaSearch"
+                                        Width="180"
+                                        Height="24"
+                                        Delay="500"
+                                        DisplayMemberPath="unitdesc1"
+                                        GotFocus="AutoMouzaSearch_GotFocus"
+                                        LostFocus="AutoMouzaSearch_LostFocus"
+                                        MouseDoubleClick="AutoAreaSearch_MouseDoubleClick"
+                                        PatternChanged="AutoMouzaSearch_PatternChanged"
+                                        SelectedValuePath="unitcod"
+                                        SelectionChanged="AutoAreaSearch_SelectionChanged"
+                                        Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                        ToolTip="সকল মৌজার তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                        <CUC:AutoComplete.ContextMenu>
+                                            <ContextMenu Width="250" MaxHeight="500" />
+                                        </CUC:AutoComplete.ContextMenu>
+                                    </CUC:AutoComplete>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="10,2,0,0" HorizontalAlignment="Left">
+                            <Button
+                                x:Name="btnNewNext"
+                                Width="120"
+                                Height="24"
+                                HorizontalAlignment="Left"
+                                Click="BtnNewNext_Click"
+                                Content="মামলা বন্টন"
+                                FontSize="13"
+                                Style="{StaticResource StdBtnStyle02}" />
+                        </StackPanel>
+                    </StackPanel>
+                </GroupItem>
+            </StackPanel>
+            <Separator />
+            <StackPanel Orientation="Horizontal">
+                <StackPanel
+                    x:Name="stkpKhatAssign"
+                    Margin="0,2,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Visibility="Visible">
+                    <StackPanel Height="450" Orientation="Horizontal">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label
+                                    Width="90"
+                                    HorizontalContentAlignment="Right"
+                                    Content="ব্যবহারকারী :" />
+                                <CUC:AutoComplete
+                                    x:Name="autoUserSearch"
+                                    Width="610"
+                                    Height="24"
+                                    Delay="500"
+                                    DisplayMemberPath="namedsg"
+                                    MouseDoubleClick="AutoUserSearch_MouseDoubleClick"
+                                    PatternChanged="AutoUserSearch_PatternChanged"
+                                    SelectedValuePath="rescode"
+                                    Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                    ToolTip="সকল সম্ভাভ্য ব্যবহারকারীর তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                    <CUC:AutoComplete.ContextMenu>
+                                        <ContextMenu Width="700" Height="500" />
+                                    </CUC:AutoComplete.ContextMenu>
+                                </CUC:AutoComplete>
+                            </StackPanel>
+                            <StackPanel Margin="0,3,0,0" Orientation="Horizontal">
+                                <Label
+                                    Width="90"
+                                    HorizontalContentAlignment="Right"
+                                    Content="দাগ নং :" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtKhatFrom"
+                                    Width="100"
+                                    Height="24"
+                                    LostFocus="TxtBanglaOn_LostFocus"
+                                    Style="{StaticResource wtxtBx}" />
+                                <Label
+                                    Width="35"
+                                    HorizontalContentAlignment="Center"
+                                    Content="থেকে" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtKhatTo"
+                                    Width="100"
+                                    Height="24"
+                                    LostFocus="TxtBanglaOn_LostFocus"
+                                    Style="{StaticResource wtxtBx}" />
+                                <!--<Label Content="শীট নং সমূহ :" Width="75" HorizontalContentAlignment="Right" />
+                            <xctk:WatermarkTextBox x:Name="txtSheets" Style="{StaticResource wtxtBx}" Width="180" Height="24" LostFocus="TxtBanglaOn_LostFocus" />-->
+                                <Button
+                                    x:Name="btnAddKhat"
+                                    Width="100"
+                                    Height="24"
+                                    Margin="120,0,0,0"
+                                    Click="BtnAddKhat_Click"
+                                    Content="টেবিলে সম্পাদন"
+                                    Style="{StaticResource StdBtnStyle02}" />
+
+                                <Button
+                                    x:Name="btnUpdatehKhat"
+                                    Width="100"
+                                    Height="24"
+                                    Margin="20,0,0,0"
+                                    Click="BtnUpdatehKhat_Click"
+                                    Content="তথ্যভান্ডারে সংরক্ষণ"
+                                    FontSize="13"
+                                    Style="{StaticResource StdBtnStyle02}" />
+
+                            </StackPanel>
+                            <StackPanel
+                                Margin="0,2,0,0"
+                                Orientation="Horizontal"
+                                Visibility="Collapsed">
+                                <Label
+                                    Width="90"
+                                    HorizontalContentAlignment="Right"
+                                    Content="দাগ নং সমূহ :" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtKhatList"
+                                    Width="610"
+                                    Height="24"
+                                    HorizontalAlignment="Left"
+                                    LostFocus="TxtBanglaOn_LostFocus"
+                                    MaxLength="500"
+                                    Style="{StaticResource wtxtBx}"
+                                    ToolTip="কমা (,) চিহ্ন সহযোগে দাগ নম্বরসমূহ লিখতে হবে।" />
+                            </StackPanel>
+                            <Separator />
+                            <StackPanel Margin="0,30,0,0">
+                                <DataGrid
+                                    x:Name="dgvUserSum1"
+                                    Width="620"
+                                    Height="300"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    AlternatingRowBackground="#FFFFF9F9"
+                                    AlternationCount="2"
+                                    AutoGenerateColumns="False"
+                                    Background="Transparent"
+                                    CanUserAddRows="False"
+                                    CanUserDeleteRows="False"
+                                    Cursor="Hand"
+                                    FontFamily="NikoshBAN"
+                                    HeadersVisibility="Column"
+                                    HorizontalGridLinesBrush="LightGray"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    SelectionMode="Single"
+                                    SelectionUnit="FullRow"
+                                    VerticalGridLinesBrush="LightGray">
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Width="35">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+
+                                                    <CheckBox x:Name="chkprm01" Click="CheckBox_Click" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Width="35" Header="ক্র:নং">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+
+                                                    <TextBlock
+                                                        Margin="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding slnum}"
+                                                        TextAlignment="Right" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Width="90" Header="অপারেটর আইডি">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding A2USRID}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Width="300" Header="নাম ও পদবী">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding RESDESC}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding RESDESC}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Width="auto" Header="বরাদ্দকৃত দাগ সমূহ">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding PlotRange}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding PlotRange}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Width="auto" Header="মোট মামলা">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding ApplicationIdCount}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Width="auto" Header="এন্ট্রী বন্ধ">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Click="CheckBox_LockEntry_Click"
+                                                        IsChecked="{Binding IsEntryLocked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Width="auto" Header="বর্তমান অবস্থা">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding activestatus}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding activestatus}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                            </StackPanel>
+
+                        </StackPanel>
+                        <StackPanel Margin="10,2,0,0">
+
+                            <StackPanel Margin="0,3,0,0" Orientation="Horizontal">
+                                <Label
+                                    Width="80"
+                                    HorizontalContentAlignment="Right"
+                                    Content="ব্যবহারকারী :" />
+                                <Label
+                                    x:Name="lbla2UserID"
+                                    Width="500"
+                                    Content=""
+                                    Tag=""
+                                    ToolTip="{Binding ElementName=lbla2User, Path=Content}" />
+                            </StackPanel>
+                            <StackPanel
+                                Margin="0,2,0,0"
+                                Orientation="Horizontal"
+                                Visibility="Collapsed">
+                                <Label
+                                    Width="80"
+                                    HorizontalContentAlignment="Right"
+                                    Content="শীট নং সমূহ :" />
+                                <Label
+                                    x:Name="lblSheets"
+                                    Width="400"
+                                    Content=""
+                                    Tag=""
+                                    ToolTip="{Binding ElementName=lblSheet, Path=Content}" />
+                                <Label
+                                    x:Name="lblLocked"
+                                    Width="100"
+                                    HorizontalContentAlignment="Center"
+                                    Background="BlanchedAlmond"
+                                    Content="এন্ট্রি চালু আছে"
+                                    FontWeight="Bold"
+                                    Tag="0" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,35,0,0">
+                                <DataGrid
+                                    x:Name="dgvUserSum"
+                                    Width="600"
+                                    Height="350"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    AlternatingRowBackground="#FFFFF9F9"
+                                    AlternationCount="2"
+                                    AutoGenerateColumns="False"
+                                    Background="Transparent"
+                                    CanUserAddRows="False"
+                                    CanUserDeleteRows="False"
+                                    Cursor="Hand"
+                                    FontFamily="NikoshBAN"
+                                    HeadersVisibility="Column"
+                                    HorizontalGridLinesBrush="LightGray"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    SelectionChanged="dgvUserSum_SelectionChanged"
+                                    SelectionMode="Single"
+                                    SelectionUnit="FullRow"
+                                    VerticalGridLinesBrush="LightGray">
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Width="35" Header="ক্র:নং">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding slnum}"
+                                                        TextAlignment="Right" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Width="90" Header="অপারেটর আইডি">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding A2USRID}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Width="auto" Header="নাম ও পদবী">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding RESDESC}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding RESDESC}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+
+                                        <DataGridTemplateColumn Width="auto" Header="মামলা নং">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Padding="2,0,2,0"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding ApplicationIDssubstr}"
+                                                        TextAlignment="Center"
+                                                        ToolTip="{Binding ApplicationIDssubstr}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

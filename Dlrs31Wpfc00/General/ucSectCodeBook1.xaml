@@ -1,0 +1,619 @@
+﻿<UserControl
+    x:Class="Dlrs31Wpfc00.General.ucSectCodeBook1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="প্রতিষ্ঠানের দপ্তরসমূহের বিন্যাস প্রস্তুতকরন ফরম"
+    mc:Ignorable="d">
+    <Grid>
+        <Grid>
+            <StackPanel>
+                <StackPanel
+                    x:Name="stkp1"
+                    Height="30"
+                    Margin="10,0,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top">
+                    <StackPanel
+                        Height="25"
+                        HorizontalAlignment="Left"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="230"
+                            FontSize="20"
+                            Text="প্রতিষ্ঠানের দপ্তরসমূহের বিন্যাস" />
+
+                        <CUC:AutoComplete
+                            x:Name="AutoCompleteSectCode"
+                            Width="425"
+                            Margin="10,0,0,0"
+                            Delay="500"
+                            DisplayMemberPath="sectdesc1"
+                            PatternChanged="AutoCompleteSectCode_PatternChanged"
+                            SelectedValuePath="sectcod"
+                            Style="{StaticResource AutoCompleteComboBoxWithoutButton}" />
+
+                        <Button
+                            x:Name="btnFindAreaCode"
+                            Width="80"
+                            Height="24"
+                            Margin="5,0,0,0"
+                            Click="BtnFindAreaCode_Click"
+                            Content="খোঁজ কর"
+                            Style="{StaticResource StdBtnStyle02}" />
+                        <CheckBox
+                            x:Name="chkAdEd"
+                            Width="120"
+                            Margin="30,2,0,0"
+                            VerticalContentAlignment="Center"
+                            Click="ChkAdEd_Click"
+                            Content="সংযোজন/সংশোধন" />
+                        <Label
+                            Width="110"
+                            HorizontalContentAlignment="Right"
+                            Content="মুদ্রণের ধরণ :" />
+                        <CUC:ComboOutputOption
+                            x:Name="cmbOutputOption"
+                            Width="180"
+                            Height="24" />
+                        <Button
+                            x:Name="btnGenerate"
+                            Width="80"
+                            Height="24"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Top"
+                            Click="btnGenerate_Click"
+                            Content="সম্পন্ন কর"
+                            FontWeight="Bold"
+                            Style="{StaticResource StdBtnStyle01}" />
+                    </StackPanel>
+                    <Separator />
+
+                    <Separator
+                        Height="5"
+                        Margin="0,0,0,0"
+                        Visibility="Hidden" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Left"
+                        Orientation="Vertical">
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <StackPanel>
+                                <StackPanel Margin="5,5,0,5" Orientation="Horizontal">
+                                    <CheckBox
+                                        x:Name="chkLevel1"
+                                        Width="60"
+                                        VerticalAlignment="Center"
+                                        Content="দফতর"
+                                        IsChecked="True"
+                                        IsEnabled="False" />
+                                    <CheckBox
+                                        x:Name="chkLevel2"
+                                        Width="70"
+                                        VerticalAlignment="Center"
+                                        Content="বিভাগ"
+                                        IsChecked="True"
+                                        IsEnabled="False" />
+                                    <CheckBox
+                                        x:Name="chkLevel3"
+                                        Width="50"
+                                        VerticalAlignment="Center"
+                                        Content="শাখা"
+                                        IsChecked="True" />
+                                    <CheckBox
+                                        x:Name="chkLevel4"
+                                        Width="60"
+                                        VerticalAlignment="Center"
+                                        Content="উপশাখা"
+                                        IsChecked="True" />
+                                    <Button
+                                        x:Name="btnExpandAll"
+                                        Width="20"
+                                        Height="16"
+                                        Margin="15,0,0,0"
+                                        Background="Transparent"
+                                        Click="btnExpandCollapse_Click"
+                                        Content="+"
+                                        FontSize="10"
+                                        ToolTip="Click to expand all" />
+                                    <Button
+                                        x:Name="btnCloseAll"
+                                        Width="20"
+                                        Height="16"
+                                        Margin="10,0,0,0"
+                                        Background="Transparent"
+                                        Click="btnExpandCollapse_Click"
+                                        Content="-"
+                                        FontSize="10"
+                                        ToolTip="Click to collapse all" />
+                                    <Button
+                                        x:Name="btnShowList"
+                                        Width="80"
+                                        Height="24"
+                                        Margin="25,0,0,0"
+                                        Click="btnShowList_Click"
+                                        Content="তালিকা দেখাও"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <TreeView
+                            x:Name="treeSect"
+                            Width="410"
+                            MaxHeight="450"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            Focusable="False"
+                            FontSize="16"
+                            GotFocus="TreeSect_GotFocus"
+                            Style="{StaticResource treeAreaStyle}">
+                            <TreeView.Resources>
+                                <Style BasedOn="{StaticResource TreeViewItem01}" TargetType="{x:Type TreeViewItem}" />
+                            </TreeView.Resources>
+                        </TreeView>
+                    </StackPanel>
+                    <StackPanel
+                        x:Name="stklstv"
+                        Width="840"
+                        Margin="20,0,0,0"
+                        VerticalAlignment="Top">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <Trigger Property="IsEnabled" Value="True">
+                                        <Trigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation
+                                                        Storyboard.TargetProperty="(Grid.Height)"
+                                                        From="0"
+                                                        To="550"
+                                                        Duration="0:0:1" />
+                                                    <!--<DoubleAnimation Storyboard.TargetProperty="(StackPanel.Width)" From="1200" To="0" Duration="0:0:0.5" AutoReverse="True" />-->
+                                                    <DoubleAnimation
+                                                        Storyboard.TargetProperty="Opacity"
+                                                        From="0"
+                                                        To="1"
+                                                        Duration="00:00:2" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </Trigger.EnterActions>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <DataGrid
+                            x:Name="dgvSect"
+                            MaxHeight="540"
+                            VerticalAlignment="Top"
+                            AlternatingRowBackground="#FFEDFFEE"
+                            AlternationCount="2"
+                            AutoGenerateColumns="False"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="False"
+                            CanUserResizeRows="False"
+                            GridLinesVisibility="Vertical"
+                            HeadersVisibility="Column"
+                            IsReadOnly="False"
+                            KeyUp="DgvSect_KeyUp"
+                            MouseDoubleClick="DgvSect_MouseDoubleClick"
+                            PreviewKeyDown="DgvSect_PreviewKeyDown"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            SelectionMode="Single"
+                            SelectionUnit="FullRow"
+                            VerticalGridLinesBrush="Aquamarine"
+                            Visibility="Visible">
+                            <DataGrid.Resources>
+                                <!--<Style TargetType="{x:Type DataGridColumnHeader}">
+                          <Setter Property="Background" Value="#FFE2D2CE" />
+                          <Setter Property="FontWeight" Value="Bold" />
+                          <Setter Property="Height" Value="25" />
+                      </Style>-->
+                                <Style TargetType="{x:Type DataGridCell}">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="Bisque" />
+                                            <Setter Property="Foreground" Value="Black" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                                <Style TargetType="{x:Type DataGridRow}">
+                                    <Setter Property="Height" Value="25" />
+                                </Style>
+                            </DataGrid.Resources>
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="55">
+                                    <DataGridTemplateColumn.HeaderTemplate>
+                                        <ItemContainerTemplate>
+                                            <TextBlock
+                                                Width="50"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Text="ক্রমিক"
+                                                TextAlignment="Right" />
+                                        </ItemContainerTemplate>
+                                    </DataGridTemplateColumn.HeaderTemplate>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Label
+                                                Padding="0,-5,2,0"
+                                                HorizontalContentAlignment="Right"
+                                                Content="{Binding Path=slnum}"
+                                                FontWeight="{Binding fbold}"
+                                                Foreground="{Binding fcolor}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="120">
+                                    <DataGridTemplateColumn.HeaderTemplate>
+                                        <ItemContainerTemplate>
+                                            <TextBlock
+                                                Width="110"
+                                                VerticalAlignment="Top"
+                                                Text="দফতর কোড" />
+                                        </ItemContainerTemplate>
+                                    </DataGridTemplateColumn.HeaderTemplate>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontWeight="{Binding fbold}"
+                                                Foreground="{Binding fcolor}"
+                                                Text="{Binding sectcod1}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="360">
+                                    <DataGridTemplateColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Width="120"
+                                                Padding="5,0,0,0"
+                                                Background="Transparent"
+                                                Text="দফতর/বিভাগ/শাখার নাম"
+                                                TextAlignment="Left" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.HeaderTemplate>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Padding="5,0,0,0"
+                                                VerticalAlignment="Center"
+                                                FontWeight="{Binding fbold}"
+                                                Foreground="{Binding fcolor}"
+                                                Text="{Binding Path=sectname}"
+                                                ToolTip="{Binding Path=sectname}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="280">
+                                    <DataGridTemplateColumn.HeaderTemplate>
+                                        <ItemContainerTemplate>
+                                            <!--<TextBlock VerticalAlignment="Top" Text="Description of item" Margin="20,0,0,0" />-->
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Padding="10,0,0,0" Text="অন্যান্য বিবরন (যদি থাকে)" />
+                                            </StackPanel>
+                                        </ItemContainerTemplate>
+                                    </DataGridTemplateColumn.HeaderTemplate>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Padding="5,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Text="{Binding sectdesc}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <Grid
+            x:Name="gridCodeEntry"
+            Width="550"
+            Margin="700,60,5,0"
+            VerticalAlignment="Top"
+            Visibility="Visible">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <Trigger Property="Visibility" Value="Visible">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <!--<DoubleAnimation Storyboard.TargetProperty="(Grid.Height)" From="0" To="550" Duration="0:0:1" />-->
+                                        <!--<DoubleAnimation Storyboard.TargetProperty="(StackPanel.Width)" From="0" To="540" Duration="0:0:0.5"/>-->
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="0"
+                                            To="1"
+                                            Duration="00:00:0.5" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Border
+                Margin="0,5,5,5"
+                BorderThickness="0"
+                CornerRadius="8">
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,1" EndPoint="0,1">
+                        <GradientStop Offset="0.0" Color="#FFECFBFB" />
+                        <GradientStop Offset="0.5" Color="#FFCED9E4" />
+                        <GradientStop Offset="1.0" Color="#FF5F6E6E" />
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.0" Color="#FFF7F7F7" />
+                        <GradientStop Offset="0.5" Color="#FFCED9E4" />
+                        <GradientStop Offset="1.0" Color="#FF22F5F5" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.Effect>
+                    <DropShadowEffect
+                        BlurRadius="20"
+                        Opacity="0.8"
+                        RenderingBias="Quality"
+                        ShadowDepth="5"
+                        Color="Black" />
+                    <!--<DropShadowEffect ShadowDepth="5"  Color="Black" Opacity=".8" BlurRadius="20" RenderingBias="Quality"/>-->
+                </Border.Effect>
+                <StackPanel x:Name="stkpcanvasCode" Style="{StaticResource stkpEntryPanelStyle}">
+                    <StackPanel
+                        x:Name="stkpCode"
+                        Width="540"
+                        Height="200">
+                        <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                            <TextBlock
+                                x:Name="txtblMnGr"
+                                Width="540"
+                                Height="60"
+                                Margin="5,0,0,0"
+                                FontWeight="Bold"
+                                Text="উর্ধ্ব-স্তরের বিবরণ"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Separator />
+                        <StackPanel
+                            x:Name="stkpCodeEntry"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            IsEnabled="False"
+                            Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    Padding="0,5,0,0"
+                                    HorizontalContentAlignment="Right"
+                                    Content="দফতর/বিভাগ/শাখা কোড" />
+                                <Label Content=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtSectCode2"
+                                    Width="60"
+                                    Height="20"
+                                    Padding="5,0,0,0"
+                                    AutoMoveFocus="True"
+                                    MaxLength="2"
+                                    PreviewTextInput="CodeValidationTextBox"
+                                    Style="{StaticResource wtxtBx}" />
+                                <Label Content="-" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtSectCode3"
+                                    Width="40"
+                                    Height="20"
+                                    Padding="5,0,0,0"
+                                    AutoMoveFocus="True"
+                                    MaxLength="3"
+                                    PreviewTextInput="CodeValidationTextBox"
+                                    Style="{StaticResource wtxtBx}" />
+                                <Label Content="-" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtSectCode4"
+                                    Width="30"
+                                    Height="20"
+                                    Padding="5,0,0,0"
+                                    AutoMoveFocus="True"
+                                    MaxLength="2"
+                                    PreviewTextInput="CodeValidationTextBox"
+                                    Style="{StaticResource wtxtBx}" />
+                                <Label Content="-" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtSectCode5"
+                                    Width="40"
+                                    Height="20"
+                                    Padding="5,0,0,0"
+                                    KeyDown="TxtSectCode5_KeyDown"
+                                    MaxLength="3"
+                                    PreviewTextInput="CodeValidationTextBox"
+                                    Style="{StaticResource wtxtBx}" />
+                                <Label
+                                    x:Name="lblSectCode"
+                                    Content="(xxxx-xxx-xx-xxx)"
+                                    Foreground="#FF987B7B" />
+                            </StackPanel>
+                            <Separator Height="5" />
+                            <StackPanel Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    Padding="0,2,0,0"
+                                    HorizontalContentAlignment="Right"
+                                    Content="পুর্ণাঙ্গ নাম" />
+                                <Label Padding="5,2,5,0" Content=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtsectdesc"
+                                    Width="400"
+                                    Padding="5,0,0,0"
+                                    Style="{StaticResource wtxtBx}"
+                                    Watermark="পুর্ণাঙ্গ নাম এখানে লিখুন" />
+                            </StackPanel>
+                            <Separator Height="5" />
+                            <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    Padding="0,2,0,0"
+                                    HorizontalContentAlignment="Right"
+                                    Content="অন্যান্য বিবরন (যদি থাকে)" />
+                                <Label Padding="5,2,5,0" Content=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtsecttdes"
+                                    Width="400"
+                                    Height="20"
+                                    Padding="5,0,0,0"
+                                    AutoMoveFocus="True"
+                                    Style="{StaticResource wtxtBx}"
+                                    Watermark="অন্যান্য বিবরন (ষদি থাকে) এখানে লিখুন" />
+
+                            </StackPanel>
+                        </StackPanel>
+                        <Separator />
+                        <StackPanel
+                            Height="24"
+                            Margin="0,5,0,8"
+                            Orientation="Horizontal">
+                            <CheckBox
+                                x:Name="chkExtraInfo"
+                                Width="120"
+                                Margin="5,5,0,0"
+                                VerticalContentAlignment="Center"
+                                Click="chkExtraInfo_Click"
+                                Content="আরোও বিস্তারিত তথ্য"
+                                Focusable="False" />
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=chkAdEd, Path=Visibility}">
+                                <Button
+                                    x:Name="btnAdd"
+                                    Width="80"
+                                    Margin="15,0,0,0"
+                                    Click="btnSect_Click"
+                                    Content="সংযোজন"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                                <Button
+                                    x:Name="btnEdit"
+                                    Width="80"
+                                    Margin="10,0,0,0"
+                                    Click="btnSect_Click"
+                                    Content="সংশোধন"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                                <Button
+                                    x:Name="btnUpdate"
+                                    Width="80"
+                                    Height="24"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Top"
+                                    Click="btnSect_Click"
+                                    Content="সংরক্ষণ"
+                                    IsEnabled="False"
+                                    Style="{StaticResource StdBtnStyle02}"
+                                    Tag="None" />
+                            </StackPanel>
+                            <Button
+                                x:Name="btnCancel"
+                                Width="80"
+                                Margin="40,0,0,0"
+                                Click="btnSect_Click"
+                                Content="বন্ধ কর"
+                                IsEnabled="True"
+                                Style="{StaticResource StdBtnStyle02}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        x:Name="stkpExtraCode"
+                        Width="540"
+                        Height="235"
+                        Margin="0,10,0,0"
+                        Background="AliceBlue"
+                        Visibility="Visible">
+                        <DataGrid
+                            x:Name="dgExtraInfo"
+                            Height="230"
+                            Margin="0,0,0,0"
+                            VerticalAlignment="Top"
+                            AutoGenerateColumns="False"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="False"
+                            CanUserResizeRows="False"
+                            ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            SelectionMode="Single"
+                            SelectionUnit="Cell">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="60" Header="ক্রমিক নং">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Label
+                                                x:Name="lbldgExtraInfoRptSlno"
+                                                Width="50"
+                                                Height="22"
+                                                Padding="0,0,2,0"
+                                                VerticalAlignment="Top"
+                                                HorizontalContentAlignment="Right"
+                                                Content="{Binding slnum, StringFormat={}{0: ##0) }}"
+                                                Tag="{Binding gencode}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="150" Header="তথ্যের শিরোনাম">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Width="150"
+                                                FontSize="12"
+                                                Text="{Binding gendesc}"
+                                                ToolTip="{Binding gendesc}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn
+                                    Width="30"
+                                    Header=" "
+                                    Visibility="Collapsed">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                Text="{Binding repeatsl}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="310" Header="তথ্যের বিস্তারিত বিবরন">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <xctk:WatermarkTextBox
+                                                Width="305"
+                                                Padding="0,0,0,0"
+                                                BorderThickness="0"
+                                                FontSize="14"
+                                                Style="{StaticResource wtxtBx}"
+                                                Text="{Binding Path=dataval, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

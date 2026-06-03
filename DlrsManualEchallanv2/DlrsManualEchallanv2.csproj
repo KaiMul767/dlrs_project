@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>False</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.7.25104.5739" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.ComponentModel" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dlrs00EntityLib\Dlrs00EntityLib.csproj" />
+    <ProjectReference Include="..\Dlrs06AppUil\Dlrs06AppUil.csproj" />
+    <ProjectReference Include="..\Dlrs25WebApp\Dlrs25WebApp.csproj" />
+    <ProjectReference Include="..\Dlrs31Wpfc00\Dlrs31Wpfc00.csproj" />
+  </ItemGroup>
+
+</Project>

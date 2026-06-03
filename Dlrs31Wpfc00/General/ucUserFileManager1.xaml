@@ -1,0 +1,174 @@
+﻿<UserControl
+    x:Class="Dlrs31Wpfc00.General.ucUserFileManager1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="নেটওয়ার্ক ফাইল ম্যানেজমেন্ট ফরম"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
+            <StackPanel
+                Width="700"
+                Height="500"
+                Background="Azure">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Path :" />
+                    <Label
+                        x:Name="lblFolderPath"
+                        Content="Root"
+                        Tag="" />
+                </StackPanel>
+                <ListBox
+                    x:Name="lstFolder"
+                    MinHeight="100"
+                    MaxHeight="470"
+                    Background="Transparent"
+                    KeyUp="LstFolder_KeyUp"
+                    MouseDoubleClick="LstFolder_MouseDoubleClick" />
+                <!--<TreeView x:Name="tvFolder" />-->
+            </StackPanel>
+            <StackPanel
+                Width="50"
+                Height="500"
+                Background="Azure" />
+            <StackPanel Height="500" Background="Azure">
+                <StackPanel Width="550">
+                    <Label
+                        Content="FTP Files Upload/Download Mangement"
+                        FontSize="18"
+                        FontWeight="Bold" />
+                </StackPanel>
+
+                <StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
+                    <xctk:WatermarkTextBox
+                        x:Name="txtFileName"
+                        Width="540"
+                        Height="24"
+                        Padding="5,0,0,0"
+                        HorizontalContentAlignment="Left"
+                        CharacterCasing="Upper"
+                        Style="{StaticResource wtxtBx}"
+                        Watermark="Document file name" />
+                    <StackPanel
+                        Margin="0,5,0,0"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <Button
+                            x:Name="btnCreateFolder"
+                            Width="100"
+                            Height="22"
+                            Click="BtnCreateFolder_Click"
+                            Content="Create Folder" />
+                        <Button
+                            x:Name="btnLoadFolderName"
+                            Width="150"
+                            Height="22"
+                            Margin="170,0,0,0"
+                            Click="BtnLoadFolderName_Click"
+                            Content="Set Download Folder" />
+                        <Button
+                            x:Name="btnDownloadDocFile"
+                            Width="100"
+                            Height="22"
+                            Margin="20,0,0,0"
+                            Click="BtnDownloadDocFile_Click"
+                            Content="Download File" />
+                    </StackPanel>
+                    <xctk:WatermarkTextBox
+                        x:Name="txtUploadFileName"
+                        Width="540"
+                        Height="24"
+                        Margin="0,50,0,0"
+                        Padding="5,0,0,0"
+                        HorizontalContentAlignment="Left"
+                        CharacterCasing="Upper"
+                        Style="{StaticResource wtxtBx}"
+                        Watermark="Document file name" />
+                    <StackPanel
+                        Margin="0,5,0,0"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <Button
+                            x:Name="btnGetForRename"
+                            Width="30"
+                            Height="22"
+                            Click="BtnGetForRename_Click"
+                            Content="Get" />
+                        <Button
+                            x:Name="btnRenameFileFolder"
+                            Width="70"
+                            Height="22"
+                            Click="BtnRenameFileFolder_Click"
+                            Content="Rename" />
+                        <Button
+                            x:Name="btnLoadFileName"
+                            Width="150"
+                            Height="22"
+                            Margin="170,0,0,0"
+                            Click="BtnLoadFileName_Click"
+                            Content="Select File for Upload" />
+                        <Button
+                            x:Name="btnUpdateDocFile"
+                            Width="100"
+                            Height="22"
+                            Margin="20,0,0,0"
+                            Click="BtnUpdateDocFile_Click"
+                            Content="Upload File" />
+                    </StackPanel>
+                    <StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
+                        <Button
+                            x:Name="btnDeleteFile"
+                            Width="100"
+                            Height="22"
+                            Click="BtnDeleteFile_Click"
+                            Content="Delete File" />
+                        <Button
+                            x:Name="btnDeleteFolder"
+                            Width="100"
+                            Height="22"
+                            Margin="0,30,0,0"
+                            Click="BtnDeleteFolder_Click"
+                            Content="Delete Folder" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel
+            x:Name="stkpFileInfo"
+            Width="550"
+            Height="200"
+            Margin="150,50,0,0"
+            HorizontalAlignment="Left"
+            Visibility="Collapsed">
+            <Border
+                Width="500"
+                Height="200"
+                BorderBrush="Red"
+                BorderThickness="1">
+                <StackPanel Background="White">
+                    <TextBlock
+                        Name="txtbUploadStatus"
+                        Height="40"
+                        Margin="0,60,0,0"
+                        HorizontalAlignment="Center"
+                        FontSize="35"
+                        Foreground="Red"
+                        Text="ফাইলটি সংরক্ষণ হচ্ছে..." />
+                    <TextBlock
+                        Name="txtbUploadpro"
+                        Height="25"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="20"
+                        Text="File is uploading..." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

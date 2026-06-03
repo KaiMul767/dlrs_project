@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+	<UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="LandInfo\RptEntPlotList01.rdlc" />
+    <None Remove="LandInfo\RptEntPlotList01a.rdlc" />
+    <None Remove="LandInfo\RptEntPlotList01b.rdlc" />
+    <None Remove="LandInfo\RptEntPlotList01c.rdlc" />
+    <None Remove="LandInfo\RptKhatDraft01.rdlc" />
+    <None Remove="LandInfo\RptKhatian01dw.rdlc" />
+    <None Remove="LandInfo\RptKhatian01fq - Copy.rdlc" />
+    <None Remove="LandInfo\RptKhatian01fq.rdlc" />
+    <None Remove="LandInfo\RptKhatian01fq3.rdlc" />
+    <None Remove="LandInfo\RptKhatList01.rdlc" />
+    <None Remove="LandInfo\RptKhatVerify01.rdlc" />
+    <None Remove="LandInfo\RptSalesToken1.rdlc" />
+    <None Remove="LandInfo\RptSurveyInf01.rdlc" />
+    <None Remove="LandInfo\RptSurveyInf02.rdlc" />
+    <None Remove="LandInfo\RptSurveySumm01.rdlc" />
+    <None Remove="LandInfo\RptSurveyUserSumm01.rdlc" />
+    <None Remove="LandInfo\RptUserLogInf01.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="LandInfo\RptEntPlotList01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptEntPlotList01a.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptEntPlotList01b.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptEntPlotList01c.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptKhatDraft01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptKhatian01dw.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptKhatian01fq - Copy.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptKhatian01fq.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptKhatian01fq3.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptKhatList01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptKhatVerify01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptSalesToken1.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptSurveyInf01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptSurveyInf02.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptSalesSum01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptSurveySumm01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptSurveyUserSumm01.rdlc" />
+    <EmbeddedResource Include="LandInfo\RptUserLogInf01.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.26" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dlrs00EntityLib\Dlrs00EntityLib.csproj" />
+  </ItemGroup>
+
+</Project>

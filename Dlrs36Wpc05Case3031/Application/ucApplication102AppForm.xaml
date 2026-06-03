@@ -1,0 +1,2054 @@
+﻿<UserControl
+    x:Class="Dlrs36Wpc05Case3031.Application.ucApplication102AppForm"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls;assembly=Dlrs31Wpfc00"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs36Wpc05Case3031.Application"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    d:DesignHeight="455"
+    d:DesignWidth="1330"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Tag="মামলার আবেদন গ্রহণ ও অনুমোদন"
+    mc:Ignorable="d">
+
+    <Grid>
+        <Grid>
+            <StackPanel
+                x:Name="applicationFormPart"
+                Margin="0,0,0,-9"
+                Style="{StaticResource stkpEntryPanelStyle}"
+                Visibility="Collapsed">
+                <StackPanel
+                    Height="25"
+                    Margin="0,3,0,5"
+                    HorizontalAlignment="Left">
+                    <Viewbox
+                        Height="25"
+                        Margin="5,0,10,0"
+                        Stretch="Uniform">
+                        <Label
+                            Padding="0,0,0,0"
+                            FontFamily="SolaimanLipi"
+                            FontWeight="Bold">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Margin="0,0,0,0" Text="তারিখ: " />
+                                <TextBlock
+                                    x:Name="txtApplicationDate"
+                                    Uid="01-Jun-2024"
+                                    Width="80"
+                                    Background="Azure"
+                                    Text="০১/জুন/২০২৪"
+                                    TextAlignment="Center" />
+                                <xctk:DateTimePicker
+                                    x:Name="dtpApplyDate1"
+                                    Width="20"
+                                    FontFamily="NikoshBAN"
+                                    IsHitTestVisible="False"
+                                    Style="{StaticResource StdDateTimePickerStyle01}"
+                                    ValueChanged="dtpApplyDate1_ValueChanged" />
+                                <TextBlock
+                                    x:Name="txtbCaseType"
+                                    Margin="20,0,0,0"
+                                    Text="আপত্তি" />
+                                <TextBlock Text=" মামলা নং: " />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtApplicationNum"
+                                    Uid="OBJ0000000000000000000"
+                                    Width="100"
+                                    IsEnabled="False"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text="০২৪০৬-০০০০১" />
+                                <TextBlock Margin="10,0,0,0" Text="সুত্র নং: " />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtApplicationRef"
+                                    Uid="5362548/12"
+                                    Width="100"
+                                    IsEnabled="False"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text="৫৩৬২৫৪৮/১২" />
+
+
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Text="জি আর নং: "
+                                    Visibility="Collapsed" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtApplicationGrNo"
+                                    Uid="92035"
+                                    Width="100"
+                                    IsEnabled="False"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text="৯২০৩৫"
+                                    Visibility="Collapsed" />
+
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Text="ও সি আর নং: "
+                                    Visibility="Collapsed" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtApplicationCrNo"
+                                    Uid="42035"
+                                    Width="100"
+                                    IsEnabled="False"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text="4২০৩৫"
+                                    Visibility="Collapsed" />
+
+                                <TextBlock Margin="10,0,0,0" Text="{Binding ElementName=txtbCaseType, Path=Text}" />
+                                <TextBlock Text="-এর বিবরণ: " />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtApplicationCrNote"
+                                    Width="120"
+                                    IsEnabled="False"
+                                    Style="{StaticResource wtxtBx}"
+                                    Tag="92035"
+                                    Text=""
+                                    Watermark="বিবরণ" />
+                                <!--<Button x:Name="btnShowApplication" Content="আবেদনটি দেখাও" Style="{StaticResource StdBtnStyle02}" Width="110" Click="btnShowApplication_Click"  Margin="10,0,0,0" />-->
+                            </StackPanel>
+                        </Label>
+                    </Viewbox>
+                </StackPanel>
+                <Border BorderBrush="Red" BorderThickness="0.5" />
+
+
+                <StackPanel Margin="2" Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            Width="105"
+                            HorizontalContentAlignment="Right"
+                            Content="ডিপি খতিয়ান নং :" />
+                        <CUC:AutoComplete
+                            x:Name="autoBdsDpKhatianSearch"
+                            Width="120"
+                            Height="24"
+                            Delay="500"
+                            FontWeight="Bold"
+                            GotFocus="autoBdsDpKhatianSearch_GotFocus"
+                            LostFocus="autoBdsDpKhatianSearch_LostFocus"
+                            MouseDoubleClick="autoBdsDpKhatianSearch_MouseDoubleClick"
+                            PatternChanged="autoBdsDpKhatianSearch_PatternChanged"
+                            SelectedValuePath="khtnum"
+                            SelectionChanged="autoBdsDpKhatianSearch_SelectionChanged"
+                            Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                            ToolTip="সকল ডিপি খতিয়ান নং তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                            <CUC:AutoComplete.ContextMenu>
+                                <ContextMenu Width="190" MaxHeight="500" />
+                            </CUC:AutoComplete.ContextMenu>
+                        </CUC:AutoComplete>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            Width="105"
+                            HorizontalContentAlignment="Right"
+                            Content="মামলা পক্ষ :" />
+                        <CUC:AutoComplete
+                            x:Name="autoSideTypeSearch"
+                            Width="120"
+                            Height="24"
+                            Delay="500"
+                            DisplayMemberPath="Value"
+                            FontWeight="Bold"
+                            GotFocus="autoSideTypeSearch_GotFocus"
+                            MouseDoubleClick="autoSideTypeSearch_MouseDoubleClick"
+                            SelectedValuePath="Key"
+                            Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                            ToolTip="সকল মামলা পক্ষ নং তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                            <CUC:AutoComplete.ContextMenu>
+                                <ContextMenu Width="190" MaxHeight="500" />
+                            </CUC:AutoComplete.ContextMenu>
+                        </CUC:AutoComplete>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            Width="100"
+                            HorizontalContentAlignment="Right"
+                            Content="সাবেক দাগ:" />
+                        <xctk:WatermarkTextBox
+                            x:Name="spltblk"
+                            Width="160"
+                            Height="24"
+                            Margin="5,0,0,0"
+                            FontSize="15"
+                            Text="{Binding ElementName=spltnum, Path=Text}" />
+                    </StackPanel>
+
+
+
+
+                    <Button
+                        x:Name="btnAddMamla"
+                        Width="110"
+                        Margin="50,0,0,0"
+                        Click="btnAddMamla_Click"
+                        Content="সংযোজন"
+                        Style="{StaticResource StdBtnStyle02}" />
+                </StackPanel>
+
+
+                <StackPanel
+                    Height="425"
+                    Margin="0,5,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <StackPanel>
+                        <StackPanel Width="600" HorizontalAlignment="Left">
+                            <TextBlock FontSize="16" FontWeight="Bold">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        x:Name="btndgvApplicant"
+                                        Uid="dgvApplicant"
+                                        Padding="0,0,0,0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Content="১। "
+                                        IsEnabled="{Binding ElementName=dgvApplicant, Path=IsEnabled}" />
+                                    <TextBlock Text="{Binding ElementName=txtbCaseType, Path=Text}" />
+                                    <TextBlock Text="কারী (গণ)-এর বিবরণ" />
+                                    <StackPanel
+                                        x:Name="stkpOwnerNav1"
+                                        Width="240"
+                                        Height="20"
+                                        Margin="150,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Background="#FFEEEDE4"
+                                        IsEnabled="{Binding ElementName=dgvApplicant, Path=IsEnabled}"
+                                        Orientation="Horizontal"
+                                        Visibility="Visible">
+                                        <Button
+                                            x:Name="btnOwnerNav1Add"
+                                            Width="30"
+                                            Margin="10,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav1_Click"
+                                            Content="[ + ]"
+                                            Focusable="False"
+                                            ToolTip="Add record" />
+                                        <Button
+                                            x:Name="btnOwnerNav1Top"
+                                            Width="30"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav1_Click"
+                                            Content="|&lt;"
+                                            Focusable="False"
+                                            ToolTip="First record" />
+                                        <Button
+                                            x:Name="btnOwnerNav1Prev"
+                                            Width="25"
+                                            Margin="5,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav1_Click"
+                                            Content="&lt;"
+                                            Focusable="False"
+                                            ToolTip="Previous record" />
+                                        <Button
+                                            x:Name="btnOwnerNav1Next"
+                                            Width="25"
+                                            Margin="5,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav1_Click"
+                                            Content="&gt;"
+                                            Focusable="False"
+                                            ToolTip="Next record" />
+                                        <Button
+                                            x:Name="btnOwnerNav1Bottom"
+                                            Width="30"
+                                            Margin="5,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav1_Click"
+                                            Content="&gt;|"
+                                            Focusable="False"
+                                            ToolTip="Last record" />
+                                        <Button
+                                            x:Name="btnOwnerNav1Delete"
+                                            Width="30"
+                                            Margin="10,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav1_Click"
+                                            Content="[ x ]"
+                                            Focusable="False"
+                                            ToolTip="Delete record" />
+
+                                    </StackPanel>
+                                </StackPanel>
+                            </TextBlock>
+                            <StackPanel>
+                                <DataGrid
+                                    x:Name="dgvApplicant"
+                                    Width="600"
+                                    Height="162"
+                                    AutoGenerateColumns="False"
+                                    Background="Transparent"
+                                    CanUserResizeRows="False"
+                                    Cursor="Hand"
+                                    FontSize="12"
+                                    FontWeight="Normal"
+                                    HeadersVisibility="None"
+                                    HorizontalGridLinesBrush="LightCoral"
+                                    IsReadOnly="True"
+                                    KeyUp="dgvApplicant_KeyUp"
+                                    MouseDoubleClick="dgvOwner_MouseDoubleClick"
+                                    PreviewKeyDown="dgvApplicant_PreviewKeyDown"
+                                    RowBackground="Azure"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    SelectionUnit="FullRow"
+                                    VerticalGridLinesBrush="LightCoral">
+                                    <DataGrid.Resources>
+                                        <Style TargetType="{x:Type DataGridCell}">
+                                            <Style.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="Bisque" />
+                                                    <Setter Property="Foreground" Value="Black" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGrid.Resources>
+                                    <DataGrid.Columns>
+
+                                        <DataGridTemplateColumn Width="35" Header="ক্র:">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                                        <CheckBox
+                                                            Margin="1,10,0,0"
+                                                            HorizontalAlignment="Left"
+                                                            VerticalContentAlignment="Top"
+                                                            Content="{Binding reptsl}"
+                                                            FontFamily="nikoshban"
+                                                            IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Width="560" Header="বিবরণ">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <StackPanel Width="280" Orientation="Vertical">
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="খতিয়ান নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding khtnum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="খতিয়ান নম্বর" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,2,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মালিকের নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsname, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মালিকের নাম" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="পিতার নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsfather, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="পিতার নাম" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মাতার নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsmother, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মাতার নাম " />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="স্বামী/স্ত্রীর নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsspouse, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="স্বামী/স্ত্রীর নাম " />
+                                                            </StackPanel>
+
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মালিকানা অংশ " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding ownershare, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মালিকানা অংশ" />
+                                                            </StackPanel>
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মোট জমি " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding tpltarea, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মোট জমি" />
+                                                            </StackPanel>
+
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="খতিয়ানে অংশ " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding khtshare, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="খতিয়ানে অংশ " />
+                                                            </StackPanel>
+
+
+                                                        </StackPanel>
+                                                        <StackPanel Width="290" Orientation="Vertical">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="অংশে জমি " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding sharedplt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="অংশে জমি" />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="জরিপে প্রাপ্ত জমি " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding srvland, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="জরিপে প্রাপ্ত জমি " />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মোবাইল নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    MaxLength="11"
+                                                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsphone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মোবাইল নম্বর " />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="ইমেইল " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="ইমেইল" />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="এন.আই.ডি নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="nikoshban"
+                                                                    MaxLength="17"
+                                                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsnidnum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="এন.আই.ডি  " />
+                                                            </StackPanel>
+
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="জন্ম নিবন্ধন নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsbirth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="জন্ম নিবন্ধন নম্বর " />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="ঠিকানা " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Height="40"
+                                                                    Padding="5,0,0,0"
+                                                                    HorizontalContentAlignment="Left"
+                                                                    AcceptsReturn="True"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsaddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    TextWrapping="Wrap"
+                                                                    VerticalScrollBarVisibility="Hidden"
+                                                                    Watermark="ঠিকানা" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="পক্ষ" />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    IsEnabled="False"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding sidetype, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="পক্ষ" />
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel
+                            Width="600"
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Left">
+                            <TextBlock FontSize="16" FontWeight="Bold">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        x:Name="btndgvOpponent"
+                                        Uid="dgvOpponent"
+                                        Padding="0,0,0,0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Content="২। "
+                                        IsEnabled="{Binding ElementName=dgvOpponent, Path=IsEnabled}" />
+                                    <TextBlock Text="যে খতিয়ানের বিরুদ্ধে " />
+                                    <TextBlock Text="{Binding ElementName=txtbCaseType, Path=Text}" />
+                                    <TextBlock Text=" তার মালিক (গণ)-এর বিবরণ" />
+                                    <StackPanel
+                                        x:Name="stkpOwnerNav2"
+                                        Width="220"
+                                        Height="20"
+                                        Margin="20,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Background="#FFEEEDE4"
+                                        IsEnabled="{Binding ElementName=dgvOpponent, Path=IsEnabled}"
+                                        Orientation="Horizontal"
+                                        Visibility="Visible">
+
+                                        <Button
+                                            x:Name="btnOwnerNav2Top"
+                                            Width="30"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav2_Click"
+                                            Content="|&lt;"
+                                            Focusable="False"
+                                            ToolTip="First record" />
+                                        <Button
+                                            x:Name="btnOwnerNav2Prev"
+                                            Width="25"
+                                            Margin="5,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav2_Click"
+                                            Content="&lt;"
+                                            Focusable="False"
+                                            ToolTip="Previous record" />
+                                        <Button
+                                            x:Name="btnOwnerNav2Next"
+                                            Width="25"
+                                            Margin="5,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav2_Click"
+                                            Content="&gt;"
+                                            Focusable="False"
+                                            ToolTip="Next record" />
+                                        <Button
+                                            x:Name="btnOwnerNav2Bottom"
+                                            Width="30"
+                                            Margin="5,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav2_Click"
+                                            Content="&gt;|"
+                                            Focusable="False"
+                                            ToolTip="Last record" />
+                                        <Button
+                                            x:Name="btnOwnerNav2Delete"
+                                            Width="30"
+                                            Margin="10,0,0,0"
+                                            Padding="0,0,0,0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="btnOwnerNav2_Click"
+                                            Content="[ x ]"
+                                            Focusable="False"
+                                            ToolTip="Delete record" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </TextBlock>
+                            <StackPanel>
+                                <DataGrid
+                                    x:Name="dgvOpponent"
+                                    Width="600"
+                                    Height="166"
+                                    Margin="0,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    AutoGenerateColumns="False"
+                                    Background="Transparent"
+                                    CanUserResizeRows="False"
+                                    Cursor="Hand"
+                                    FontSize="12"
+                                    FontWeight="Normal"
+                                    HeadersVisibility="None"
+                                    HorizontalGridLinesBrush="LightCoral"
+                                    IsReadOnly="True"
+                                    KeyUp="dgvOpponent_KeyUp"
+                                    PreviewKeyDown="dgvOpponent_PreviewKeyDown"
+                                    RowBackground="Azure"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    SelectionUnit="FullRow"
+                                    VerticalGridLinesBrush="LightCoral">
+                                    <DataGrid.Resources>
+                                        <Style TargetType="{x:Type DataGridCell}">
+                                            <Style.Triggers>
+                                                <Trigger Property="DataGridCell.IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="Bisque" />
+                                                    <Setter Property="Foreground" Value="Black" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGrid.Resources>
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Width="35" Header="ক্র:">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                                        <CheckBox
+                                                            Margin="1,10,0,0"
+                                                            HorizontalAlignment="Left"
+                                                            VerticalContentAlignment="Top"
+                                                            Content="{Binding reptsl}"
+                                                            FontFamily="nikoshban"
+                                                            IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                        <!--<TextBlock VerticalAlignment="Top" Text="{Binding reptsl}" FontFamily="NikoshBAN" />
+                                                    <TextBlock VerticalAlignment="Top" Text=")" />-->
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Width="560" Header="বিবরণ">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <StackPanel Width="280" Orientation="Vertical">
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="খতিয়ান নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    IsReadOnly="True"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding khtnum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="খতিয়ান নম্বর" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,2,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মালিকের নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    IsReadOnly="True"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsname, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মালিকের নাম" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="পিতার নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsfather, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="পিতার নাম" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মাতার নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsmother, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মাতার নাম " />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="স্বামী/স্ত্রীর নাম " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsspouse, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="স্বামী/স্ত্রীর নাম " />
+                                                            </StackPanel>
+
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মালিকানা অংশ " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    IsReadOnly="True"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding ownershare, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মালিকানা অংশ " />
+                                                            </StackPanel>
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মোট জমি " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    IsReadOnly="True"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding tpltarea, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মোট জমি" />
+                                                            </StackPanel>
+
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="খতিয়ানে অংশ " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    IsReadOnly="True"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding khtshare, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="খতিয়ানে অংশ " />
+                                                            </StackPanel>
+
+
+                                                        </StackPanel>
+                                                        <StackPanel Width="290" Orientation="Vertical">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="অংশে জমি " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding sharedplt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="অংশে জমি" />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="জরিপে প্রাপ্ত জমি " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    IsReadOnly="True"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding srvland, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="জরিপে প্রাপ্ত জমি " />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="মোবাইল নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="NikoshBAN"
+                                                                    MaxLength="11"
+                                                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsphone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="মোবাইল নম্বর " />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="ইমেইল " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="ইমেইল আইডি " />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="এন.আই.ডি নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="nikoshban"
+                                                                    IsReadOnly="True"
+                                                                    MaxLength="17"
+                                                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsnidnum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="এন.আই.ডি  " />
+                                                            </StackPanel>
+
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="জন্ম নিবন্ধন নম্বর " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    FontFamily="nikoshban"
+                                                                    IsReadOnly="True"
+                                                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsbirth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="জন্ম নিবন্ধন নম্বর" />
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="90"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="ঠিকানা " />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="200"
+                                                                    Height="40"
+                                                                    Padding="5,0,0,0"
+                                                                    HorizontalContentAlignment="Left"
+                                                                    AcceptsReturn="True"
+                                                                    BorderThickness="0"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding prsaddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    TextWrapping="Wrap"
+                                                                    VerticalScrollBarVisibility="Hidden"
+                                                                    Watermark="ঠিকানা" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Margin="0,3,0,2" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Width="100"
+                                                                    Padding="5,0,0,0"
+                                                                    Text="পক্ষ" />
+                                                                <TextBlock Text=":" />
+                                                                <xctk:WatermarkTextBox
+                                                                    Width="180"
+                                                                    Padding="5,0,0,0"
+                                                                    BorderThickness="0"
+                                                                    IsReadOnly="True"
+                                                                    Style="{StaticResource wtxtBx}"
+                                                                    Text="{Binding sidetype, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                    Watermark="পক্ষ" />
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border
+                        Margin="6,0,5,0"
+                        BorderBrush="Green"
+                        BorderThickness="0.75" />
+                    <StackPanel Margin="0,5,0,0">
+                        <StackPanel Width="480" HorizontalAlignment="Left">
+                            <TextBlock Margin="0,10,0,0" FontWeight="Bold">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="৩। নালিশী জমির মালিকানা সংক্রান্ত বিবরণ " />
+                                </StackPanel>
+                            </TextBlock>
+                            <StackPanel Width="470" Margin="5,0,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
+                                        <Label
+                                            Width="130"
+                                            Padding="0"
+                                            VerticalAlignment="Center"
+                                            HorizontalContentAlignment="Center"
+                                            Content="জরিপে প্রাপ্ত জমি: " />
+                                        <xctk:WatermarkTextBox
+                                            x:Name="txtSurveyLandArea"
+                                            Width="100"
+                                            Height="24"
+                                            Padding="2,0,0,0"
+                                            VerticalContentAlignment="Center"
+                                            PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                            Style="{StaticResource wtxtBx}"
+                                            Text=""
+                                            TextChanged="txtSurveyLandArea_TextChanged"
+                                            Watermark="জরিপে প্রাপ্ত জমি" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Margin="10,0,0,0"
+                                        VerticalAlignment="Top"
+                                        Orientation="Horizontal">
+                                        <Label
+                                            Width="120"
+                                            Padding="0"
+                                            VerticalAlignment="Center"
+                                            HorizontalContentAlignment="Right"
+                                            Content="যে পরিমাণ জমি প্রাপ্য: " />
+                                        <xctk:WatermarkTextBox
+                                            x:Name="txtDesiredLandArea"
+                                            Width="100"
+                                            Height="24"
+                                            Padding="2,0,0,0"
+                                            VerticalContentAlignment="Center"
+                                            PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                            Style="{StaticResource wtxtBx}"
+                                            Text=""
+                                            TextChanged="txtDesiredLandArea_TextChanged"
+                                            Watermark="যে পরিমাণ জমি প্রাপ্য" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                    <StackPanel
+                                        Margin="0,0,0,0"
+                                        VerticalAlignment="Top"
+                                        Orientation="Horizontal">
+                                        <Label
+                                            Width="130"
+                                            Padding="0"
+                                            VerticalAlignment="Center"
+                                            HorizontalContentAlignment="Right"
+                                            Content="দাবীকৃত জমির পরিমাণ: " />
+                                        <xctk:WatermarkTextBox
+                                            x:Name="txtClaimedLandArea"
+                                            Width="100"
+                                            Height="24"
+                                            Padding="2,0,0,0"
+                                            VerticalContentAlignment="Center"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            IsEnabled="False"
+                                            Style="{StaticResource wtxtBx}"
+                                            Text=""
+                                            TextChanged="txtClaimedLandArea_TextChanged" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBlock Margin="0,10,0,0" FontWeight="Bold">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="৪। দাবিকৃত জমির বা মালিকানা সত্ত্বের বিবরণ " />
+                                </StackPanel>
+                            </TextBlock>
+                            <StackPanel Width="470">
+                                <StackPanel Margin="10,0,0,0" HorizontalAlignment="Left">
+                                    <ComboBox
+                                        x:Name="cmbOwnerSource"
+                                        Width="455"
+                                        HorizontalAlignment="Left"
+                                        FontWeight="Bold"
+                                        SelectedIndex="0">
+                                        <ComboBoxItem Uid="01WARISH" Content="(১) উত্তরাধিকার সূত্রে হলে ওয়ারিশ সনদ/আপোষ বন্টন নামার বিবরণ" />
+                                        <ComboBoxItem Uid="02PURCHASED" Content="(২) ক্রয় সূত্রে হলে দলিল নং ও তারিখ এবং নামজারী কেইস ও তারিখ" />
+                                        <ComboBoxItem Uid="09OTHERSOURCE" Content="(৩) অনন্য সুত্র হলে তার বিবরণ" />
+                                    </ComboBox>
+                                    <xctk:WatermarkTextBox
+                                        x:Name="txtLandOwnershipDesc"
+                                        Width="455"
+                                        Height="80"
+                                        Padding="2,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        AcceptsReturn="True"
+                                        Style="{StaticResource wtxtBx}"
+                                        Text=""
+                                        TextWrapping="Wrap"
+                                        Watermark="দাবিকৃত জমির বা মালিকানা সত্ত্বের বিবরণ" />
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock Margin="0,10,0,0" FontWeight="Bold">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="৫। " />
+                                        <TextBlock Text="{Binding ElementName=txtbCaseType, Path=Text}" />
+                                        <TextBlock Text=" মামলা দায়েরের কারণ" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </TextBlock>
+                            <StackPanel
+                                Width="455"
+                                Margin="15,0,0,0"
+                                HorizontalAlignment="Left"
+                                Background="LightGray">
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtCauoseOfCase"
+                                    Width="455"
+                                    Height="80"
+                                    Padding="2,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    AcceptsReturn="True"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    TextWrapping="Wrap"
+                                    Watermark="মামলা দায়েরের কারণ" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        Width="230"
+                        Height="370"
+                        VerticalAlignment="Top"
+                        Background="AliceBlue">
+
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                            <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
+                                <!--<Label Content="নতুন রেজি:" Width="100" />-->
+                                <CheckBox
+                                    x:Name="txtexistApplication01"
+                                    VerticalAlignment="Center"
+                                    HorizontalContentAlignment="Center"
+                                    Checked="txtexistApplication01_Checked"
+                                    Content="নিবন্ধনকৃত"
+                                    Unchecked="txtexistApplication01_Unchecked" />
+                            </StackPanel>
+                            <StackPanel Margin="25,0,0,0" Orientation="Horizontal">
+                                <!--<Label Content="নতুন রেজি:" Width="100" />-->
+                                <CheckBox
+                                    x:Name="txtnewApplication01"
+                                    VerticalAlignment="Center"
+                                    HorizontalContentAlignment="Center"
+                                    Checked="txtnewApplication01_Checked"
+                                    Content="নতুন নিবন্ধন"
+                                    Unchecked="txtnewApplication01_Unchecked" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel
+                            x:Name="stkprenid"
+                            Margin="0,15,0,0"
+                            Orientation="Horizontal"
+                            Visibility="Collapsed">
+                            <Label Width="82" Content="রেজি: এনআইডি:" />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtApplicationNid"
+                                Uid=""
+                                Width="120"
+                                Height="24"
+                                Padding="2,0,0,0"
+                                VerticalContentAlignment="Center"
+                                FontFamily="NikoshBAN"
+                                IsEnabled="True"
+                                PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                Style="{StaticResource wtxtBx}"
+                                Text=""
+                                Watermark="রেজি:এনআইডি" />
+                            <Button
+                                x:Name="pubidcreate01"
+                                Width="28"
+                                Height="24"
+                                Click="pubidcreate01_Click"
+                                Content="✔"
+                                Style="{StaticResource StdBtnStyle02}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                            <Label Width="82" Content="রেজি: আইডি:" />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtApplicationUserId"
+                                Uid=""
+                                Width="140"
+                                Height="24"
+                                Padding="2,0,0,0"
+                                VerticalContentAlignment="Center"
+                                IsEnabled="True"
+                                IsReadOnly="True"
+                                Style="{StaticResource wtxtBx}"
+                                Text=""
+                                Watermark="রেজি: ইউজার আইডি" />
+                        </StackPanel>
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                            <Label Width="82" Content="রেজি: নাম:" />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtApplicationUserName"
+                                Uid=""
+                                Width="140"
+                                Height="24"
+                                Padding="2,0,0,0"
+                                VerticalContentAlignment="Center"
+                                IsEnabled="True"
+                                IsReadOnly="True"
+                                Style="{StaticResource wtxtBx}"
+                                Text=""
+                                Watermark="রেজি: ইউজার নাম" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+                            <Label Width="85" Content="কোর্ট ফি : " />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtApplicationCourtFee"
+                                Width="70"
+                                Padding="0,0,0,0"
+                                VerticalContentAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                FontFamily="nikoshban"
+                                Foreground="Black"
+                                IsEnabled="False"
+                                IsReadOnly="True"
+                                Style="{StaticResource wtxtBx}"
+                                Text="20  (টাকা)" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                            <Label Width="83" Content="প্রসেস ফি : " />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtApplicationProcessFee"
+                                Width="70"
+                                Padding="0,0,0,0"
+                                VerticalContentAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                FontFamily="nikoshban"
+                                Foreground="Black"
+                                IsEnabled="False"
+                                IsReadOnly="True"
+                                Style="{StaticResource wtxtBx}"
+                                Text="180 (টাকা)" />
+                        </StackPanel>
+                        <Separator Width="158" HorizontalAlignment="Left" />
+                        <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                            <Label Width="83" Content="মোট ফি : " />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtApplicationTotalFee"
+                                Width="70"
+                                Padding="0,0,0,0"
+                                VerticalContentAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                FontFamily="nikoshban"
+                                Foreground="Black"
+                                IsEnabled="False"
+                                IsReadOnly="True"
+                                Style="{StaticResource wtxtBx}"
+                                Text="200 (টাকা)" />
+                        </StackPanel>
+                        <StackPanel
+                            Margin="8,10,0,0"
+                            Orientation="Horizontal"
+                            Visibility="Collapsed">
+                            <TextBlock Foreground="Black" Text="তারিখ: " />
+                            <TextBlock
+                                x:Name="txtApplicationFeePayDate"
+                                Uid="01-Jun-2024"
+                                Width="90"
+                                Background="Azure"
+                                FontWeight="Medium"
+                                Text="০১/জুন/২০২৪"
+                                TextAlignment="Center" />
+                            <xctk:DateTimePicker
+                                x:Name="dtpApplicationFeePayDate"
+                                Width="20"
+                                FontFamily="NikoshBAN"
+                                Style="{StaticResource StdDateTimePickerStyle01}"
+                                ValueChanged="dtpApplicationFeePayDate_ValueChanged" />
+                        </StackPanel>
+                        <StackPanel Margin="8,10,0,0" Orientation="Horizontal">
+                            <Button
+                                x:Name="caseDraftBtn"
+                                Height="24"
+                                Click="caseDraftBtn_Click"
+                                Content=" খসড়া আবেদনের প্রিন্ট "
+                                FontFamily="kalpurush"
+                                FontSize="13"
+                                Style="{DynamicResource StdBtnStyle02}" />
+                        </StackPanel>
+                        <StackPanel
+                            Height="24"
+                            Margin="10,5,0,0"
+                            Orientation="Horizontal"
+                            Visibility="Collapsed">
+                            <CheckBox
+                                x:Name="chkAppApproved"
+                                Uid="000000000000"
+                                Width="120"
+                                VerticalAlignment="Center"
+                                Click="chkAppApproved_Click"
+                                Content="অনুমোদিত"
+                                IsTabStop="False" />
+                        </StackPanel>
+
+                        <StackPanel
+                            Height="60"
+                            Margin="0,5,0,0"
+                            Orientation="Horizontal"
+                            Visibility="{Binding ElementName=stkpTabControl1, Path=Visibility}">
+                            <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                <Image
+                                    Width="120"
+                                    Height="59"
+                                    Source="/DlrsAppWpc03Case3031;component/Images/solanicash.png" />
+                            </StackPanel>
+
+                            <Button
+                                x:Name="PaymentBtn"
+                                Width="71"
+                                Height="24"
+                                Click="PaymentBtn_Click"
+                                Content="পরবর্তী  》"
+                                Style="{StaticResource StdBtnStyle02}" />
+
+                        </StackPanel>
+
+                        <StackPanel Margin="0,5,0,0">
+                            <TextBlock
+                                x:Name="txtbUpdateMessage"
+                                HorizontalAlignment="Center"
+                                FontWeight="Bold"
+                                Foreground="Red"
+                                Text="[New Entry]" />
+                        </StackPanel>
+                        <StackPanel Margin="0,30,0,0">
+                            <TextBlock
+                                x:Name="txtbApplyStat"
+                                HorizontalAlignment="Center"
+                                FontWeight="Bold"
+                                Foreground="Red"
+                                Text="DRAFT" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel />
+            </StackPanel>
+        </Grid>
+        <Grid
+            x:Name="gridOwnerInfo"
+            Margin="0,0,0,0"
+            HorizontalAlignment="Center"
+            Background="Transparent"
+            Visibility="Visible">
+
+            <Border
+                Margin="0,0,0,30"
+                Background="#ffffe0"
+                BorderBrush="DarkGray"
+                BorderThickness="1"
+                CornerRadius="10">
+                <StackPanel Margin="4,0,4,0">
+                    <StackPanel Margin="0,10,0,0" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                x:Name="txtbOwnerInfoSlno"
+                                Uid=""
+                                Width="120"
+                                Padding="5,0,0,0"
+                                FontFamily="NikoshBAN"
+                                FontSize="16"
+                                Text="" />
+                            <Grid
+                                x:Name="stkpCaseTypeAppati"
+                                Width="450"
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Center"
+                                Background="Transparent"
+                                Visibility="Visible">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="0,0,0,0"
+                                        Padding="5,0,0,0"
+                                        HorizontalAlignment="Center"
+                                        FontSize="16"
+                                        Text="{Binding ElementName=txtbCaseType, Path=Text}" />
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        FontSize="16"
+                                        Text="কারীর বিস্তারিত বিবরণ" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel
+                                x:Name="stkpCaseTypeAppeal"
+                                Width="180"
+                                HorizontalAlignment="Center"
+                                Background="LightGray"
+                                Orientation="Horizontal"
+                                Visibility="Collapsed">
+                                <TextBlock FontSize="16" Text="বিরুদ্ধপক্ষ মালিকের বিস্তারিত বিবরণ" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel
+                            Width="400"
+                            Margin="0,10,0,0"
+                            Orientation="Vertical">
+                            <StackPanel Margin="0,2,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="160"
+                                    Padding="5,0,0,0"
+                                    Text="খতিয়ান নম্বর " />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtkhtnum"
+                                    Width="230"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="খতিয়ান নম্বর" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel
+                                    Width="160"
+                                    Orientation="Horizontal"
+                                    Visibility="{Binding ElementName=stkpCaseTypeAppati, Path=Visibility}">
+                                    <TextBlock Padding="5,0,0,0" Text="{Binding ElementName=txtbCaseType, Path=Text}" />
+                                    <TextBlock Padding="0" Text="কারীর পূর্ণাঙ্গ নাম" />
+                                    <TextBlock
+                                        Padding="0"
+                                        Foreground="Red"
+                                        Text=" *" />
+                                </StackPanel>
+                                <!--<stackpanel visibility="{binding elementname=stkpcasetypeappeal, path=visibility}">
+                    <textblock text="মালিকের পূর্ণাঙ্গ নাম " width="120" padding="5,0,0,0" />
+                </stackpanel>-->
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsName"
+                                    Width="230"
+                                    GotFocus="txt_GotFocus"
+                                    PreviewTextInput="PersonNameIsBangla_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="আবেদনকারীর পূর্ণাঙ্গ নাম" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <StackPanel Width="160" Orientation="Horizontal">
+                                    <TextBlock Padding="5,0,0,0" Text="পিতার নাম " />
+                                    <TextBlock
+                                        Padding="0"
+                                        Foreground="Red"
+                                        Text=" *" />
+                                </StackPanel>
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsFather"
+                                    Width="230"
+                                    GotFocus="txt_GotFocus"
+                                    PreviewTextInput="PersonNameIsBangla_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="পিতার নাম" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="160"
+                                    Padding="5,0,0,0"
+                                    Text="মাতার নাম " />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsMother"
+                                    Width="230"
+                                    PreviewTextInput="PersonNameIsBangla_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="মাতার নাম" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="160"
+                                    Padding="5,0,0,0"
+                                    Text="স্বামী/স্ত্রী" />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsspouse"
+                                    Width="230"
+                                    PreviewTextInput="PersonNameIsBangla_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="স্বামী/স্ত্রী এর নাম" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="160"
+                                    Padding="5,0,0,0"
+                                    Text="মালিকের অংশ" />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtownershare"
+                                    Width="80"
+                                    FontFamily="nikoshban"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="মালিকের অংশ" />
+
+                                <!--  mot jomi  -->
+                                <TextBlock
+                                    Width="65"
+                                    Padding="5,0,0,0"
+                                    Text="  মোট জমি" />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txttpltarea"
+                                    Width="80"
+                                    FontFamily="nikoshban"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="মোট জমি" />
+
+                            </StackPanel>
+                            <!--<StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+
+            </StackPanel>-->
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="160"
+                                    Padding="5,0,0,0"
+                                    Text="খতিয়ানের অংশ" />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtkhtshare"
+                                    Width="80"
+                                    FontFamily="nikoshban"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="খতিয়ানের অংশ" />
+
+                                <!--  onshe jomi  -->
+                                <TextBlock
+                                    Width="65"
+                                    Padding="5,0,0,0"
+                                    Text="  অংশে জমি" />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="kplot"
+                                    Width="80"
+                                    FontFamily="nikoshban"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="অংশে জমি" />
+                            </StackPanel>
+                            <!--<StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+
+            </StackPanel>-->
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="160"
+                                    Padding="5,0,0,0"
+                                    Text="জরিপে প্রাপ্ত জমি" />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtsrvland"
+                                    Width="230"
+                                    FontFamily="nikoshban"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="জরিপে প্রাপ্ত জমি" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,7" Orientation="Horizontal">
+                                <StackPanel Width="160" Orientation="Horizontal">
+                                    <TextBlock Padding="5,0,0,0" Text="মোবাইল ফোন নং " />
+                                    <TextBlock
+                                        Padding="0"
+                                        Foreground="Red"
+                                        Text=" *" />
+                                </StackPanel>
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsPhone"
+                                    Width="230"
+                                    FontFamily="nikoshban"
+                                    GotFocus="txt_GotFocus"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="মোবাইল ফোন নং" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Width="160"
+                                    Padding="5,0,0,0"
+                                    Text="ই-মেইল (যদি থাকে) " />
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsEmail"
+                                    Width="230"
+                                    PreviewTextInput="txtPrsEmail_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="ই-মেইল আইডি (যদি থাকে)" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                <StackPanel Width="160" Orientation="Horizontal">
+                                    <TextBlock Padding="5,0,0,0" Text="জাতীয় পরিচয়পত্র" />
+                                    <TextBlock
+                                        Padding="0"
+                                        Foreground="Red"
+                                        Text=" *" />
+                                    <CheckBox
+                                        x:Name="nidchBox"
+                                        VerticalContentAlignment="Center"
+                                        Checked="nidchBox_Checked"
+                                        Content="(না থাকলে)"
+                                        FontSize="12"
+                                        Foreground="red"
+                                        Unchecked="nidchBox_Unchecked" />
+                                </StackPanel>
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsNidNum"
+                                    Width="230"
+                                    FontFamily="nikoshban"
+                                    GotFocus="txt_GotFocus"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="জাতীয় পরিচয় পত্র নং" />
+                            </StackPanel>
+
+
+                            <StackPanel
+                                x:Name="dobPanel"
+                                Orientation="Horizontal"
+                                Visibility="Collapsed">
+                                <StackPanel Width="160" Orientation="Horizontal">
+                                    <TextBlock Padding="5,0,0,0" Text="জন্ম নিবন্ধন নাম্বার" />
+                                    <TextBlock
+                                        Padding="0"
+                                        Foreground="Red"
+                                        Text=" *" />
+                                </StackPanel>
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsBirthReg"
+                                    Width="230"
+                                    FontFamily="nikoshban"
+                                    PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="জন্ম নিবন্ধন নং (জাতীয় পরিচয় পত্র না থাকলে)" />
+                            </StackPanel>
+
+                        </StackPanel>
+                        <StackPanel
+                            Width="400"
+                            Margin="0,0,0,0"
+                            Orientation="Vertical">
+                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                <StackPanel Width="160" Orientation="Horizontal">
+                                    <TextBlock Padding="5,0,0,0" Text="যোগাযোগের ঠিকানা " />
+                                    <TextBlock
+                                        Padding="0"
+                                        Foreground="Red"
+                                        Text=" *" />
+                                </StackPanel>
+                                <TextBlock Text=":" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrsAddress"
+                                    Width="230"
+                                    Height="36"
+                                    HorizontalContentAlignment="Left"
+                                    AcceptsReturn="True"
+                                    GotFocus="txt_GotFocus"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Hidden"
+                                    Watermark="যোগাযোগের ঠিকানা" />
+                            </StackPanel>
+                            <StackPanel
+                                Height="24"
+                                Margin="20,5,0,8"
+                                Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=chkAdEd, Path=Visibility}">
+                                    <Button
+                                        x:Name="btnNewOwner"
+                                        Width="65"
+                                        Margin="0,0,0,0"
+                                        Click="btnAddUpdateOwner_Click"
+                                        Content="নতুন এন্ট্রি"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                    <Button
+                                        x:Name="btnAddOwner"
+                                        Width="65"
+                                        Margin="25,0,0,0"
+                                        Click="btnAddUpdateOwner_Click"
+                                        Content="সংযোজন"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                    <Button
+                                        x:Name="btnEditOwner"
+                                        Width="65"
+                                        Margin="15,0,0,0"
+                                        Click="btnAddUpdateOwner_Click"
+                                        Content="সংশোধন"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                    <Button
+                                        x:Name="btnCloseOwner"
+                                        Width="65"
+                                        Margin="30,0,0,0"
+                                        Click="btnAddUpdateOwner_Click"
+                                        Content="বন্ধ কর"
+                                        IsEnabled="True"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+                                <!--  last button ekhane cilo  -->
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+        <Grid
+            x:Name="gridreginfo"
+            Width="420"
+            Height="300"
+            HorizontalAlignment="Center"
+            Visibility="Collapsed">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.1">
+                    <GradientStop Offset="0.1" Color="AliceBlue" />
+                    <GradientStop Offset="0.6" Color="LightSteelBlue" />
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Border
+                BorderBrush="Black"
+                BorderThickness="0.2"
+                CornerRadius="9">
+
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Margin="0,5,0,0" HorizontalAlignment="Center">
+                        <TextBlock
+                            Padding="25"
+                            FontFamily="nikoah"
+                            FontSize="16"
+                            Text="আবেদনকারীর নিবন্ধন" />
+                        <!--<TextBlock Text="(অবশ্যই সম্পূর্ণ ফর্ম পূরণ করতে হবে )" Foreground="Red" />-->
+                    </StackPanel>
+
+
+                    <StackPanel
+                        x:Name="modalFormPart01"
+                        Margin="0,10,0,0"
+                        Visibility="Visible">
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                FontFamily="kalpurush"
+                                Text="আবেদনকারীর নাম" />
+                            <TextBlock FontFamily="kalpurush" Text=": " />
+                            <xctk:WatermarkTextBox
+                                x:Name="usrnamereg"
+                                Width="200"
+                                Height="24"
+                                PreviewTextInput="usrnamereg_PreviewTextInput"
+                                TextChanged="usrnamereg_TextChanged"
+                                Watermark="আবেদনকারীর নাম (ইংরেজি)" />
+                        </StackPanel>
+
+                        <StackPanel
+                            Margin="0,10,90,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                Padding="5"
+                                FontFamily="kalpurush"
+                                Text="জন্ম তারিখ" />
+                            <TextBlock FontFamily="kalpurush" Text=": " />
+                            <TextBlock
+                                x:Name="UserBirthDate"
+                                Uid="1990-01-01"
+                                Width="90"
+                                Height="20"
+                                Background="Azure"
+                                FontWeight="Medium"
+                                Text="1990-01-01"
+                                TextAlignment="Center" />
+                            <xctk:DateTimePicker
+                                x:Name="Userbirthdateset"
+                                Width="20"
+                                Height="15"
+                                FontFamily="NikoshBAN"
+                                FormatString="yyyy-MM-dd"
+                                Style="{StaticResource StdDateTimePickerStyle01}"
+                                ValueChanged="Userbirthdate_ValueChanged" />
+                        </StackPanel>
+
+                        <StackPanel
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                FontFamily="kalpurush"
+                                Text="জাতীয় পরিচয় পত্র নম্বর" />
+                            <TextBlock FontFamily="kalpurush" Text=": " />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtRegnid"
+                                Width="200"
+                                Height="24"
+                                FontFamily="nikoshban"
+                                PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                Watermark="জাতীয় পরিচয় পত্র নম্বর (ইংরেজিতে)" />
+
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                FontFamily="kalpurush"
+                                Text="মোবাইল নম্বর" />
+                            <TextBlock FontFamily="kalpurush" Text=": " />
+                            <xctk:WatermarkTextBox
+                                x:Name="mbnum"
+                                Width="200"
+                                Height="24"
+                                FontFamily="nikoshban"
+                                PreviewTextInput="txtApplicationNid_PreviewTextInput"
+                                Watermark="মোবাইল নম্বর (ইংরেজিতে)" />
+                        </StackPanel>
+
+                        <StackPanel
+                            Width="200"
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Stretch"
+                            Orientation="Horizontal">
+                            <StackPanel Width="100" Height="30">
+                                <Button
+                                    x:Name="btnCancel01"
+                                    Width="80"
+                                    Height="24"
+                                    HorizontalAlignment="Center"
+                                    Click="btnCancel_Click"
+                                    Content="বাতিল"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                            <StackPanel Width="100" Height="30">
+                                <Button
+                                    x:Name="btnRegSv"
+                                    Width="80"
+                                    Height="24"
+                                    HorizontalAlignment="Center"
+                                    Click="btnRegSv_Click"
+                                    Content="সংরক্ষণ"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <StackPanel x:Name="otppanel" Visibility="Collapsed">
+                        <StackPanel
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                Width="130"
+                                FontFamily="kalpurush"
+                                Text="ও.টি.পি" />
+                            <TextBlock FontFamily="kalpurush" Text=": " />
+                            <xctk:WatermarkTextBox
+                                x:Name="otpbox01"
+                                Width="110"
+                                Height="24"
+                                FontFamily="nikoshban"
+                                Watermark="ও.টি.পি লিখুন" />
+                            <StackPanel>
+                                <Button
+                                    x:Name="ResendOtp"
+                                    Width="80"
+                                    Height="24"
+                                    Margin="10,0,0,0"
+                                    Click="ResendOtp_Click"
+                                    Content="আবার পাঠান"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel
+                            Width="200"
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Stretch"
+                            Orientation="Horizontal">
+
+                            <StackPanel Width="100" Height="30">
+                                <Button
+                                    x:Name="btnCancel02"
+                                    Width="80"
+                                    Height="24"
+                                    HorizontalAlignment="Center"
+                                    Click="btnCancel02_Click"
+                                    Content="বাতিল"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                            <StackPanel x:Name="cheakotp01panel" Orientation="Vertical">
+                                <Button
+                                    x:Name="cheakotp"
+                                    Width="80"
+                                    Height="24"
+                                    Click="cheakotp_Click"
+                                    Content="ও.টি.পি যাচাই"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <StackPanel
+                        x:Name="modalFormPart03"
+                        Margin="0,20,0,0"
+                        Visibility="Collapsed">
+                        <StackPanel x:Name="SetNewPass" Visibility="visible">
+                            <StackPanel
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal">
+                                <TextBlock
+                                    Width="130"
+                                    FontFamily="kalpurush"
+                                    Text="পাসওয়ার্ড" />
+                                <TextBlock FontFamily="kalpurush" Text=": " />
+                                <xctk:WatermarkPasswordBox
+                                    x:Name="passwordreg01"
+                                    Width="200"
+                                    Height="24"
+                                    PasswordChar="*"
+                                    Watermark="পাসওয়ার্ড" />
+                            </StackPanel>
+                            <StackPanel
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal">
+                                <TextBlock
+                                    Width="130"
+                                    FontFamily="kalpurush"
+                                    Text="পুনরায় পাসওয়ার্ড" />
+                                <TextBlock FontFamily="kalpurush" Text=": " />
+                                <xctk:WatermarkPasswordBox
+                                    x:Name="passwordreg02"
+                                    Width="200"
+                                    Height="24"
+                                    PasswordChar="*"
+                                    Watermark="পুনরায় পাসওয়ার্ড" />
+                            </StackPanel>
+
+                            <StackPanel
+                                Width="200"
+                                Margin="0,20,0,0"
+                                HorizontalAlignment="Stretch"
+                                Orientation="Horizontal">
+                                <StackPanel Width="100" Height="30">
+                                    <Button
+                                        x:Name="btnCancel03"
+                                        Width="80"
+                                        Height="24"
+                                        HorizontalAlignment="Center"
+                                        Click="btnCancel02_Click"
+                                        Content="বাতিল"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+                                <StackPanel Width="100" Height="30">
+                                    <Button
+                                        x:Name="savepubinf"
+                                        Width="100"
+                                        Height="24"
+                                        HorizontalAlignment="Center"
+                                        Click="savepubinf_Click"
+                                        Content="পাসওয়ার্ড সংরক্ষণ"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

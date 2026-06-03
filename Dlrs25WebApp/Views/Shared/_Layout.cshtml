@@ -1,0 +1,559 @@
+﻿@using static Dlrs00EntityLib.CustomClasses.ImageHelper
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - অনলাইন ভূমি রেকর্ড ও জরিপ ব্যবস্থাপনা</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-pegman/leaflet-pegman.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.polylinemeasure/Leaflet.PolylineMeasure.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+    <script defer src="https://analytics.settlement.gov.bd/script.js" data-website-id="a4b535ef-b451-4905-8e42-5d3b96bf4037"></script>
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script type="module" src="~/js/rezwan.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-pegman/leaflet-pegman.min.js"></script>
+    <script src="https://unpkg.com/leaflet.polylinemeasure/Leaflet.PolylineMeasure.js"></script>
+
+    <!-- google map test  old js file-->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBnH5h_uud8WNyreC4gAc0DoXm1BjRE_Lk&callback=initMap&v=weekly" defer></script>
+
+
+    @RenderSection("head_scripts", required: false)
+
+
+    <link rel="icon" href="~/images/logo.png">
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Dlrs25WebApp.styles.css" asp-append-version="true" />
+    <link href="~/font-awesome/css/all.min.css" rel="stylesheet" />
+    <link href="~/css/main_layout.css" rel="stylesheet" />
+ 
+
+
+
+    @RenderSection("Styles", required: false)
+    <style>
+        body {
+            font-family: SolaimanLipi;
+        }
+
+        @@media (max-width: 700px) {
+            .footerSection {
+                width: 100% !important;
+                flex-direction: column !important;
+            }
+        }
+
+
+        /* chatbox style */
+
+        #chatWidget {
+            position: fixed;
+            top: 76%;
+            right: 5px;
+            transform: translateY(-50%);
+            z-index: 1050;
+            /* height:40px; */
+            /* width:40px; */
+        }
+
+
+
+
+        /* Chat Icon Button */
+        #chatToggleBtn {
+            width: 50px;
+            height: 50px;
+            opacity: 0.5;
+            font-size: 24px;
+            border-radius: 50%;
+            background-color: #06730f;
+            color: white;
+            border: none;
+        }
+
+            #chatToggleBtn:hover {
+                opacity: 1;
+                transition: all 1s;
+                transform: scale(1.2);
+            }
+
+        /* Complaint Box */
+        #complainBox {
+            width: 300px;
+            display: none;
+            animation: slideIn 0.3s ease-in-out;
+            position: fixed; /* changed from absolute */
+            top: 50%;
+            right: 50px;
+            transform: translateY(-50%);
+            background-color: white;
+            z-index: 1051;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        @@media (max-width: 700px) {
+            #complainBox {
+                right: 50px;
+                top: -180%;
+            }
+
+            #chatToggleBtn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Animation */
+        @@keyframes slideIn {
+            from {
+                transform: translateY(-50%) translateX(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(-50%) translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @@media (max-width: 1400px) {
+            .help-line {
+                flex: 2;
+                justify-content: end;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid" style="width:95% !important; margin-bottom:85px;">
+
+        <div class="row logo d-none" style="height: 54px !important">
+            <div class="col-md-12">
+                <img src="@ToBase64("images/banner.jpg")" class="img-fluid image-logo">
+            </div>
+        </div>
+        <div class="mainHeader row text-white top-header mb-1" style="background: #07530a; border-radius:4px;">
+            <div class="col-sm-6 col-md-6">
+                <div class="card-title left-text">ভূমি রেকর্ড ও জরিপ অধিদপ্তর, ভূমি মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
+            </div>
+            <div class="col-sm-6 col-md-6 right-text">
+                <div class="card-title">
+                    <p class="bongabdo mb-0 mt-2 d-none"></p>
+                    <p class="bndate  mb-0 mt-2" style="font-family: NikoshBAN; font-size: 16px"></p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row text-dark bg-light mid-header pb-2">
+            <div class="col-sm-12 col-md-4 p-0">
+                <div class="logoHeader">
+                    <a asp-controller="Home" asp-action="Index">
+                        <img src="@ToBase64("images/image/settlement-banner.svg")" class="img-fluid" alt="settlement" />
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-sm-12 col-md-5 mid-nav  areaDetailOuterWrap">
+                <nav class="nav areaDetailWrap">
+                    <a href="#" class="nav-item nav-link active areaDetail">
+                        <span style="color:white !important;">বিভাগ </span>
+                        <p style="color:white !important;"> ৮ </p>
+                    </a>
+                    <a href="#" class="nav-item nav-link areaDetail">
+                        <span style="color:white !important;">জোন সংখ্যা</span>
+                        <p style="color:white !important;"> ১৮ </p>
+                    </a>
+                    <a href="#" class="nav-item nav-link active areaDetail">
+                        <span style="color:white !important;">জেলা </span>
+                        <p style="color:white !important;">৬৪ </p>
+                    </a>
+                    <a href="#" class="nav-item nav-link active areaDetail">
+                        <span style="color:white !important;">উপজেলা/থানা</span>
+                        <p style="color:white !important;"> ৪৯২ </p>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="col-md-3 align-self-center text-right pr-0 p-0">
+                <div style="display: flex; justify-content: flex-end; align-items: flex-end;">
+                    <!-- Right side with flag -->
+                    <div>
+                        <img src="@ToBase64("images/image/flag-400.png")" class="national-flag" width="130" height="65" alt="Alternate Text" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            @*<a class="navbar-brand" href="#">DLRS</a>*@
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain1" aria-controls="navbarMain1" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain1" style="font-family: SolaimanLipi; font-size: 20px">
+
+                <ul class="navbar-nav  mr-auto mt-lg-0 navItem">
+
+                    <li class="nav-item n1 active">
+                        <a class="nav-link  px-2" href="@Url.Action("index","home")"> <i class="fa fa-home" style="color:#05830f"></i></a>
+                    </li>
+                    <li class="nav-item n2 dropdown">
+                        <a id="generalinfo" class="nav-link font-16" asp-controller="Home" asp-action="Index" text-decoration: none;">সাধারণ তথ্য</a>
+                        <div class="dropdown-menu" aria-labelledby="instructionDropdown" style="background-color: #f8f9fa; border: 1px solid #ced4da; margin-top: 0;">
+
+                            <a class="dropdown-item font-16" asp-action="Offices" asp-controller="Home" style="color: #495057; text-decoration: none; background-color: transparent;" onmouseover="this.style.backgroundColor='#5e6b2b'; this.style.color='#fff';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#495057';">অফিস সমূহ</a>
+
+                            <a class="dropdown-item font-16" asp-controller="Home" asp-action="Mouza" style="color: #495057; text-decoration: none; background-color: transparent;" onmouseover="this.style.backgroundColor='#5e6b2b'; this.style.color='#fff';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#495057';">মামলা চলমান মৌজা তালিকা</a>
+
+                        </div>
+                        @{
+                            string[] offices = { "ঢাকা", "চট্টগ্রাম", "কুমিল্লা", "নোয়াখালী", "রাজশাহী", "বগুড়া", "বরিশাল", "খুলনা", "সিলেট", "দিনাজপুর", "পাবনা", "পটুয়াখালী", "যশোর", "ময়মনসিংহ", "জামালপুর", "টাঙ্গাইল", "রংপুর", "ফরিদপুর" };
+                        }
+
+
+                        <div class="dropdown-menu offices d-none" style="width:auto; left: 2.375em">
+                            <div class="px-0 container">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @for (int i = 0; i < offices.Length; i++)
+                                        {
+                                            <a class="dropdown-item" href="#">@offices[i]</a>
+                                            if (i == 5)
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    </div>
+                                    <div class="col-md-4">
+                                        @for (int i = 6; i < offices.Length; i++)
+                                        {
+                                            <a class="dropdown-item" href="#">@offices[i]</a>
+                                            if (i == 11)
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    </div>
+                                    <div class="col-md-4">
+                                        @for (int i = 12; i < offices.Length; i++)
+                                        {
+                                            <a class="dropdown-item" href="#">@offices[i]</a>
+
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </li>
+                    <li class="nav-item officesDropdown n2 d-none">
+                        <a class="nav-link dropdown-toggle moujaClick" data-toggle="dropdown" href="@Url.Action("mouza","home")" role="button" aria-haspopup="true" aria-expanded="false" id="officesDropdown">মৌজা তালিকা</a>
+
+                        <div class="dropdown-menu offices" style="width:32%; left:9.0625em">
+                            <div class="px-0 container">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <a class="dropdown-item" href="#">মানিকগঞ্জ</a>
+                                        <a class="dropdown-item" href="#">ঢাকা জেলা</a>
+                                        <a class="dropdown-item" href="#">গাজীপুর</a>
+                                        <a class="dropdown-item" href="#">নরসিংদী </a>
+                                        <a class="dropdown-item" href="#">নারায়নগঞ্জ</a>
+                                        <a class="dropdown-item" href="#">মুন্সিগঞ্জ</a>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <a class="dropdown-item" href="#">মানিকগঞ্জ</a>
+                                        <a class="dropdown-item" href="#">ঢাকা জেলা</a>
+                                        <a class="dropdown-item" href="#">গাজীপুর</a>
+                                        <a class="dropdown-item" href="#">নরসিংদী </a>
+                                        <a class="dropdown-item" href="#">নারায়নগঞ্জ</a>
+                                        <a class="dropdown-item" href="#">মুন্সিগঞ্জ</a>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <a class="dropdown-item" href="#">মানিকগঞ্জ</a>
+                                        <a class="dropdown-item" href="#">ঢাকা জেলা</a>
+                                        <a class="dropdown-item" href="#">গাজীপুর</a>
+                                        <a class="dropdown-item" href="#">নরসিংদী </a>
+                                        <a class="dropdown-item" href="#">নারায়নগঞ্জ</a>
+                                        <a class="dropdown-item" href="#">মুন্সিগঞ্জ</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </li>
+                    <li class="nav-item n3"><a id="mapsearch" class="nav-link px-2 hover_white font-16" asp-controller="Map" asp-action="MapSearch">ম্যাপ প্রদর্শন</a></li>
+
+                    <li class="nav-item  n4"><a id="khatsearch" class="nav-link px-2 font-16" asp-controller="Khatian" asp-action="Search">খতিয়ানের তথ্য অনুসন্ধান</a></li>
+                   
+                    <style>
+                        a#khatsearch:hover{
+                            color:#fff !important;
+                        }
+
+                       
+
+                    </style>
+
+
+                    <li class="nav-item px-2 d-none"><a class="nav-link disabled" href="@Url.Action("sales","khatian")">খতিয়ানের আবেদন  </a></li>
+
+
+                    @* <li class="nav-item n5"> *@
+                    @* <a class="nav-link font-16" asp-controller="Case" asp-action="UserLogin" role="button" aria-haspopup="true" aria-expanded="false" id="apottiMamlaType">আপত্তি মামলা</a> *@
+                    @* </li> *@
+                    <li class="nav-item n5">
+                        <a class="nav-link px-2 hover_white font-16"
+                           style="color:#000 !important;"
+                           onclick="checkLoginAndRedirect('Apotti', '@Url.Action("SetMamlaType", "Case", new { type = "আপত্তি মামলা ব্যবস্থাপনা", mamlaTypeId = "Apotti" })')"
+                           id="apottiMamlaType">
+                            আপত্তি মামলা
+                        </a>
+                    </li>
+
+                    <li class="nav-item n6">
+                        <a class="nav-link px-2 hover_white font-16"
+                         style="color:#000 !important;"
+                           onclick="checkLoginAndRedirect('Apil', '@Url.Action("SetMamlaType", "Case", new { type = "আপিল মামলা ব্যবস্থাপনা", mamlaTypeId = "Apil" })')"
+                           id="apilMamlaType">
+                            আপিল মামলা
+                        </a>
+                    </li>
+                    <style>
+                         
+                        a#apottiMamlaType:hover {
+                            color: #fff !important !important !important;
+                        }
+
+                        a#apilMamlaType:hover {
+                            color: #fff !important !important !important;
+                        }
+
+                    </style>
+
+                    <li class="nav-item n7" style="border: none"><a id="jabeda" class="nav-link hover_white font-16" asp-controller="Case" asp-action="DuplicateApplication">জাবেদা নকলের আবেদন</a></li>
+                    <li class="nav-item n8" style="border: none"><a id="contact" class="nav-link hover_white font-16" asp-controller="Home" asp-action="Contact">যোগাযোগ</a></li>
+                    <li class="mobileLogout">
+
+                    </li>
+                </ul>
+                <div class="navbar-nav ml-auto action-buttons d-none">
+                    <div class="nav-item">
+                        <a href="@Url.Action("login","user")" class="nav-link mr-2">সাইন ইন</a>
+
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+        </nav>
+
+        @RenderBody()
+
+        <!-- Footer -->
+        <!-- Footer -->
+
+    </div>
+
+    @* for chatbox *@
+    <div id="chatWidget">
+        <!-- Chat Button -->
+        <button id="chatToggleBtn" class="shadow-lg">
+            <i class="fas fa-comment-alt"></i>
+        </button>
+
+        <!-- Complaint Box -->
+        <div id="complainBox" class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span style="font-size:24px; font-weight:bold;">অভিযোগ করুন</span>
+                <button type="button" class="btn-close btn-sm" aria-label="Close" onclick="toggleChatBox()"></button>
+            </div>
+            <div class="card-body">
+                <form id="complaintForm">
+                    <div class="mb-2">
+                        <label for="complainEmail" class="form-label">আপনার ইমেইল দিন</label>
+                        <input type="email" class="form-control" id="complainEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="complainMessage" class="form-label">অভিযোগ</label>
+                        <textarea class="form-control" id="complainMessage" rows="3" placeholder="অভিযোগের বিস্তারিত লিখুন..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width:92% !important;">জমা দিন</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer style="width: 100%; background: #ffffff; position: fixed; bottom: 0; left: 0; right: 0; margin: 0 auto; text-align: center;">
+        <div class="container-fluid">
+
+            <div class="footerSection" style="display: flex; justify-content: space-between; align-items: center; width: 86%; margin: 0 auto; padding: 10px; text-align:justify; background: #ffffff; left: 0; right: 0; font-size: 14px;">
+                <div style="flex: 1;">
+                    <p style="margin: 0;">
+                        পরিকল্পনা ও বাস্তবায়নে - ভূমি রেকর্ড ও জরিপ অধিদপ্তর, ভূমি মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
+                    </p>
+                </div>
+                <div class="help-line d-flex align-items-center fs-6">
+                    <p class="mb-0 me-2">প্রয়োজনে সহায়তা নিতে ভিজিট করুনঃ</p>
+                    <a href="https://dlrs.gov.bd/" target="_blank">www.dlrs.gov.bd</a>
+                </div>
+                <div style="flex: 1; text-align: right;">
+                    <p style="margin: 0;">
+                        কারিগরি সহায়তায় -
+                        <a href="http://pirthe.com" style="color:brown;" target="_blank">
+                            পৃথ্বী লিমিটেড
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="~/Content/jquery.bongabdo.js"></script>
+    <script src="~/js/site.js"></script>
+
+    @* js for chat box *@
+    <script>
+        const toggleChatBox = () => {
+            const box = document.getElementById("complainBox");
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        };
+
+        document.getElementById("chatToggleBtn").addEventListener("click", toggleChatBox);
+
+
+
+               // Handle form submission with validation and AJAX
+        document.getElementById("complaintForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("complainEmail").value.trim();
+            const message = document.getElementById("complainMessage").value.trim();
+
+            // Validation
+            if (!email || !message) {
+                alert("দয়া করে ইমেইল এবং অভিযোগ লিখুন।");
+                return;
+            }
+
+            // AJAX request (example)
+            $.ajax({
+                url: '/Home/SubmitComplaint',
+                method: 'POST',
+                data: {
+                    email: email,
+                    message: message
+                },
+                success: function (response) {
+                    alert("আপনার অভিযোগ সফলভাবে জমা হয়েছে!");
+                    document.getElementById("complaintForm").reset();
+                    toggleChatBox(); // Close the box
+                },
+                error: function () {
+                    alert("অভিযোগ পাঠাতে ব্যর্থ হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।");
+                }
+            });
+        });
+
+    </script>
+
+    <script>
+               function checkLoginAndRedirect(type, setMamlaUrl) {
+            $.ajax({
+                url: setMamlaUrl,
+                type: 'POST',
+                success: function() {
+                    // Now handle the rest of your login/redirect logic
+                    // For example, redirect to UserLogin or CaseApplication
+                    window.location.href = '/Case/UserLogin';
+                },
+                error: function() {
+                    alert('Session initialization failed.');
+                }
+            });
+        }
+
+    </script>
+
+
+    <script>
+        function showCustomDialog(message) {
+            return new Promise((resolve) => {
+                const dialog = document.getElementById('customDialog');
+                const messageElement = document.getElementById('dialogMessage');
+                const confirmBtn = document.getElementById('dialogConfirm');
+                const cancelBtn = document.getElementById('dialogCancel');
+
+                messageElement.textContent = message || 'আপনি কি লগ আউট করতে চান?';
+                dialog.style.display = 'block';
+
+                confirmBtn.onclick = () => {
+                    dialog.style.display = 'none';
+                    resolve(true);
+                };
+
+                cancelBtn.onclick = () => {
+                    dialog.style.display = 'none';
+                    resolve(false);
+                };
+            });
+        }
+
+        // Replace your confirmLogout function with this:
+        async function confirmLogout() {
+            const confirmed = await showCustomDialog("\nআপনি কি লগ আউট করতে চান?\n");
+            if (confirmed) {
+                logOut();
+            }
+        }
+    </script>
+    <script>
+
+        //add js for active focus:
+        $(document).ready(function () {
+            let savedNav = localStorage.getItem("activeNav");
+
+            if (savedNav) {
+                $(".nav-link").css("color", ""); // Reset all first
+                $("#" + savedNav).css("color", "black"); // Set the saved nav item color
+            }
+
+            $(".nav-link").click(function () {
+                $(".nav-link").css("color", ""); // Reset all first
+                $(this).css("color", "black"); // Set black for clicked one
+
+                let navId = $(this).attr("id"); // Get the clicked nav item's ID
+                localStorage.setItem("activeNav", navId); // Save to localStorage
+            });
+
+
+        });
+
+    </script>
+
+</body>
+</html>

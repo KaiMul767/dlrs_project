@@ -1,0 +1,40 @@
+﻿<Window
+    x:Class="TestDlrsWpfApp1.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:TestDlrsWpfApp1"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MainWindow"
+    Width="1400"
+    Height="700"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel Orientation="Horizontal">
+            <StackPanel Width="200" Background="LightGreen">
+                <StackPanel Cursor="Hand">
+                    <MenuItem
+                        Uid="JWTOKEN"
+                        Click="MenuItem_Click"
+                        Header="Check Jwt" />
+                    <MenuItem
+                        Uid="ZONE"
+                        Click="MenuItem_Click"
+                        Header="Zone List" />
+                    <MenuItem
+                        Uid="UPAZILA"
+                        Click="MenuItem_Click"
+                        Header="Upazila List" />
+                    <MenuItem
+                        Uid="MOUZA"
+                        Click="MenuItem_Click"
+                        Header="Mouza List" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Width="1200" Background="Azure">
+                <StackPanel x:Name="stkpUc1" HorizontalAlignment="Left" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

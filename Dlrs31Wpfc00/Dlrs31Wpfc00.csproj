@@ -1,0 +1,142 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+	<UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\BDLand1.jpg" />
+    <None Remove="Images\BDLand1a.jpg" />
+    <None Remove="Images\BDLand1b.jpg" />
+    <None Remove="Images\BDLand1c.jpg" />
+    <None Remove="Images\BDLogo1.png" />
+    <None Remove="Images\bdmap3.png" />
+    <None Remove="Images\blueBack1.png" />
+    <None Remove="Images\DLRSTitle1.png" />
+    <None Remove="Images\flag-400.png" />
+    <None Remove="Images\LandSurvey1.ico" />
+    <None Remove="Images\LandSurvey5.ico" />
+    <None Remove="Images\Location1a.jpeg" />
+    <None Remove="Images\Location1f.jpeg" />
+    <None Remove="Images\LookupGlass.png" />
+    <None Remove="Images\Map_Not_Found.jpg" />
+    <None Remove="Images\Map_Not_Selected.jpg" />
+    <None Remove="Images\ms-excel.png" />
+    <None Remove="Images\ms-word.png" />
+    <None Remove="Images\MsgBack1.jpg" />
+    <None Remove="Images\MsgBoxLogo1.png" />
+    <None Remove="Images\NoUser.jpg" />
+    <None Remove="Images\RptKhatian01.jpg" />
+    <None Remove="Images\RptKhatian01f.jpg" />
+    <None Remove="Images\SignHere2.png" />
+    <None Remove="Images\ucBack1.jpg" />
+    <None Remove="Images\ucBack2.PNG" />
+  </ItemGroup>	
+  <ItemGroup>
+    <PackageReference Include="AnimatedImage.Wpf" Version="2.0.0" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.6.0" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.7.25104.5739" />
+    <PackageReference Include="itext7" Version="9.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.5" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.26" />
+    <PackageReference Include="SSH.NET" Version="2025.0.0" />
+    <PackageReference Include="WindowsAPICodePack" Version="8.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dlrs00EntityLib\Dlrs00EntityLib.csproj" />
+    <ProjectReference Include="..\Dlrs02ServiceLib\Dlrs02ServiceLib.csproj" />
+    <ProjectReference Include="..\Dlrs06AppUil\Dlrs06AppUil.csproj" />
+    <ProjectReference Include="..\Dlrs11RptGenLib\Dlrs11RptGenLib.csproj" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <Resource Include="Images\BDLand1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\BDLand1a.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\BDLand1b.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\BDLand1c.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\BDLogo1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\bdmap3.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\blueBack1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\DLRSTitle1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\flag-400.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LandSurvey1.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LandSurvey5.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Location1a.jpeg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Location1f.jpeg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LookupGlass.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Map_Not_Found.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Map_Not_Selected.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ms-excel.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ms-word.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\MsgBack1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\MsgBoxLogo1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\NoUser.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\RptKhatian01.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\RptKhatian01f.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SignHere2.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ucBack1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ucBack2.PNG">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,76 @@
+﻿@model string 
+
+@{
+    ViewData["Title"] = "Payment Error";
+}
+
+<style>
+    .error-container {
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 40px;
+        text-align: center;
+        background-color: #fff5f5;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(220, 53, 69, 0.15);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .error-icon {
+        font-size: 60px;
+        color: #dc3545;
+        margin-bottom: 20px;
+    }
+
+    .error-title {
+        font-size: 26px;
+        font-weight: 600;
+        color: #343a40;
+        margin-bottom: 15px;
+    }
+
+    .error-message {
+        font-size: 18px;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .back-button {
+        margin-top: 30px;
+    }
+
+        .back-button a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+            .back-button a:hover {
+                background-color: #c82333;
+            }
+</style>
+
+<div class="error-container">
+    <div class="error-icon">
+        <i class="fas fa-times-circle"></i>
+    </div>
+    <div class="error-title">পেমেন্ট ত্রুটি</div>
+
+    <div class="error-message">
+         @{<p>model</p> }
+
+        <h3>Debug: @ViewBag.ErrorMessage</h3>
+        @Html.Raw(ViewBag.ErrorMessage)
+    </div>
+
+    <div class="back-button">
+        <a href="/">হোম পেজে ফিরে যান</a>
+    </div>
+</div>
+
+<!-- Font Awesome CDN -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />

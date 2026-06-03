@@ -1,0 +1,1211 @@
+﻿<UserControl
+    x:Class="Dlrs31Wpfc00.General.ucUserAuthConfig1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="অ্যাপ্লিকেশন ব্যবহারকারীদের অনুমতি প্রদান ফরম"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <local:AuthObjGridToolTipConverter x:Key="AuthDescToolTip" />
+        <local:BoolToVisibilityConverter x:Key="AuthAllUserList" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid>
+            <StackPanel
+                Margin="0,5,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Orientation="Vertical">
+                <!--<StackPanel.RenderTransform >
+                -->
+                <!--  giving the transform a name tells the framework not to freeze it  -->
+                <!--
+             <RotateTransform x:Name="noFreeze4" />
+         </StackPanel.RenderTransform>
+         <StackPanel.RenderTransformOrigin>
+             <Point X="0.5" Y="0.5" />
+         </StackPanel.RenderTransformOrigin>
+         <StackPanel.Triggers>
+             <EventTrigger RoutedEvent="Window.Loaded">
+                 <BeginStoryboard>
+                     <Storyboard>
+                         <DoubleAnimation Storyboard.TargetProperty="(StackPanel.Height)"  From="0" To="550" Duration="0:0:1" />
+                         <DoubleAnimation Storyboard.TargetProperty="(StackPanel.Width)"  From="0" To="1300" Duration="0:0:1"/>
+                -->
+                <!--<DoubleAnimation Storyboard.TargetProperty="(StackPanel.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:1" />-->
+                <!--
+                     </Storyboard>
+                 </BeginStoryboard>
+             </EventTrigger>
+         </StackPanel.Triggers>-->
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            Width="220"
+                            Padding="0"
+                            Content="ব্যবহারকারীদের অনুমতির বিন্যাস"
+                            FontSize="20"
+                            FontWeight="Bold" />
+                    </StackPanel>
+                    <StackPanel
+                        Height="24"
+                        Margin="5,0,0,0"
+                        Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=stkpUser, Path=Visibility}">
+                            <CUC:AutoComplete
+                                x:Name="autoUserSearch"
+                                Width="350"
+                                Height="24"
+                                Delay="500"
+                                DisplayMemberPath="resdesc1"
+                                FontFamily="NikoshBAN"
+                                MouseDoubleClick="autoUserSearch_MouseDoubleClick"
+                                PatternChanged="autoUserSearch_PatternChanged"
+                                SelectedValuePath="rescode"
+                                Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                ToolTip="সকল সম্ভাভ্য ব্যবহারকারীর তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                <CUC:AutoComplete.ContextMenu>
+                                    <ContextMenu Width="700" Height="500" />
+                                </CUC:AutoComplete.ContextMenu>
+                            </CUC:AutoComplete>
+                            <Button
+                                x:Name="btnFind2"
+                                Width="80"
+                                Height="24"
+                                Margin="2,0,0,0"
+                                VerticalAlignment="Top"
+                                Click="btnFind2_Click"
+                                Content="নির্বাচন কর"
+                                FontWeight="Bold"
+                                Style="{StaticResource StdBtnStyle02}" />
+                        </StackPanel>
+                        <StackPanel x:Name="stkpZoneSelect" Orientation="Horizontal">
+                            <ComboBox
+                                x:Name="cmbZoneToFind"
+                                Width="150"
+                                Padding="5,5,0,0"
+                                HorizontalAlignment="Left"
+                                AlternationCount="2"
+                                BorderThickness="0"
+                                ItemContainerStyle="{StaticResource ResourceKey=CmboBoxAlternativeStyle}"
+                                SelectedIndex="0" />
+                        </StackPanel>
+                        <Button
+                            x:Name="btnFind"
+                            Width="80"
+                            Height="24"
+                            Margin="2,0,0,0"
+                            VerticalAlignment="Top"
+                            Click="btnFind_Click"
+                            Content="তথ্য দেখাও"
+                            FontWeight="Bold"
+                            Foreground="Maroon" />
+                    </StackPanel>
+
+                    <!--  Report Option is Under Construction Hafiz 06 Apr, 2025  -->
+                    <StackPanel
+                        x:Name="stkpReport"
+                        Width="388"
+                        Margin="12,0,0,0"
+                        Background="Wheat"
+                        
+                        Orientation="Horizontal"
+                        Visibility="{Binding ElementName=stkpUser}">
+                        <Label
+                            Width="120"
+                            HorizontalContentAlignment="Right"
+                            Content="প্রতিবেদনের ধরণ :" />
+                        <CUC:ComboOutputOption
+                            x:Name="cmbOutputOption"
+                            Width="180"
+                            Height="24"
+                            FontWeight="Normal" />
+                        <Button
+                            x:Name="btnGenerate"
+                            Width="80"
+                            Height="24"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            Click="btnGenerate_Click"
+                            Content="সম্পাদন কর"
+                            FontWeight="Bold"
+                            Style="{StaticResource StdBtnStyle02}" />
+                    </StackPanel>
+                    <!--<Button x:Name="btnShowUsers" Content="Show Users" HorizontalAlignment="Left" Width="120" Style="{StaticResource StdBtnStyle01}" Click="btnShowUsers_Click" />-->
+                </StackPanel>
+                <StackPanel
+                    x:Name="stkpUser"
+                    Height="500"
+                    Margin="0,5,0,0"
+                    Orientation="Horizontal">
+                    <StackPanel
+                        Width="530"
+                        Height="500"
+                        VerticalAlignment="Top"
+                        Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <Label
+                                Width="130"
+                                Content="ব্যবহারকারীদের তালিকা :"
+                                FontWeight="Bold" />
+                            <CheckBox
+                                x:Name="chkAllUserList"
+                                Width="20"
+                                VerticalAlignment="Center" />
+                            <Label
+                                Width="120"
+                                HorizontalContentAlignment="Right"
+                                Content="নির্বাচিত গ্রুপ/জোন :" />
+                            <Label
+                                x:Name="lblUserGroupTitle"
+                                Width="260"
+                                Padding="0,5,0,0"
+                                Content=""
+                                FontWeight="Bold"
+                                Foreground="Maroon"
+                                Tag="" />
+                        </StackPanel>
+                        <StackPanel Background="#FFEDFFEE" Orientation="Horizontal">
+                            <Label
+                                Width="50"
+                                Padding="5,0,0,0"
+                                HorizontalContentAlignment="Center"
+                                Content="ক্রমিক" />
+                            <Label
+                                Width="130"
+                                Padding="0"
+                                Content="সাইন-ইন আইডি" />
+                            <Label
+                                x:Name="lblZoneTitle2"
+                                Width="90"
+                                Padding="0"
+                                Content="জোন / এলাকা" />
+                            <Label
+                                Width="290"
+                                Padding="0"
+                                Content="ব্যবহারকারীর নাম ও পদবী" />
+                        </StackPanel>
+                        <ListBox
+                            x:Name="ListBoxUserList"
+                            Width="530"
+                            Height="205"
+                            MinHeight="150"
+                            AlternationCount="2"
+                            Grid.IsSharedSizeScope="True"
+                            KeyUp="ListBoxUserList_KeyUp"
+                            MouseDoubleClick="ListBoxUserList_MouseDoubleClick"
+                            ScrollViewer.HorizontalScrollBarVisibility="Hidden">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="{x:Type ListBoxItem}">
+                                    <Setter Property="Height" Value="20" />
+                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Style.Resources>
+                                        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent" />
+                                    </Style.Resources>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                            <Setter Property="Background" Value="Transparent" />
+                                            <Setter Property="Foreground" Value="Black" />
+                                        </Trigger>
+                                        <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                            <Setter Property="Background" Value="White" />
+                                        </Trigger>
+                                        <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                            <Setter Property="Background" Value="AliceBlue" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="35" SharedSizeGroup="Column1" />
+                                            <ColumnDefinition Width="130" SharedSizeGroup="Column2" />
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Column3" />
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Column4" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Grid.Column="0"
+                                            HorizontalAlignment="Right"
+                                            FontFamily="NikoshBAN"
+                                            Tag="{Binding rescode}"
+                                            Text="{Binding slnum}"
+                                            ToolTip="{Binding userrmrk}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Padding="5,0,0,0"
+                                            Tag="{Binding rescode}"
+                                            Text="{Binding signinnam}"
+                                            ToolTip="{Binding namedsg}" />
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            Padding="5,0,0,0"
+                                            Tag="{Binding rescode}"
+                                            Text="{Binding comsnam}"
+                                            ToolTip="{Binding namedsg}"
+                                            Visibility="{Binding ElementName=lblZoneTitle2, Path=Visibility}" />
+                                        <TextBlock
+                                            Grid.Column="3"
+                                            Padding="10,0,0,0"
+                                            FontFamily="NikoshBAN"
+                                            Tag="{Binding rescode}"
+                                            Text="{Binding namedsg}"
+                                            ToolTip="{Binding namedsg}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Border
+                            x:Name="borderArea1"
+                            Margin="0,2,0,0"
+                            BorderBrush="Red"
+                            BorderThickness="1">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Margin="0,2,0,0">
+                                    <Label
+                                        Width="222"
+                                        Padding="0,0,0,0"
+                                        HorizontalContentAlignment="Center"
+                                        Background="#FFEDFFEE"
+                                        Content="ব্যবহারকারীর জন্য এলাকার অনুমোদন "
+                                        FontWeight="Bold"
+                                        Foreground="Maroon" />
+                                    <Viewbox
+                                        Width="222"
+                                        Height="70"
+                                        HorizontalAlignment="Left">
+                                        <StackPanel>
+                                            <StackPanel Margin="10,0,0,0" HorizontalAlignment="Left">
+                                                <TextBlock
+                                                    x:Name="txtHrNamDsg2"
+                                                    Width="210"
+                                                    Height="35"
+                                                    HorizontalAlignment="Left"
+                                                    FontWeight="Bold"
+                                                    Text="{Binding ElementName=txtHrNamDsg, Path=Text}"
+                                                    TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <StackPanel
+                                                Width="232"
+                                                Height="1"
+                                                Background="Red" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <Label
+                                                    Width="90"
+                                                    Padding="3,5,0,0"
+                                                    HorizontalContentAlignment="Right"
+                                                    Background="Transparent"
+                                                    Content="সাইন-ইন-আইডিঃ"
+                                                    FontWeight="Bold"
+                                                    Foreground="Blue" />
+                                                <Label
+                                                    Padding="5,5,0,0"
+                                                    HorizontalAlignment="Left"
+                                                    Background="Transparent"
+                                                    Content="{Binding ElementName=txtSignInId, Path=Text}"
+                                                    FontWeight="Bold"
+                                                    Foreground="Blue" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Label
+                                                    Width="40"
+                                                    Padding="3,0,0,0"
+                                                    HorizontalContentAlignment="Right"
+                                                    Background="Transparent"
+                                                    Content="কোডঃ"
+                                                    FontWeight="Bold"
+                                                    Foreground="Blue" />
+                                                <Label
+                                                    Width="140"
+                                                    Padding="5,0,0,0"
+                                                    HorizontalAlignment="Left"
+                                                    Background="Transparent"
+                                                    Content="{Binding ElementName=lblHrId, Path=Content}"
+                                                    FontFamily="NikoshBAN"
+                                                    FontWeight="Bold"
+                                                    Foreground="Blue" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Viewbox>
+                                    <Button
+                                        x:Name="btnUpdateUserArea"
+                                        Width="50"
+                                        Height="22"
+                                        Margin="0,-15,0,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Top"
+                                        Click="btnUpdateUser_Click"
+                                        Content="সংরক্ষণ"
+                                        Style="{StaticResource StdBtnStyle02}"
+                                        ToolTip="নির্বাচিত ব্যবহারকারীর জন্য অনুমোদিত মৌজাসমূহের তালিকা সংরক্ষণ" />
+                                    <StackPanel
+                                        Height="1"
+                                        Margin="0,2,0,0"
+                                        Background="Red" />
+                                    <StackPanel x:Name="stkpZilaList" Orientation="Horizontal">
+                                        <Label
+                                            Width="80"
+                                            HorizontalContentAlignment="Right"
+                                            Content="জেলার নামঃ"
+                                            FontWeight="Bold"
+                                            Foreground="Blue" />
+                                        <ComboBox
+                                            x:Name="cmbZila"
+                                            Width="140"
+                                            Height="22"
+                                            AlternationCount="2"
+                                            ItemContainerStyle="{StaticResource ResourceKey=CmboBoxAlternativeStyle}"
+                                            SelectionChanged="cmbZila_SelectionChanged"
+                                            ToolTip="{Binding ElementName=cmbZila, Path=Text}" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        x:Name="stkpThanaList"
+                                        Margin="0,8,0,0"
+                                        Orientation="Horizontal">
+                                        <Label
+                                            Width="80"
+                                            HorizontalContentAlignment="Right"
+                                            Content="উপজেলা/থানাঃ"
+                                            FontWeight="Bold"
+                                            Foreground="Blue" />
+                                        <ComboBox
+                                            x:Name="cmbThana"
+                                            Width="140"
+                                            Height="22"
+                                            AlternationCount="2"
+                                            ItemContainerStyle="{StaticResource ResourceKey=CmboBoxAlternativeStyle}"
+                                            SelectionChanged="cmbThana_SelectionChanged"
+                                            ToolTip="{Binding ElementName=cmbThana, Path=Text}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="10,10,0,0">
+                                        <CheckBox
+                                            x:Name="chkAllZila"
+                                            Uid="000000000"
+                                            Click="chkAllZilaThanaMouza_Click"
+                                            Content="জোনের সকল জেলার সকল মৌজা"
+                                            Tag="সকল জেলা" />
+                                        <CheckBox
+                                            x:Name="chkAllThana"
+                                            Uid="0000000"
+                                            Margin="0,8,0,8"
+                                            Click="chkAllZilaThanaMouza_Click"
+                                            Content="নির্বাচিত জেলার সকল মৌজা"
+                                            Tag="" />
+                                        <CheckBox
+                                            x:Name="chkAllMouza"
+                                            Uid="00000"
+                                            Click="chkAllZilaThanaMouza_Click"
+                                            Content="নির্বাচিত উপজেলা/থানার সকল মৌজা"
+                                            Tag="" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel
+                                    Width="1"
+                                    Margin="2,0,0,0"
+                                    Background="Red" />
+                                <StackPanel x:Name="stkpMouzaList">
+                                    <Label
+                                        Padding="5,0,0,0"
+                                        Background="#FFEDFFEE"
+                                        FontWeight="Bold"
+                                        Foreground="Maroon">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding ElementName=cmbThana, Path=Text}" />
+                                            <TextBlock Text=", " />
+                                            <TextBlock Text="{Binding ElementName=cmbZila, Path=Text}" />
+                                            <TextBlock Text="-এর মৌজার তালিকা" />
+                                        </StackPanel>
+                                    </Label>
+                                    <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                        <DataGrid
+                                            x:Name="dgvMouzaArea"
+                                            Width="305"
+                                            Height="225"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            AlternatingRowBackground="#FFEDFFEE"
+                                            AlternationCount="2"
+                                            AutoGenerateColumns="False"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            CanUserAddRows="False"
+                                            CanUserDeleteRows="False"
+                                            CanUserResizeColumns="False"
+                                            CanUserResizeRows="False"
+                                            Cursor="Hand"
+                                            FontSize="13"
+                                            GridLinesVisibility="Vertical"
+                                            HeadersVisibility="Column"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                            SelectionMode="Single"
+                                            SelectionUnit="FullRow"
+                                            VerticalGridLinesBrush="Aquamarine">
+                                            <DataGrid.Columns>
+                                                <DataGridTemplateColumn Width="40" Header="ক্রমিকঃ">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Label
+                                                                Padding="0,3,5,0"
+                                                                HorizontalContentAlignment="Right"
+                                                                BorderThickness="0"
+                                                                Content="{Binding slnum}"
+                                                                FontFamily="NikoshBAN"
+                                                                FontWeight="{Binding fontbold}" />
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTemplateColumn Width="60">
+                                                    <DataGridTemplateColumn.HeaderTemplate>
+                                                        <ItemContainerTemplate>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <CheckBox
+                                                                    x:Name="chkAlldgvMouzaList"
+                                                                    Width="60"
+                                                                    Margin="-1,0,0,0"
+                                                                    Click="chkAlldgvMouzaList_Click"
+                                                                    Content="জে.এল" />
+                                                            </StackPanel>
+                                                        </ItemContainerTemplate>
+                                                    </DataGridTemplateColumn.HeaderTemplate>
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox
+                                                                x:Name="chkdgvMouza"
+                                                                Uid="{Binding unitcod}"
+                                                                Margin="2,0,0,0"
+                                                                Click="chkAllZilaThanaMouza_Click"
+                                                                Content="{Binding unitdesc1}"
+                                                                IsChecked="{Binding rowid, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                Tag="{Binding unitnam}" />
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTemplateColumn Width="185" Header="মৌজার নাম">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock
+                                                                Margin="5,0,0,0"
+                                                                Tag="{Binding unitnam}"
+                                                                Text="{Binding unitnam}"
+                                                                ToolTip="{Binding unitnam}" />
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </StackPanel>
+
+
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel
+                        Width="250"
+                        Height="500"
+                        Margin="5,0,0,0"
+                        VerticalAlignment="Top"
+                        Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <Label
+                                Width="80"
+                                HorizontalContentAlignment="Center"
+                                Content="পাসপোর্ট সাইজ" />
+                            <CheckBox
+                                x:Name="ChkShowImage"
+                                Width="35"
+                                Padding="0"
+                                VerticalAlignment="Center"
+                                Click="ChkShowImage_Click"
+                                Content="ছবি" />
+                            <CheckBox
+                                x:Name="ChkShowSign"
+                                Width="45"
+                                Padding="0"
+                                VerticalAlignment="Center"
+                                Click="ChkShowSign_Click"
+                                Content="স্বাক্ষর" />
+                            <CheckBox
+                                x:Name="ChkShowSeal"
+                                Width="40"
+                                Padding="0"
+                                VerticalAlignment="Center"
+                                Click="ChkShowSeal_Click"
+                                Content="সীল" />
+                            <Button
+                                x:Name="btnShowImage"
+                                Width="48"
+                                Padding="0"
+                                VerticalAlignment="Center"
+                                Click="btnShowImage_Click"
+                                Content="দেখাও"
+                                Style="{StaticResource StdBtnStyle02}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Image
+                                x:Name="imgPhoto2"
+                                Width="120"
+                                Height="130"
+                                HorizontalAlignment="Left"
+                                Source="/Dlrs31Wpfc00;component/Images/NoUser.jpg"
+                                Stretch="Fill"
+                                Visibility="Collapsed" />
+                            <Image
+                                x:Name="imgPhoto"
+                                Width="120"
+                                Height="115"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding ElementName=ChkShowImage, Path=IsChecked}"
+                                Source="/Dlrs31Wpfc00;component/Images/NoUser.jpg"
+                                Stretch="Fill"
+                                Visibility="Visible">
+                                <Image.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem
+                                            x:Name="mnuAddPhoto"
+                                            Click="MnuPhoto_Click"
+                                            Header="ছবি সংযোজন" />
+                                        <MenuItem
+                                            x:Name="mnuSavePhoto"
+                                            Click="MnuPhoto_Click"
+                                            Header="ছবি সংরক্ষণ" />
+                                        <MenuItem
+                                            x:Name="mnuRemovePhoto"
+                                            Click="MnuPhoto_Click"
+                                            Header="ছবি অপসারণ" />
+                                        <MenuItem
+                                            x:Name="mnuDeletePhoto"
+                                            Click="MnuPhoto_Click"
+                                            Header="ছবি মুছে ফেল"
+                                            IsEnabled="False" />
+                                    </ContextMenu>
+                                </Image.ContextMenu>
+                            </Image>
+
+                            <StackPanel Margin="5,0,0,0">
+                                <Label
+                                    Width="120"
+                                    Margin="0,2,0,0"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Left"
+                                    Content="স্টাফ কোড :" />
+                                <Label
+                                    x:Name="lblHrId"
+                                    Width="125"
+                                    Height="22"
+                                    Padding="5,2,0,0"
+                                    Background="Wheat"
+                                    Content=""
+                                    FontFamily="NikoshBAN"
+                                    FontSize="16"
+                                    Tag="" />
+                                <Label
+                                    Width="120"
+                                    Margin="0,0,0,0"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Left"
+                                    Content="নমুনা স্বাক্ষর :" />
+                                <Image
+                                    x:Name="imgSign2"
+                                    Width="120"
+                                    Height="130"
+                                    HorizontalAlignment="Left"
+                                    Source="/Dlrs31Wpfc00;component/Images/SignHere2.png"
+                                    Stretch="Fill"
+                                    Visibility="Collapsed" />
+                                <Border Width="125" Background="Azure">
+                                    <Image
+                                        x:Name="imgSign"
+                                        Width="125"
+                                        Height="55"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="{Binding ElementName=ChkShowSign, Path=IsChecked}"
+                                        Source="/Dlrs31Wpfc00;component/Images/SignHere2.png"
+                                        Stretch="Fill"
+                                        Visibility="Visible">
+                                        <Image.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem
+                                                    x:Name="mnuAddSign"
+                                                    Click="MnuPhoto_Click"
+                                                    Header="স্বাক্ষর সংযোজন" />
+                                                <MenuItem
+                                                    x:Name="mnuSaveSign"
+                                                    Click="MnuPhoto_Click"
+                                                    Header="স্বাক্ষর সংরক্ষণ" />
+                                                <MenuItem
+                                                    x:Name="mnuRemoveSign"
+                                                    Click="MnuPhoto_Click"
+                                                    Header="স্বাক্ষর অপসারণ" />
+                                                <MenuItem
+                                                    x:Name="mnuDeleteSign"
+                                                    Click="MnuPhoto_Click"
+                                                    Header="স্বাক্ষর মুছে ফেল"
+                                                    IsEnabled="False" />
+                                            </ContextMenu>
+                                        </Image.ContextMenu>
+                                    </Image>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock
+                                x:Name="txtHrNamDsg"
+                                Width="250"
+                                Height="35"
+                                HorizontalAlignment="Left"
+                                FontFamily="NikoshBAN"
+                                FontWeight="Bold"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Height="22" Orientation="Horizontal">
+                            <Label
+                                Width="90"
+                                HorizontalContentAlignment="Right"
+                                Content="সাইন-ইন আইডি :" />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtSignInId"
+                                Width="160"
+                                CharacterCasing="Upper"
+                                MaxLength="20"
+                                Style="{StaticResource wtxtBx}"
+                                Text=""
+                                Watermark="সাইন-ইন আইডি" />
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,2,0,0"
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                            <Label
+                                Width="90"
+                                Height="22"
+                                VerticalAlignment="Top"
+                                HorizontalContentAlignment="Right"
+                                Content="পাসওয়ার্ড :" />
+                            <xctk:WatermarkPasswordBox
+                                x:Name="txtUserPass1"
+                                Width="108"
+                                Height="22"
+                                Padding="5,5,0,0"
+                                VerticalAlignment="Top"
+                                MaxLength="20"
+                                Password=""
+                                Watermark="পাসওয়ার্ড" />
+                            <!--<xctk:WatermarkPasswordBox
+                            x:Name="txtUserPass1h"
+                            Width="0"
+                            MaxLength="20"
+                            Password=""
+                            Visibility="Collapsed" />-->
+                            <Button
+                                x:Name="btnUpdateUserPwd"
+                                Width="50"
+                                Height="22"
+                                Margin="2,0,0,0"
+                                VerticalAlignment="Top"
+                                Click="btnUpdateUser_Click"
+                                Content="সংরক্ষণ"
+                                Style="{StaticResource StdBtnStyle02}"
+                                ToolTip="নির্বাচিত ব্যবহারকারীর সাইন-ইন আইডি ও পাসওয়ার্ড সংরক্ষণ" />
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,2,0,0"
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                            <Label
+                                Width="30"
+                                Padding="0"
+                                VerticalContentAlignment="Top"
+                                Content="মন্তব্য:" />
+                            <xctk:WatermarkTextBox
+                                x:Name="txtSignInRmrk"
+                                Width="220"
+                                Height="22"
+                                Padding="5,0,0,0"
+                                HorizontalContentAlignment="Left"
+                                Style="{StaticResource wtxtBx}"
+                                Text=""
+                                Watermark="মন্তব্য (যদি থাকে)" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,5,0,0" HorizontalAlignment="Left">
+                            <StackPanel Height="22" Orientation="Horizontal">
+                                <Label
+                                    Width="90"
+                                    Padding="0,2,0,0"
+                                    HorizontalContentAlignment="Left"
+                                    Content="মডিউলের তালিকা :"
+                                    FontWeight="Bold"
+                                    Foreground="Blue" />
+                                <ComboBox
+                                    x:Name="cmbModuleGroup"
+                                    Width="108"
+                                    HorizontalAlignment="Left"
+                                    BorderThickness="0"
+                                    IsEnabled="False"
+                                    SelectedIndex="0"
+                                    Visibility="Hidden">
+                                    <ComboBoxItem Content="জরিপ অ্যাপ্লিকেশন" Tag="APPLICATION" />
+                                    <ComboBoxItem Content="এডমিন প্যানেল" Tag="ADMINPANEL" />
+                                </ComboBox>
+                                <Button
+                                    x:Name="btnShowModules"
+                                    Width="50"
+                                    Margin="2,0,0,0"
+                                    Click="btnShowModules_Click"
+                                    Content="দেখাও"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                            <DataGrid
+                                x:Name="dgModule"
+                                Width="250"
+                                Height="115"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                AlternatingRowBackground="#FFEDFFEE"
+                                AlternationCount="2"
+                                AutoGenerateColumns="False"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                CanUserAddRows="False"
+                                CanUserDeleteRows="False"
+                                CanUserResizeColumns="False"
+                                CanUserResizeRows="False"
+                                FontSize="13"
+                                GridLinesVisibility="None"
+                                HeadersVisibility="Column"
+                                ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                SelectionMode="Single"
+                                SelectionUnit="FullRow"
+                                VerticalGridLinesBrush="Aquamarine">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="FontWeight" Value="Bold" />
+                                        <Setter Property="Height" Value="20" />
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="{x:Type DataGridRow}">
+                                        <Setter Property="Height" Value="22" />
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Width="40" Header="ক্রমিক">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    FontFamily="NikoshBAN"
+                                                    Text="{Binding slnum}"
+                                                    TextAlignment="Right" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="40">
+                                        <DataGridTemplateColumn.Header>
+                                            <Label
+                                                x:Name="lblHeaderAllModule"
+                                                Padding="0,0,0,0"
+                                                Content="চিহ্নিত"
+                                                MouseDoubleClick="lblHeaderAllModule_MouseDoubleClick"
+                                                Tag="None"
+                                                ToolTip="Double click here to select/unselect all modules" />
+                                        </DataGridTemplateColumn.Header>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox
+                                                    x:Name="chkModule"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Click="chkModule_Click"
+                                                    IsChecked="{Binding Path=objallow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="150" Header="মডিউলের নাম">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    Tag="{Binding moduleid}"
+                                                    Text="{Binding modulrmrk}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                        <StackPanel
+                            x:Name="stkpUserSeal"
+                            Margin="0,2,0,0"
+                            HorizontalAlignment="Left"
+                            Background="AliceBlue"
+                            IsEnabled="{Binding ElementName=ChkShowSeal, Path=IsChecked}">
+                            <StackPanel Orientation="Horizontal">
+                                <Label
+                                    Width="200"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Left"
+                                    Content="নাম ও পদবী সম্বলিত সীল :"
+                                    FontWeight="Bold"
+                                    Foreground="Blue" />
+                                <CheckBox
+                                    x:Name="ChkSealActive"
+                                    Width="50"
+                                    Padding="3,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Content="সক্রিয়" />
+                            </StackPanel>
+                            <StackPanel Height="22" Orientation="Horizontal">
+                                <Label
+                                    Width="30"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Right"
+                                    VerticalContentAlignment="Top"
+                                    Content="সীল:" />
+                                <xctk:IntegerUpDown
+                                    x:Name="intUdSealNo"
+                                    Width="45"
+                                    Height="22"
+                                    Padding="0"
+                                    VerticalAlignment="Top"
+                                    AutoMoveFocus="True"
+                                    AutoSelectBehavior="OnFocus"
+                                    FontFamily="NikoshBAN"
+                                    FormatString="000"
+                                    Increment="1"
+                                    Maximum="1"
+                                    Minimum="1"
+                                    ValueChanged="intUdSealNo_ValueChanged"
+                                    Value="1" />
+                                <!--<ComboBox x:Name="cmbSealNo" Width="45" />-->
+                                <Label
+                                    Width="23"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Right"
+                                    VerticalContentAlignment="Top"
+                                    Content="তাং:" />
+                                <xctk:DateTimePicker
+                                    x:Name="dtpSealDate"
+                                    Width="100"
+                                    Padding="2,2,0,0"
+                                    Background="Transparent"
+                                    FontSize="12"
+                                    Style="{StaticResource StdDateTimePickerStyle01}" />
+                                <Button
+                                    x:Name="btnUpdateUserSeal"
+                                    Width="50"
+                                    Height="22"
+                                    Margin="2,0,0,0"
+                                    VerticalAlignment="Top"
+                                    Click="btnUpdateUserSeal_Click"
+                                    Content="সংরক্ষণ"
+                                    Style="{StaticResource StdBtnStyle02}"
+                                    ToolTip="নির্বাচিত ব্যবহারকারীর নাম ও পদবী সম্বলিত সীলমোহর সংরক্ষণ" />
+                            </StackPanel>
+                            <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtSealDesc"
+                                    Width="250"
+                                    Height="45"
+                                    Padding="5,0,0,0"
+                                    HorizontalContentAlignment="Left"
+                                    AcceptsReturn="True"
+                                    Background="Transparent"
+                                    FontSize="12"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    TextWrapping="Wrap"
+                                    Watermark="সীলমোহর-এর বিবরনী" />
+                            </StackPanel>
+                            <StackPanel
+                                Margin="0,2,0,0"
+                                HorizontalAlignment="Left"
+                                Orientation="Horizontal">
+                                <Label
+                                    Width="30"
+                                    Padding="0"
+                                    VerticalContentAlignment="Top"
+                                    Content="মন্তব্য:" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtSealRmrk"
+                                    Width="220"
+                                    Height="22"
+                                    Padding="5,0,0,0"
+                                    HorizontalContentAlignment="Left"
+                                    Background="Transparent"
+                                    Style="{StaticResource wtxtBx}"
+                                    Text=""
+                                    Watermark="মন্তব্য (যদি থাকে)" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        Height="500"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top">
+                        <StackPanel
+                            Width="385"
+                            Margin="111,0,0,5"
+                            HorizontalAlignment="Left"
+                            Background="Wheat"
+                            IsEnabled="{Binding ElementName=stkpReport}"
+                            Orientation="Horizontal">
+                            <Label
+                                Width="122"
+                                HorizontalContentAlignment="Right"
+                                Content="প্রতিবেদনের শিরোনাম :" />
+                            <ComboBox
+                                x:Name="cmbReport"
+                                Width="263"
+                                VerticalContentAlignment="Center"
+                                SelectedIndex="0">
+                                <ComboBoxItem Content="এই অ্যাপ্লিকেশন ব্যবহারকারীদের তালিকা" Tag="USERLIST" />
+                                <ComboBoxItem Content="নির্বাচিত ব্যবহারকারীর অনুমতিসমূহের তালিকা" Tag="PRIVILEGES" />
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Height="24" Orientation="Horizontal">
+                            <Label
+                                Width="120"
+                                Content="অনুমতিসমূহের তালিকা"
+                                FontWeight="Bold" />
+                            <Label
+                                Width="112"
+                                HorizontalContentAlignment="Right"
+                                Content="জোন/এলাকা :"
+                                FontWeight="Bold" />
+                            <ComboBox
+                                x:Name="cmbZoneToUpdate"
+                                Width="180"
+                                HorizontalAlignment="Left"
+                                AlternationCount="2"
+                                BorderThickness="0"
+                                ItemContainerStyle="{StaticResource ResourceKey=CmboBoxAlternativeStyle}"
+                                SelectedIndex="0" />
+                            <Button
+                                x:Name="btnUpdateUser"
+                                Width="80"
+                                Height="24"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Bottom"
+                                Click="btnUpdateUser_Click"
+                                Content="সামগ্রিক সংরক্ষণ"
+                                FontWeight="Bold"
+                                Style="{StaticResource StdBtnStyle02}"
+                                ToolTip="নির্বাচিত ব্যবহারকারীর অনুমতির বিষয়সমূহের তালিকা সংরক্ষণ" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <DataGrid
+                                x:Name="dgvPermission"
+                                Width="500"
+                                MaxHeight="475"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                AlternatingRowBackground="#FFEDFFEE"
+                                AlternationCount="2"
+                                AutoGenerateColumns="False"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                CanUserAddRows="False"
+                                CanUserDeleteRows="False"
+                                CanUserResizeColumns="False"
+                                CanUserResizeRows="False"
+                                GridLinesVisibility="Vertical"
+                                HeadersVisibility="Column"
+                                ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                SelectionMode="Single"
+                                SelectionUnit="FullRow"
+                                VerticalGridLinesBrush="Aquamarine">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                                        <Setter Property="FontWeight" Value="Bold" />
+                                        <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                        <!--<Setter Property="IsHitTestVisible" Value="False"/>-->
+                                        <!--<Setter Property="IsEnabled" Value="False"/>-->
+                                        <!--<Style.Triggers>
+                                             <Trigger Property="IsEnabled" Value="False">
+                                                 <Setter Property="TextElement.Foreground" Value="Black"/>
+                                             </Trigger>
+                                         </Style.Triggers>-->
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Width="55" Header="ক্রমিক নং">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label
+                                                    Padding="0,3,5,0"
+                                                    HorizontalContentAlignment="Right"
+                                                    BorderThickness="0"
+                                                    Content="{Binding slnum}"
+                                                    FontFamily="NikoshBAN"
+                                                    FontWeight="{Binding fontbold}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="120" Header="মডিউলের নাম">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label
+                                                    BorderThickness="0"
+                                                    Content="{Binding modulrmrk}"
+                                                    FontWeight="{Binding fontbold}"
+                                                    Tag="{Binding moduleid}">
+                                                    <Label.Style>
+                                                        <Style TargetType="Label">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding fontbold}" Value="Normal">
+                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Label.Style>
+                                                </Label>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="50">
+                                        <DataGridTemplateColumn.Header>
+                                            <Label
+                                                x:Name="lblHeaderAllow"
+                                                Padding="0,2,0,2"
+                                                Content="অনুমতি"
+                                                MouseDoubleClick="lblHeaderAllow_MouseDoubleClick"
+                                                Tag="None"
+                                                ToolTip="Double click here to select/unselect all " />
+                                        </DataGridTemplateColumn.Header>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox
+                                                    x:Name="chkAllow"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    IsChecked="{Binding Path=objallow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="260" Header="অনুমতির বিষয়ের বিবরণ">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label
+                                                    BorderThickness="0"
+                                                    Content="{Binding uidesc}"
+                                                    FontWeight="{Binding fontbold}"
+                                                    Tag="{Binding uicode}"
+                                                    ToolTip="{Binding Converter={StaticResource AuthDescToolTip}}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <StackPanel
+                                Height="22"
+                                Margin="-152,3,0,0"
+                                VerticalAlignment="Top"
+                                Orientation="Horizontal">
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPrivCopyFromID"
+                                    Width="95"
+                                    FontFamily="NikoshBAN"
+                                    MaxLength="12"
+                                    Style="{StaticResource wtxtBx}"
+                                    ToolTip="অন্যের অনুমতিসমূহ কপি করার জন্য স্টাফ কোড লিখে পর্শবর্তী বাটন ক্লিক করুন"
+                                    Watermark="স্টাফ কোড" />
+                                <Button
+                                    x:Name="btnCopyPrivilege"
+                                    Width="50"
+                                    Margin="5,0,0,0"
+                                    Click="btnCopyPrivilege_Click"
+                                    Content="কপি কর"
+                                    Focusable="False"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <Grid
+            x:Name="gridAllUser"
+            Margin="1500,40,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Background="#FFEDFFEE"
+            Visibility="{Binding IsChecked, ElementName=chkAllUserList, Converter={StaticResource AuthAllUserList}}">
+            <Border BorderBrush="Blue" BorderThickness="1">
+                <StackPanel Width="850" Height="490">
+                    <StackPanel Height="40" />
+                    <DataGrid
+                        x:Name="dgvAllUser"
+                        Width="850"
+                        Height="450"
+                        AlternatingRowBackground="LightYellow"
+                        AlternationCount="2"
+                        AutoGenerateColumns="False"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        CanUserAddRows="False"
+                        CanUserDeleteRows="False"
+                        CanUserResizeColumns="False"
+                        CanUserResizeRows="False"
+                        Cursor="Hand"
+                        GridLinesVisibility="Vertical"
+                        HeadersVisibility="Column"
+                        HorizontalScrollBarVisibility="Hidden"
+                        MouseDoubleClick="dgvAllUser_MouseDoubleClick"
+                        VerticalGridLinesBrush="Aquamarine">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="50">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="ক্র.নং" />
+                                </DataGridTemplateColumn.Header>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Label
+                                            Margin="0,0,2,0"
+                                            HorizontalAlignment="Right"
+                                            Content="{Binding slnum}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Width="500">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="ব্যবহারকারীদের নাম ও পদবী" />
+                                </DataGridTemplateColumn.Header>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Label Margin="5,0,0,0" Content="{Binding resdesc1}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Width="280">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="মন্তব্য" />
+                                </DataGridTemplateColumn.Header>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Label Margin="5,0,0,0" Content="{Binding restdes}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

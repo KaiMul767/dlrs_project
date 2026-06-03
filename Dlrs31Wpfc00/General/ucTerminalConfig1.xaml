@@ -1,0 +1,491 @@
+﻿<UserControl
+    x:Class="Dlrs31Wpfc00.General.ucTerminalConfig1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="টার্মিনাল কম্পিউটার সমূহের বিস্তারিত তথ্য ফরম"
+    mc:Ignorable="d">
+    <Grid>
+        <Grid>
+            <StackPanel
+                Margin="5,10,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Orientation="Vertical">
+                <StackPanel.RenderTransform>
+                    <!--  giving the transform a name tells the framework not to freeze it  -->
+                    <RotateTransform x:Name="noFreeze4" />
+                </StackPanel.RenderTransform>
+                <StackPanel.RenderTransformOrigin>
+                    <Point X="0.5" Y="0.5" />
+                </StackPanel.RenderTransformOrigin>
+                <StackPanel.Triggers>
+                    <EventTrigger RoutedEvent="Window.Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="(StackPanel.Height)"
+                                    From="0"
+                                    To="550"
+                                    Duration="0:0:1" />
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="(StackPanel.Width)"
+                                    From="0"
+                                    To="1300"
+                                    Duration="0:0:1" />
+                                <!--<DoubleAnimation Storyboard.TargetProperty="(StackPanel.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:1" />-->
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </StackPanel.Triggers>
+                <StackPanel Orientation="Horizontal">
+                    <!--<Label Content="Search : " Width="80" HorizontalContentAlignment="Right" />-->
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            Width="60"
+                            HorizontalContentAlignment="Right"
+                            Content="Name :" />
+                        <xctk:WatermarkTextBox
+                            x:Name="txtTermNameF"
+                            Width="130"
+                            Background="LightYellow"
+                            Style="{StaticResource wtxtBx}"
+                            Text="" />
+                        <Label
+                            Width="80"
+                            HorizontalContentAlignment="Right"
+                            Content="Unique ID :" />
+                        <xctk:WatermarkTextBox
+                            x:Name="txtTermIdF"
+                            Width="280"
+                            Background="LightYellow"
+                            Style="{StaticResource wtxtBx}"
+                            Text="" />
+                        <Button
+                            x:Name="btnFind"
+                            Width="70"
+                            Margin="5,0,0,0"
+                            Click="btnFind_Click"
+                            Content="খোঁজ কর"
+                            Style="{StaticResource StdBtnStyle02}" />
+                    </StackPanel>
+                    <StackPanel
+                        Width="700"
+                        Margin="20,0,0,0"
+                        Background="Wheat"
+                        Orientation="Horizontal">
+                        <Label
+                            Width="110"
+                            HorizontalContentAlignment="Right"
+                            Content="প্রতিবেদনের শিরোনাম :" />
+                        <ComboBox
+                            x:Name="cmbReport"
+                            Width="200"
+                            FontWeight="Bold"
+                            SelectedIndex="0">
+                            <ComboBoxItem Content="অনুমোদিত টার্মিনাল সমূহের তালিকা" Tag="TERMLIST" />
+                            <ComboBoxItem Content="নির্বাচিত টার্মিনালের বিস্তারিত পরিচিতি" Tag="TERMDETAILS" />
+                        </ComboBox>
+                        <Label
+                            Width="90"
+                            HorizontalContentAlignment="Right"
+                            Content="প্রতিবেদনের ধরণ :" />
+                        <CUC:ComboOutputOption
+                            x:Name="cmbOutputOption"
+                            Width="170"
+                            Height="24"
+                            IsEnabled="False"
+                            SelectedIndex="6" />
+                        <Button
+                            x:Name="btnGenerate"
+                            Width="80"
+                            Height="24"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            Click="btnGenerate_Click"
+                            Content="সম্পাদন কর"
+                            FontWeight="Bold"
+                            Style="{StaticResource StdBtnStyle01}" />
+                    </StackPanel>
+                    <!--<Button x:Name="btnShowUsers" Content="Show Users" HorizontalAlignment="Left" Width="120" Style="{StaticResource StdBtnStyle01}" Click="btnShowUsers_Click" />-->
+                </StackPanel>
+                <StackPanel
+                    x:Name="stkpUser"
+                    Height="500"
+                    Margin="0,5,0,0"
+                    Orientation="Horizontal">
+                    <StackPanel
+                        Width="550"
+                        Height="500"
+                        VerticalAlignment="Top"
+                        Orientation="Vertical">
+                        <Label Content="ব্যবহারকারীদের টার্মিনাল কম্পিউটার সমূহের তালিকা" FontWeight="Bold" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button
+                                x:Name="btnUpdateComponentsInfo"
+                                Width="120"
+                                Margin="100,0,0,0"
+                                Click="btnUpdateComponentsInfo_Click"
+                                Content="Update Terminal"
+                                Style="{StaticResource StdBtnStyle02}" />
+                            <Button
+                                x:Name="btnShowComponents"
+                                Width="120"
+                                Margin="30,0,0,0"
+                                Click="btnShowComponents_Click"
+                                Content="This Terminal"
+                                Style="{StaticResource StdBtnStyle02}" />
+                            <Button
+                                x:Name="btnRetriveComponentsInfo"
+                                Width="120"
+                                Margin="10,0,0,0"
+                                HorizontalAlignment="Left"
+                                Click="btnRetriveComponentsInfo_Click"
+                                Content="Selected Terminal"
+                                Style="{StaticResource StdBtnStyle02}" />
+                        </StackPanel>
+                        <DataGrid
+                            x:Name="dgvTerminals"
+                            Height="300"
+                            Margin="0,5,0,0"
+                            AlternatingRowBackground="Azure"
+                            AlternationCount="2"
+                            AutoGenerateColumns="False"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="False"
+                            Cursor="Hand"
+                            FontSize="10"
+                            GridLinesVisibility="Vertical"
+                            HeadersVisibility="Column"
+                            HorizontalScrollBarVisibility="Hidden"
+                            KeyUp="dgvTerminals_KeyUp"
+                            MouseDoubleClick="dgvTerminals_MouseDoubleClick"
+                            PreviewKeyDown="dgvTerminals_PreviewKeyDown"
+                            VerticalGridLinesBrush="SkyBlue">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="40" Header="Sl #">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel
+                                                Height="20"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal">
+                                                <TextBlock
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding slnum}" />
+                                                <TextBlock
+                                                    Margin="0,0,2,0"
+                                                    VerticalAlignment="Center"
+                                                    Text="." />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="100" Header="Terminal Name">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Margin="5,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Background="Transparent"
+                                                Text="{Binding resdesc}"
+                                                ToolTip="{Binding resdesc}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="275" Header="Terminal Unique ID">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Margin="5,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Background="Transparent"
+                                                Text="{Binding rescode}"
+                                                ToolTip="{Binding rescode}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="115" Header=" Registration Time">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Margin="2,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Background="Transparent"
+                                                Text="{Binding rowtime, StringFormat={}{0: dd-MMM-yyyy hh:mm tt}}"
+                                                ToolTip="{Binding rescode}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel Width="550" HorizontalAlignment="Left">
+                            <Button
+                                x:Name="btnGetGeo1"
+                                Width="120"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Click="btnGetGeo1_Click"
+                                Content="Geo Location"
+                                Style="{StaticResource StdBtnStyle02}" />
+                            <StackPanel>
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtLocation"
+                                    Height="120"
+                                    FontSize="12"
+                                    Foreground="Blue"
+                                    IsReadOnly="True"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        x:Name="stkpDetails"
+                        Width="730"
+                        Height="500"
+                        Margin="20,0,0,0"
+                        VerticalAlignment="Top"
+                        Orientation="Vertical">
+                        <Label
+                            HorizontalAlignment="Center"
+                            Content="নির্বাচিত টার্মিনাল কম্পিউটারের বিস্তারিত তথ্য তালিকা"
+                            FontWeight="Bold" />
+                        <StackPanel Margin="0,0,0,2" Orientation="Horizontal">
+                            <Label
+                                Width="50"
+                                HorizontalContentAlignment="Right"
+                                Content="Sl No :" />
+                            <Label
+                                x:Name="lblSlNoR"
+                                Width="40"
+                                Background="LightYellow"
+                                Content="" />
+                            <Label
+                                Width="60"
+                                HorizontalContentAlignment="Right"
+                                Content="Name :" />
+                            <Label
+                                x:Name="lblTermNameR"
+                                Width="150"
+                                Background="LightYellow"
+                                Content=""
+                                FontSize="12" />
+                            <Label
+                                Width="80"
+                                HorizontalContentAlignment="Right"
+                                Content="Unique ID :" />
+                            <Label
+                                x:Name="lblTermIdR"
+                                Width="350"
+                                Background="LightYellow"
+                                Content=""
+                                FontSize="12" />
+                        </StackPanel>
+                        <DataGrid
+                            x:Name="dgvRetInfo"
+                            Height="300"
+                            AlternatingRowBackground="Azure"
+                            AlternationCount="2"
+                            AutoGenerateColumns="False"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="False"
+                            Cursor="Hand"
+                            FontSize="11"
+                            GridLinesVisibility="Vertical"
+                            HeadersVisibility="Column"
+                            HorizontalScrollBarVisibility="Hidden">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="30" Header="Sl #">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal">
+                                                <TextBlock HorizontalAlignment="Right" Text="{Binding sln}" />
+                                                <TextBlock Margin="0,0,2,0" Text="." />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="100" Header="Group">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Label
+                                                BorderThickness="0"
+                                                Content="{Binding grp}"
+                                                ToolTip="{Binding grp}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="200" Header="Name of Component">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Label
+                                                VerticalContentAlignment="Center"
+                                                Background="Transparent"
+                                                Content="{Binding cnm}"
+                                                ToolTip="{Binding cnm}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="380" Header="Value Description">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Label
+                                                BorderThickness="0"
+                                                Content="{Binding cds}"
+                                                ToolTip="{Binding cds}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Height="22" Orientation="Horizontal">
+                                    <Label
+                                        Width="145"
+                                        Padding="0"
+                                        Content="এই টার্মিনালের ব্যবহারকারীগণ"
+                                        FontWeight="Bold" />
+                                    <CUC:AutoComplete
+                                        x:Name="autoUserSearch"
+                                        Width="500"
+                                        Delay="500"
+                                        DisplayMemberPath="resdesc1"
+                                        MouseDoubleClick="autoUserSearch_MouseDoubleClick"
+                                        PatternChanged="autoUserSearch_PatternChanged"
+                                        SelectedValuePath="rescode"
+                                        Style="{StaticResource AutoCompleteComboBoxWithoutButton}"
+                                        ToolTip="সকল সম্ভাভ্য ব্যবহারকারীর তালিকা দেখা জন্য মাউস ডবল-ক্লিক করুন">
+                                        <CUC:AutoComplete.ContextMenu>
+                                            <ContextMenu Width="700" Height="200" />
+                                        </CUC:AutoComplete.ContextMenu>
+                                    </CUC:AutoComplete>
+                                    <Button
+                                        x:Name="btnAddUser"
+                                        Width="80"
+                                        Margin="2,0,0,0"
+                                        VerticalAlignment="Top"
+                                        Click="btnAddUser_Click"
+                                        Content="নির্বাচন কর"
+                                        FontWeight="Bold"
+                                        Style="{StaticResource StdBtnStyle02}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <ListBox
+                                        x:Name="ListBoxUserList"
+                                        Width="645"
+                                        Height="120"
+                                        Margin="0,2,0,0"
+                                        HorizontalAlignment="Left"
+                                        AlternationCount="2"
+                                        FontSize="12"
+                                        Grid.IsSharedSizeScope="True"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Hidden">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                <Setter Property="Height" Value="20" />
+                                                <Setter Property="Cursor" Value="Hand" />
+                                                <Style.Resources>
+                                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent" />
+                                                </Style.Resources>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="FontWeight" Value="Bold" />
+                                                        <Setter Property="Background" Value="Transparent" />
+                                                        <Setter Property="Foreground" Value="Black" />
+                                                    </Trigger>
+                                                    <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                                        <Setter Property="Background" Value="White" />
+                                                    </Trigger>
+                                                    <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                                        <Setter Property="Background" Value="AliceBlue" />
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="25" SharedSizeGroup="Column1" />
+                                                        <ColumnDefinition Width="130" SharedSizeGroup="Column2" />
+                                                        <!--<ColumnDefinition Width="100" SharedSizeGroup="Column3"  />-->
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Column4" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock
+                                                        Grid.Column="0"
+                                                        HorizontalAlignment="Right"
+                                                        FontFamily="NikoshBAN"
+                                                        Tag="{Binding rescode}"
+                                                        Text="{Binding slnum}"
+                                                        ToolTip="{Binding userrmrk}" />
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        Padding="5,0,0,0"
+                                                        Tag="{Binding rescode}"
+                                                        Text="{Binding signinnam}"
+                                                        ToolTip="{Binding rescode}" />
+                                                    <!--<TextBlock
+                                                        Grid.Column="2"
+                                                        Padding="5,0,0,0"
+                                                        FontSize="12"
+                                                        Tag="{Binding rescode}"
+                                                        Text="{Binding rescode}"
+                                                        ToolTip="{Binding namedsg}" />-->
+                                                    <TextBlock
+                                                        Grid.Column="3"
+                                                        Padding="10,0,0,0"
+                                                        FontFamily="NikoshBAN"
+                                                        Tag="{Binding rescode}"
+                                                        Text="{Binding namedsg}"
+                                                        ToolTip="{Binding namedsg}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                                <StackPanel>
+                                    <Button
+                                        x:Name="btnRemoveUser"
+                                        Width="80"
+                                        Margin="2,15,0,0"
+                                        VerticalAlignment="Top"
+                                        Click="btnRemoveUser_Click"
+                                        Content="অপসারণ কর"
+                                        FontWeight="Bold"
+                                        Style="{StaticResource StdBtnStyle02}" />
+
+                                    <Button
+                                        x:Name="btnUpdateUser"
+                                        Width="80"
+                                        Margin="2,15,0,0"
+                                        VerticalAlignment="Top"
+                                        Click="btnUpdateUser_Click"
+                                        Content="সংরক্ষণ কর"
+                                        FontWeight="Bold"
+                                        Style="{StaticResource StdBtnStyle02}" />
+
+
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

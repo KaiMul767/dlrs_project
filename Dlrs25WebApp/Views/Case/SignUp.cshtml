@@ -1,0 +1,428 @@
+﻿@*{
+        ViewBag.Title = "SignUp";
+    }
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link href="~/assets/Case/CaseSignUp.css" rel="stylesheet" />*@
+
+@{
+    ViewBag.Title = "SignUp";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+<link href="~/assets/Case/CaseSignUp.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        font-family: Kalpurush, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    #CaseReg_Form {
+        display: flex;
+        justify-content: center;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .signup-form {
+        background-color: #fff;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 500px;
+        margin: 20px 0;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 8px;
+        font-size: 16px;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+
+    .captcha {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .captcha-form {
+        display: flex;
+        gap: 10px;
+        flex-grow: 1;
+    }
+
+    .captcha-refresh {
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .hint-text {
+        font-size: 14px;
+        margin: 4px 0;
+    }
+
+    @@media screen and (max-width: 720px) {
+        .signup-form
+
+    {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    }
+</style>
+    <div id="CaseReg_Form">
+        <div class="signup-form">
+            <form id="SignUp_form" action="/Case/SignUp" method="post">
+            <h2 style="color:#07530a">আবেদনকারীর নিবন্ধন</h2>
+                <div class="text-center f-w-600">
+                    (ইতিমধ্যে নিবন্ধন করেছেন? <a class="f-w-700 f-20" href="/Case/UserLogin">লগইন</a>)
+                </div>
+
+                <p class="hint-text">@TempData["NotifyMSG"]</p>
+                <p class="hint-text text-danger">@TempData["NotifyMSG01"]</p>
+
+                <div class="form-group">
+                    <input type="text" id="applicantName" class="form-control" name="usrname" placeholder="আবেদনকারীর নাম (ইংরেজিতে লিখুন)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" id="applicantDob" class="form-control" name="usrdob" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" class="form-control" name="usrnid" id="usrnid" placeholder="এন আইডি নম্বর (ইংরেজিতে লিখুন)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" class="form-control" name="usrphone" id="usrphone" placeholder="মোবাইল নম্বর লিখুন" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" class="form-control" name="usrpwd" id="usrpwd" placeholder="পাসওয়ার্ড" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" class="form-control" name="ConfirmPassword" id="ConfirmPassword" placeholder="পুনরায় পাসওয়ার্ড" required>
+                </div>
+
+                <div class="form-group">
+                    <div class="captcha">
+                        <div class="preview">[CAPTCHA]</div>
+                        <div class="captcha-form">
+                            <input type="text" name="usrcaptcha" id="captcha-form" class="form-control" placeholder="ক্যাপচা লিখুন" required>
+                            <button type="button" class="captcha-refresh" title="Refresh Captcha">
+                                <i class="fa fa-refresh"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success btn-lg btn-block" id="signup-btn">নিবন্ধন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+<script>
+
+
+    // Function to open the custom alert(modalbox)
+    // Function to open the custom alert(modalbox)
+    function showCustomAlert(messageText, textcolor, redirectUrl = null) {
+        // Create the modal overlay
+        let modalOverlay = document.createElement('div');
+        modalOverlay.id = 'customAlert';
+        modalOverlay.style.position = 'fixed';
+        modalOverlay.style.top = '0';
+        modalOverlay.style.left = '0';
+        modalOverlay.style.width = '100%';
+        modalOverlay.style.height = '100%';
+        modalOverlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modalOverlay.style.display = 'flex';
+        modalOverlay.style.justifyContent = 'center';
+        modalOverlay.style.alignItems = 'center';
+
+        // Create the modal content
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = 'white';
+        modalContent.style.padding = '40px';
+        modalContent.style.borderRadius = '5px';
+        modalContent.style.textAlign = 'center';
+        modalContent.style.color = textcolor;
+        //modalContent.style.color = 'green';
+        modalContent.style.width = '390px';
+        modalContent.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.3)';
+
+        // Add the message
+        let message = document.createElement('p');
+        message.textContent = messageText; // Use the dynamic message text
+        message.style.color = '#880303';
+        modalContent.appendChild(message);
+
+        // Add the OK button
+        let okButton = document.createElement('button');
+        okButton.textContent = 'ঠিক আছে';
+        okButton.style.marginTop = '10px';
+        okButton.style.padding = '5px 10px';
+        okButton.style.border = 'none';
+        okButton.style.borderRadius = '3px';
+        okButton.style.backgroundColor = '#4f985f';
+        okButton.style.color = 'white';
+        okButton.style.cursor = 'pointer';
+
+        // Button hover effect
+        okButton.onmouseover = function () {
+            okButton.style.backgroundColor = '#006a4e';
+        };
+        okButton.onmouseout = function () {
+            okButton.style.backgroundColor = '#4f985f';
+        };
+
+        // Close the modal on button click
+        okButton.onclick = function () {
+            document.body.removeChild(modalOverlay);
+
+            if (redirectUrl) {
+                window.location.href = redirectUrl; // Redirect to the specified URL
+            }
+        };
+
+        modalContent.appendChild(okButton);
+        modalOverlay.appendChild(modalContent);
+
+        // Append the modal to the body
+        document.body.appendChild(modalOverlay);
+    }
+
+    //t
+    // Function to close the custom alert
+    function closeCustomAlert() {
+        document.getElementById("customAlert").style.display = "none";
+    }
+
+
+
+    $('#OtpField').hide();
+    function convertToBengaliNumber(number) {
+        const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return number.replace(/\d/g, digit => bengaliDigits[digit]);
+    }
+
+    function convertToEnglishNumber(number) {
+        const englishDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return number.replace(/[০-৯]/g, digit => englishDigits[bengaliDigits.indexOf(digit)]);
+    }
+
+    function isValidBengaliPhoneNumber(number) {
+        const englishNumber = convertToEnglishNumber(number);
+        const phoneRegex = /^01[0-9]{9}$/;
+        return phoneRegex.test(englishNumber);
+    }
+
+    function isValidNID(nid) {
+        const englishNID = convertToEnglishNumber(nid);
+        const nidRegex = /^(\d{10}|\d{13}|\d{17})$/;
+        return nidRegex.test(englishNID);
+    }
+
+    function showError(message) {
+        toastr.options = {
+            "positionClass": "toast-top-center",
+            "timeOut": "3000"
+        };
+        toastr.error(message);
+    }
+
+    $(document).ready(function () {
+        let dobInput = document.getElementById("applicantDob");
+
+        // Set placeholder-like text by default
+        dobInput.setAttribute("type", "text");
+        dobInput.value = "জন্মতারিখ লিখুন";
+        dobInput.style.color ='gray';
+
+        // Change to date input when focused
+        dobInput.addEventListener("focus", function () {
+            this.setAttribute("type", "date");
+            this.value = ""; // Clear placeholder text
+        });
+
+        // Restore placeholder text when blurred (if empty)
+        dobInput.addEventListener("blur", function () {
+            if (!this.value) {
+                this.setAttribute("type", "text");
+                this.value = "জন্মতারিখ লিখুন";
+            }
+        });
+        //$('#usrphone').on('input', function () {
+        //    //this.value = this.value.replace(/[^০-৯0-9]/g, '');
+        //    const value = $(this).val();
+        //    const bengaliValue = convertToBengaliNumber(value);
+        //    $(this).val(bengaliValue);
+        //});
+
+        $('#usrnid').on('input', function () {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        let captchaValue = "";
+
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 9) + 1;
+            const num2 = Math.floor(Math.random() * 9) + 1;
+            const question = `${num1} + ${num2}`;
+            captchaValue = (num1 + num2).toString();
+            return question;
+        }
+
+        function setCaptcha() {
+            const captchaQuestion = generateCaptcha();
+            const captchaElement = document.querySelector(".signup-form .captcha .preview");
+            captchaElement.innerHTML = captchaQuestion;
+            captchaElement.style.fontSize = "24px";
+            captchaElement.style.fontWeight = "bold";
+        }
+
+        function initCaptcha() {
+            document.querySelector(".signup-form .captcha .captcha-refresh").addEventListener("click", function () {
+                setCaptcha();
+            });
+            setCaptcha();
+        }
+
+        initCaptcha();
+
+        document.querySelector(".signup-form #signup-btn").addEventListener("click", function (e)
+        {
+            e.preventDefault();
+            let inputCaptchaValue = document.querySelector(".signup-form .captcha input").value;
+            let name = $("#applicantName").val();
+            let userCaptcha = $("#captcha-form").val();
+            //let errMsg = ""; let flag = false;
+            const usrNID = $('#usrnid').val();
+            const usrPhone = $('#usrphone').val();
+            let pass1 = $("#usrpwd").val().trim();
+            let passConf = $("#ConfirmPassword").val().trim();
+            let strongPass = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@@#$%^&*()_+\-[\]{};':"\\|,.<>\/?])[A-Za-z\d!@@#$%^&*()_+\-[\]{};':"\\|,.<>\/?]{6,}$/;
+
+            const englishNamePattern = /^[a-zA-Z.\s]+$/;
+            if (!name) {
+                //flag = true; errMsg = "ব্যাবহারকারীর নাম দিন !";
+                showCustomAlert("অনুগ্রহ করে ব্যাবহারকারীর নাম প্রদান করুন!", "red");
+                return;
+            }
+            if (!englishNamePattern.test(name)) {
+                //flag = true;
+                //errMsg = ;
+                showCustomAlert("অনুগ্রহ করে নামের জন্য শুধুমাত্র ইংরেজি অক্ষর ব্যবহার করুন! ", "red");
+                return;
+            }
+            if (!usrNID) {
+                showCustomAlert("অনুগ্রহ করে এনআইডি নম্বর প্রদান করুন !", "red");
+                return;
+            }
+            if (!isValidNID(usrNID)) {
+                //flag = true; errMsg += "ভুল এনআইডি নম্বর। ";
+                showCustomAlert("আপনি যে এনআইডি নম্বর দিয়েছেন সেটি সঠিক নয়!", "red");
+                return;
+            }
+
+            if (!usrPhone) {
+                showCustomAlert("অনুগ্রহ করে ফোন নম্ব প্রদান করুন !", "red");
+                return;
+            }
+            if (!isValidBengaliPhoneNumber(usrPhone)) {
+                //flag = true; errMsg = "ভুল ফোন নম্বর। ";
+                showCustomAlert("আপনি যে ফোন নম্বর দিয়েছেন সেটি সঠিক নয় !", "red");
+                return;
+            }
+
+            if (!pass1) {
+                //flag = true; errMsg = "পাসওয়ার্ড দিন !";
+                showCustomAlert("অনুগ্রহ করে পাসওয়ার্ড দিন !", "red");
+                return;
+            }
+            if (!strongPass.test(pass1)) {
+                showCustomAlert("কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন, অবশ্যই ছোট-বড় হাতের অক্ষর এবং বিশেষ চিহ্ন ব্যাবহার করুন !", "red");
+                return;
+            }
+            if (pass1 !== passConf) {
+                //flag = true; errMsg = "পাসওয়ার্ড মিলছে না। ";
+                showCustomAlert("পাসওয়ার্ড মিলছে না, অনুগ্রহ করে একই পাসওয়ার্ড ব্যাবহার করুন! ", "red");
+                return;
+            }
+            if (!userCaptcha) {
+                //flag = true; errMsg = "ভুল ক্যাপচা। ";
+                showCustomAlert("অনুগ্রহ করে ক্যাপচা পূরণ করুন ! ", "red");
+                return;
+            }
+            if (inputCaptchaValue !== captchaValue) {
+                //flag = true; errMsg = "ভুল ক্যাপচা। ";
+                showCustomAlert("আপনি যে ক্যাপচা দিয়েছেন সেটি সঠিক নয়, অনুগ্রহ করে আবার চেষ্টা করুন!  ", "red");
+                return;
+            }
+
+
+
+            //if (flag) {
+            //    showCustomAlert(errMsg,"red");
+
+            //} else { $('#SignUp_form').submit(); }
+            $('#SignUp_form').submit();
+        });
+
+    });
+</script>
+
+
+@*added this line bellow*@
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            showCustomAlert("আপনি সফল ভাবে নিবন্ধন করেছেন , ধন্যবাদ !", "green", "/Case/UserLogin");
+
+        });
+        //window.location.href = "/Case/UserLogin";
+    </script>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            showCustomAlert("@TempData["ErrorMessage"]");
+        });
+    </script>
+}

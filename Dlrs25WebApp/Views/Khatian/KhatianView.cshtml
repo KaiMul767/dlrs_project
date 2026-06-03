@@ -1,0 +1,223 @@
+﻿
+@{
+    ViewBag.Title = "খতিয়ান ";
+
+    // var da = (IEnumerable<LandSurveyCal.CustomReportClasses.RptKhatDraftOwner1>)ViewData["da"];
+    var dlist1 = (IEnumerable<Dlrs00EntityLib.CustomReportClasses.RptKhatDraftOwner1>)ViewData["dlist1"];
+    var dlist2 = (IEnumerable<Dlrs00EntityLib.CustomReportClasses.RptKhatDraftPlot1>)ViewData["dlist2"];
+    //var dlist3 = (IEnumerable<LandSurveyCal.CustomReportClasses.RptKhatDraftMain1b>)ViewData["dlist3"];
+    var dlist3 = (IEnumerable<Dlrs00EntityLib.CustomReportClasses.RptKhatDraftMain1b>)ViewData["dlist3"];
+
+}
+
+@section Styles {
+    <style type="text/css">
+         
+        .table-fixed tbody {
+            display: contents;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .table-fixed thead, tbody tr {
+            display: table-row-group;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        /*.table-fixed thead {
+                    width: calc( 100% - 1.5em )
+
+
+                }*/
+
+        th {
+           
+            font-weight: normal;
+            font-size: 1.2rem;
+            background: #4f985f !important;
+            color:white !important;
+            
+        }
+
+        /* /7 april 25 by nur/*/
+        #TableOwner th {
+            text-align: center;
+        }
+
+        #LedgerDataTable {
+            text-align: center;
+        }
+
+        table thead th {
+            vertical-align: middle !important;
+        }
+
+        #TableOwner tbody tr td:last-child, #TableOwner tbody tr td:first-child {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+    </style>
+
+}
+
+@section Scripts {
+
+    <script src="~/Scripts/kh-view.js"></script>
+}
+<br />
+<div style="margin-bottom:80px">
+    <div class="col-md-12">
+        <div class="tablearea" style="font-size: 12px">
+
+            <div class="col-md-12 col-lg-12 s-khaitan">
+                @foreach (var item in dlist3)
+                {
+                    <div class="row">
+                        <div class="col-md-7 col-sm-12 text-left">
+
+                            <h5 style="display: inline-block; margin: 0; margin-right:8px; font-weight:bold">খতিয়ান নং  - <span id="KhatainNo">@item.khtnum</span></h5>
+                            <p class="p-0 m-0" style="display: inline-block;">
+                                <span style="font-weight: bold;">জরিপের নাম:</span> <span>@item.rsname</span> &nbsp; &nbsp;
+                                <span style="font-size: 1.3rem; color: #BD1701; ">
+                                    চলমান স্তর:
+                                </span>
+                                <span style="color: #BD1701; font-size:1.3rem;">
+                                    @item.khtstatus
+                                </span>
+                            </p>
+
+
+                            <div>
+                                <label class="col-form-label mr-2"><strong>বিভাগ: </strong><span>@item.divides</span> </label>
+                                <label class="col-form-label mr-2"><strong>জেলা: </strong><span>@item.distdes</span> </label>
+                                <label class="col-form-label mr-2"><strong>উপজেলা/থানা: </strong><span>@item.thanades</span> </label>
+                                <label class="col-form-label mr-2"><strong>মৌজা: </strong> <span>@item.mouzades</span> </label>
+                                <label class="col-form-label mr-2"><strong>জে,এল, নং: </strong><span>@item.jlnum</span> </label>
+                                <label class="col-form-label mr-2"><strong>সিট নং: </strong><span>@item.shetnum</span> </label>
+                            </div>
+
+                            <div>
+                                <label class="col-form-label mr-2"><strong>ভূমির মালিকের ধরণঃ </strong><span>@item.ltdesc</span></label>
+                            </div>
+                        </div>
+                        <div class="col-md-5 col-sm-12 text-sm-left text-md-right ">
+
+                            <p>  <strong style="font-size: 2vh"> মন্তব্যঃ </strong> @item.kremark  </p>
+                        </div>
+                    </div>
+                }
+                <div class="tblheading">
+                    <h5><u>মালিকের তথ্য তালিকা :</u></h5>
+                </div>
+                <div class="table-responsive" style="overflow-x:auto;">
+                    @*style="overflow-x:scroll;"*@
+                    <table id="TableOwner" class="table table-bordered table-striped table-responsive table-fixed" style="display: inline-table; overflow-x:auto;">
+                        <thead>
+                            <tr class="c-header" style="background: #4F985F !important; color:white">
+                                <th style=" padding: 10px 0px;" class="slNum">ক্রমিক </th>
+                                <th class="w-60vh">মালিকের নাম, জাতীয় পরিচয় নং, জন্ম নিবন্ধন নং ও ঠিকানা</th>
+                                <th class="w-60vh">পিতা, মাতা ও স্বামী/স্ত্রী/তত্ত্বাবধায়কের নাম</th>
+                                @*<th class="comments">মালিকানা অংশ</th>*@
+                                <th class="d-none d-md-table-cell comments">মালিকানা অংশ</th> <!-- Hide on small screens -->
+                                <th class="d-table-cell d-md-none" style="width: 120px;">মালিকানা অংশ</th> <!-- Show only on small screens -->
+
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in dlist1)
+                            {
+                                <tr>
+                                    <td style=" padding: 10px 0px;" class="slNum text-center">@item.ownrnum)</td>
+                                    <td class="w-60vh">
+                                        নামঃ @item.ownname
+                                        <br>ঠিকানাঃ @item.address01 <br>
+                                        @( (@item.bregnum!="") ? " জন্ম নিবন্ধন নম্বরঃ " + @item.bregnum : "")
+                                        <br> জাতীয় পরিচয় পত্রঃ @item.nidnum
+                                    </td>
+                                    <td class="w-60vh">
+                                        পিতাঃ @item.fathernam
+                                        <br>মাতাঃ @item.mothernam
+                                        <br>স্ত্রীঃ @item.spousenam
+                                    </td>
+                                    <td class="">@item.ownrarea1</td>
+                                </tr>
+                            }
+
+
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <div class="tblheading2">
+                    <h5><u>দাগের তথ্য তালিকা :</u></h5>
+                </div>
+                <div class="table-responsive">
+                    @*style="overflow-x:scroll;  style=" display: inline-table; overflow-x: auto;""*@
+                    <!---->
+                    <table class="table table-bordered  ledgertable table-striped table-responsive table-fixed" id="LedgerDataTable">
+
+                        <thead>
+                            <tr class="c-header" style="background: #4F985F !important; color:white">
+                                <th style=" padding: 10px 0px;" rowspan="2" class="slNum text-center">ক্রমিক</th>
+                                <th rowspan="2" class="plotNo">বর্তমান দাগ</th>
+                                <th colspan="3" class="landclass">জমির শ্রেনী</th>
+                                <th colspan="2" class="tland">দাগের মোট জমির পরিমাণ</th>
+                                <th rowspan="2" style="width:15vh !important">দাগের মধ্যে এই খতিয়ানের অংশ</th>
+                                <th colspan="2" class="tland">অংশানুযায়ী জমির পরিমাণ</th>
+                                <th rowspan="2" style="width: 15vh">দখল বিষয়ক বা অন্যান্য বিশেষ মন্তব্য</th>
+                                @*<th rowspan="2" class="vh-18">সাবেক খতিয়ান নং</th>*@
+                                <th rowspan="2" class="landclass" style="text-align:center;">সাবেক দাগ নং</th>
+                                <th rowspan="2" class="comments">সি.এস. দাগ নং</th>
+
+                            </tr>
+                            <tr class="c-header" style="background: #4F985F !important; color:white">
+                                <th class="kruse">কৃষি</th>
+                                <th class="kruse">অকৃষি</th>
+                                <th class="kruse">স্থানীয় নাম</th>
+                                <th class="kpltarea1">একর</th>
+                                <th class="kpltarea1">অযুতাংশ</th>
+                                <th class="kpltarea1">একর</th>
+                                <th class="kpltarea1">অযুতাংশ</th>
+                            </tr>
+                        </thead>
+                       
+                            <tbody>
+
+                                @foreach (var item in dlist2)
+                                {
+                                    <tr class="GridViewScrollItem">
+                                        <td class="slNum text-center">@item.slnum)</td>
+                                        <td class="plotNo">@item.pltnum</td>
+                                        <td class="kruse">@item.kriuse</td>
+                                        <td class="kruse">@item.nkriuse</td>
+                                        <td class="kruse">@item.luname</td>
+
+                                        <td class="kpltarea1">@item.tpltarea1</td>
+                                        <td class="kpltarea1">@(@item.khtshare1 == "১.০০০" ? "" : @item.tpltarea2)</td>
+
+                                        <td style="width:15vh">@item.khtshare1</td>
+
+                                        <td class="kpltarea1">@item.kpltarea1</td>
+                                        <td class="kpltarea1">@item.kpltarea2</td>
+
+                                        <td style="width: 15vh">@item.kpltrmrk</td>
+                                        @*<td class="vh-18">@item.skhtnum</td>*@
+                                        <td class="landclass text-sm-center">@item.spltnum</td>
+                                        <td class="landclass">@item.cpltnum</td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                     
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+

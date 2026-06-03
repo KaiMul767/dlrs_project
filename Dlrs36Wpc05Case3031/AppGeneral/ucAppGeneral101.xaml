@@ -1,0 +1,75 @@
+﻿<UserControl
+    x:Class="Dlrs36Wpc05Case3031.AppGeneral.ucAppGeneral101"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:CUC="clr-namespace:Dlrs31Wpfc00.UserControls;assembly=Dlrs31Wpfc00"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs36Wpc05Case3031.AppGeneral"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="আপত্তি ও আপিল মামলা সংক্রান্ত সাধারণ বিষয়াদি"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel>
+            <StackPanel
+                x:Name="stkpTabControl1"
+                Margin="0,5,0,0"
+                VerticalAlignment="Top">
+                <TabControl x:Name="tabCtrl1">
+                    <!--<TabControl.BitmapEffect>
+                         <DropShadowBitmapEffect Color="Black" Direction="0"/>
+                     </TabControl.BitmapEffect>-->
+                    <TabItem
+                        Width="200"
+                        Header="আবেদনকারী নিবন্ধন ও তালিকাভুক্তি"
+                        Style="{StaticResource StdTabItemStyle02}">
+                        <StackPanel Height="450">
+                            <StackPanel Margin="10,10,0,0" HorizontalAlignment="Left">
+                                <Button
+                                    x:Name="btnAddPubscUser"
+                                    Width="180"
+                                    Click="btnAddPublscUser_Click"
+                                    Content="নতুন আবেদনকারী নিবন্ধন করা হোক"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtPubUsrId"
+                                    Width="150"
+                                    Margin="10" />
+                                <Button
+                                    x:Name="btnEditPublscUser"
+                                    Width="180"
+                                    Click="btnEditPublscUser_Click"
+                                    Content="নিবন্ধনের তথ্য সংশোধন করা হোক"
+                                    Style="{StaticResource StdBtnStyle02}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <DataGrid
+                                    x:Name="dgv1"
+                                    MaxHeight="400"
+                                    CanUserAddRows="False"
+                                    CanUserDeleteRows="False" />
+                            </StackPanel>
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem
+                        Width="200"
+                        Header="মামলার পূর্ণাঙ্গ আবেদন"
+                        Style="{StaticResource StdTabItemStyle02}">
+                        <StackPanel Height="455" HorizontalAlignment="Left" />
+                    </TabItem>
+                    <TabItem
+                        Width="200"
+                        Header="এসএমএস-এর মাধ্যমে নোটিশ"
+                        Style="{StaticResource StdTabItemStyle02}">
+                        <StackPanel Height="450" />
+                    </TabItem>
+
+                </TabControl>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

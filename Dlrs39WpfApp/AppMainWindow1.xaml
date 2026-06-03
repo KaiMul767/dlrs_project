@@ -1,0 +1,351 @@
+﻿<Window
+    x:Class="Dlrs39WpfApp.AppMainWindow1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs39WpfApp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ucGen="clr-namespace:Dlrs31Wpfc00.General;assembly=Dlrs31Wpfc00"
+    Closing="Window_Closing"
+    Initialized="Window_Initialized"
+    Loaded="Window_Loaded"
+    SizeChanged="Window_SizeChanged"
+    StateChanged="Window_StateChanged"
+    Style="{StaticResource AppMainWindowStyle}"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <RoutedUICommand x:Key="acrMainCommand2" Text="Text" />
+        <RoutedUICommand x:Key="acrMainCommand3" Text="Text" />
+    </Window.Resources>
+    <Window.CommandBindings>
+        <CommandBinding Command="{StaticResource acrMainCommand2}" Executed="SliderZoom" />
+        <CommandBinding Command="{StaticResource acrMainCommand3}" Executed="ShowContextMenue" />
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding
+            Key="Left"
+            Command="{StaticResource acrMainCommand2}"
+            CommandParameter="ZoomIn"
+            Modifiers="Shift+Control" />
+        <KeyBinding
+            Key="Right"
+            Command="{StaticResource acrMainCommand2}"
+            CommandParameter="ZoomOut"
+            Modifiers="Shift+Control" />
+        <KeyBinding
+            Key="Space"
+            Command="{StaticResource acrMainCommand3}"
+            CommandParameter="NONE"
+            Modifiers="Alt" />
+    </Window.InputBindings>
+    <Grid>
+        <Grid
+            x:Name="HMGrid1"
+            Height="60"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Top">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="1" Color="#FFABF59F" />
+                    <GradientStop Offset="0.5" Color="#FF32B20B" />
+                    <GradientStop Offset="0" Color="#FF26A000" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Image
+                x:Name="imgClIcon"
+                Width="65"
+                Height="60"
+                Margin="5,0,0,0"
+                HorizontalAlignment="Left"
+                Source="/Dlrs31Wpfc00;component/Images/BDLogo1.png"
+                Stretch="Fill" />
+            <Image
+                x:Name="imgClTitle"
+                Width="700"
+                Height="60"
+                Margin="80,0,0,0"
+                HorizontalAlignment="Left"
+                Source="/Dlrs31Wpfc00;component/Images/DLRSTitle1.png"
+                Stretch="Fill" />
+            <StackPanel
+                Margin="0,5,0,30"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Orientation="Horizontal">
+                <Label
+                    Width="120"
+                    Padding="0"
+                    VerticalAlignment="Top"
+                    HorizontalContentAlignment="Right"
+                    Content="ডি.এল.আর.এস"
+                    FontSize="20"
+                    FontWeight="ExtraBlack"
+                    Foreground="Red" />
+
+                <Button
+                    x:Name="btnAppClose"
+                    Width="60"
+                    Height="25"
+                    Margin="5,-2,10,0"
+                    Padding="0"
+                    VerticalAlignment="Top"
+                    Background="Transparent"
+                    BorderBrush="Maroon"
+                    Click="btnAppClose_Click"
+                    Content="সমাপ্ত"
+                    Cursor="Hand"
+                    Focusable="False"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    ToolTip="এপ্লিকেশন বন্ধ করতে এখানে ক্লিক করুন (Alt+F4)" />
+            </StackPanel>
+            <Label
+                x:Name="lblZoneName"
+                Width="180"
+                Height="30"
+                Margin="0,30,5,0"
+                Padding="0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                HorizontalContentAlignment="Center"
+                x:FieldModifier="public"
+                Content="নমুনা জোন"
+                FontSize="28"
+                FontWeight="ExtraBlack"
+                Foreground="Red" />
+            <StackPanel
+                Width="500"
+                Height="60"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Orientation="Horizontal">
+                <StackPanel
+                    Width="240"
+                    Margin="0,2,0,2"
+                    Background="AntiqueWhite"
+                    Opacity="0.7">
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            x:Name="lblSignInNamTitle"
+                            Width="75"
+                            Padding="0,2,2,0"
+                            HorizontalContentAlignment="Right"
+                            Content="ব্যবহারকারীঃ"
+                            Foreground="#FF000CFF" />
+                        <Label
+                            x:Name="lblSignInNam"
+                            Width="150"
+                            Padding="0,2,0,0"
+                            Content="মোঃ মোমিনুর রশীদ"
+                            Foreground="#FF000CFF" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            x:Name="lblSessionIDTitle"
+                            Width="75"
+                            Padding="0,2,2,0"
+                            HorizontalContentAlignment="Right"
+                            Content="লগ-ইন সেশনঃ"
+                            Foreground="#FF000CFF" />
+                        <Label
+                            x:Name="lblSessionId"
+                            Width="50"
+                            Padding="3,2,0,0"
+                            Content="২৭৬১৩৮"
+                            FontWeight="Bold"
+                            Foreground="Red" />
+                        <Label
+                            x:Name="lblAppVersionIDTitle"
+                            Width="50"
+                            Padding="0,2,2,0"
+                            HorizontalContentAlignment="Right"
+                            Content="[ সংস্করণঃ"
+                            Foreground="#FF000CFF" />
+                        <Label
+                            x:Name="lblAppVersionId"
+                            Uid="০০০০০০.০"
+                            Padding="0,2,0,0"
+                            Content="০০০০০০.০"
+                            Foreground="#FF000CFF" />
+                        <Label
+                            Uid=""
+                            Padding="0,2,0,0"
+                            Content=" ]"
+                            Foreground="#FF000CFF" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            x:Name="lblTerminalIDTitle"
+                            Width="75"
+                            Padding="0,2,2,0"
+                            HorizontalContentAlignment="Right"
+                            Content="কম্পিউটারঃ"
+                            Foreground="#FF000CFF" />
+                        <Label
+                            x:Name="lblTerminalId"
+                            Width="155"
+                            Padding="0,2,0,0"
+                            Content="UNKNOWN"
+                            Foreground="#FF000CFF" />
+                    </StackPanel>
+                </StackPanel>
+                <Image
+                    x:Name="imgSignInUser"
+                    Width="65"
+                    Height="60"
+                    Margin="5,0,0,0"
+                    Source="/Dlrs31Wpfc00;component/Images/NoUser.jpg"
+                    Stretch="Fill" />
+            </StackPanel>
+        </Grid>
+        <Grid
+            x:Name="UcGrid1"
+            Margin="0,60,0,25"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="Transparent">
+            <StackPanel>
+                <TextBlock
+                    x:Name="txtTitle2"
+                    Width="1300"
+                    Cursor="Hand"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="Blue"
+                    MouseUp="txtTitle2_MouseUp"
+                    Text="মেনু ড্যাশবোর্ড"
+                    TextAlignment="Center" />
+                <TabControl
+                    x:Name="TabUcGrid1"
+                    Width="1340"
+                    Height="590"
+                    Margin="0,-2,0,0"
+                    x:FieldModifier="public"
+                    Background="Transparent"
+                    BorderBrush="Red"
+                    BorderThickness="0.25"
+                    SelectionChanged="TabUcGrid1_SelectionChanged">
+                    <TabItem
+                        Width="180"
+                        FontWeight="Bold"
+                        Header="০১. মেনু ড্যাশবোর্ড"
+                        Style="{StaticResource StdTabItemStyle02}"
+                        Tag="00">
+                        <ucGen:ucMainDashboard1
+                            x:Name="ucDashboard1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top" />
+                    </TabItem>
+                </TabControl>
+            </StackPanel>
+        </Grid>
+        <Grid
+            x:Name="DevGrid1"
+            Height="25"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Bottom"
+            Background="Transparent">
+            <Border
+                Height="1"
+                VerticalAlignment="Top"
+                Background="Green" />
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal">
+                    <Button
+                        x:Name="btnDLRS"
+                        Width="110"
+                        Click="BtnDLRS_Click"
+                        Content="ডি.এল.আর.এস"
+                        Focusable="False"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="Red"
+                        Style="{StaticResource StdBtnStyle01}" />
+                </StackPanel>
+
+                <StackPanel
+                    x:Name="stkpComName"
+                    Margin="30,5,0,0"
+                    Orientation="Horizontal">
+                    <Viewbox
+                        Width="800"
+                        Height="30"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Width="100"
+                                VerticalAlignment="Center"
+                                Text="কারিগরি সহায়তায়ঃ "
+                                TextAlignment="Right" />
+                            <TextBlock Foreground="Blue"><Hyperlink
+                                    Focusable="False"
+                                    Foreground="Chocolate"
+                                    NavigateUri="http://software.pirthe.com"
+                                    RequestNavigate="Hyperlink_SupportNavigate">
+                                    <Run Text="পৃথ্বী লিমিটেড," />
+                                </Hyperlink>
+                                যোগাযোগঃ +৮৮ ০১৮১৯৬১০৭৫৫, ০১৭৫০৭৭০০১৪</TextBlock>
+                            <StackPanel
+                                x:Name="stkpContact"
+                                Margin="10,0,0,0"
+                                Orientation="Horizontal">
+                                <StackPanel Width="50">
+                                    <TextBlock
+                                        HorizontalAlignment="Right"
+                                        Foreground="Blue"
+                                        Text="বিস্তারিতঃ" />
+                                </StackPanel>
+                                <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
+                                    <TextBlock HorizontalAlignment="Left">
+                                        <Hyperlink
+                                            Focusable="False"
+                                            Foreground="Blue"
+                                            NavigateUri="https://settlement.gov.bd"
+                                            RequestNavigate="Hyperlink_RequestNavigate">
+                                            www.settlement.gov.bd
+                                        </Hyperlink>
+                                    </TextBlock>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </StackPanel>
+                    </Viewbox>
+                </StackPanel>
+
+            </StackPanel>
+            <DockPanel Width="350" HorizontalAlignment="Right">
+                <Slider
+                    x:Name="slider1"
+                    Width="180"
+                    Margin="0,-5,0,0"
+                    DockPanel.Dock="Left"
+                    Focusable="False"
+                    Maximum="1.5"
+                    Minimum="0.5"
+                    TickFrequency="0.2"
+                    TickPlacement="TopLeft"
+                    ValueChanged="slider1_ValueChanged"
+                    Value="{Binding ElementName=UcGrid1, Path=LayoutTransform.ScaleX, Mode=OneWay}" />
+                <TextBlock
+                    x:Name="tbArrivalDateTime"
+                    Width="150"
+                    Margin="0,2,0,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    DockPanel.Dock="Right"
+                    FontFamily="Arial Unicode MS"
+                    FontSize="11"
+                    MouseUp="tbArrivalDateTime_MouseUp" />
+                <DatePicker
+                    x:Name="dtpMW1"
+                    Width="12"
+                    Height="30"
+                    DockPanel.Dock="Right"
+                    Focusable="False"
+                    Visibility="Hidden" />
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>

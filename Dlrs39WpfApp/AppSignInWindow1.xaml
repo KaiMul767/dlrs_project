@@ -1,0 +1,409 @@
+﻿<Window
+    x:Class="Dlrs39WpfApp.AppSignInWindow1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs39WpfApp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Closing="Window_Closing"
+    Initialized="Window_Initialized"
+    Loaded="Window_Loaded"
+    MouseLeftButtonDown="Window_MouseLeftButtonDown"
+    Style="{StaticResource AppSignInWindowStyle}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation
+                        Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
+                        From="-1"
+                        To="1"
+                        Duration="00:00:1" />
+                    <DoubleAnimation
+                        Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)"
+                        From="-1"
+                        To="1"
+                        Duration="00:00:1" />
+                    <DoubleAnimation
+                        Storyboard.TargetProperty="Opacity"
+                        From="0"
+                        To="1"
+                        Duration="00:00:2" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+    <Window.RenderTransform>
+        <TransformGroup>
+            <ScaleTransform ScaleX="1" ScaleY="1" />
+        </TransformGroup>
+    </Window.RenderTransform>
+    <Grid x:Name="gridMain">
+        <Grid>
+            <Border
+                BorderBrush="Red"
+                BorderThickness="2"
+                CornerRadius="20,20,20,20">
+                <Border.Background>
+                    <ImageBrush ImageSource="/Dlrs31Wpfc00;component/Images/blueBack1.png" Stretch="Fill" />
+                </Border.Background>
+                <StackPanel Margin="2">
+                    <StackPanel
+                        Height="70"
+                        Orientation="Horizontal"
+                        RenderTransformOrigin="0.5,0.5">
+                        <StackPanel.Background>
+                            <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                                <LinearGradientBrush.RelativeTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="-1" ScaleY="1" />
+                                        <SkewTransform AngleX="0" AngleY="0" />
+                                        <RotateTransform Angle="0" />
+                                        <TranslateTransform />
+                                    </TransformGroup>
+                                </LinearGradientBrush.RelativeTransform>
+                                <!--<GradientStop Color="#FF00FF07" Offset="0.043"/>
+                         <GradientStop Color="#FF10DB1D" Offset="0.617"/>-->
+                            </LinearGradientBrush>
+                        </StackPanel.Background>
+                        <StackPanel Width="110">
+                            <Image
+                                x:Name="imgClIcon"
+                                Width="70"
+                                Height="70"
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Left"
+                                Source="/Dlrs31Wpfc00;component/Images/BDLogo1.png"
+                                Stretch="Fill" />
+                        </StackPanel>
+                        <StackPanel Width="340" HorizontalAlignment="Right">
+                            <Label
+                                Width="170"
+                                Height="45"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                HorizontalContentAlignment="Right"
+                                Content="ডি.এল.আর.এস"
+                                FontSize="28"
+                                FontWeight="ExtraBlack"
+                                Foreground="red" />
+                            <Label
+                                x:Name="lblAppTitle2"
+                                Height="30"
+                                Margin="0,-15,2,0"
+                                HorizontalContentAlignment="Right"
+                                VerticalContentAlignment="Top"
+                                Content="অনলাইন ভূমি রেকর্ড ও জরিপ ব্যবস্থাপনা পদ্ধতি"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Foreground="#FF0F43F5" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock
+                            x:Name="txblMsg1"
+                            Height="22"
+                            Margin="0,-8,0,0"
+                            Padding="5,0,5,0"
+                            HorizontalAlignment="Center"
+                            Background="White"
+                            Focusable="False"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Foreground="Red"
+                            Text="সাইন-ইন তথ্য সঠিক হয়নি। পুনরায় চেষ্টা করুন।" />
+                        <StackPanel
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    HorizontalContentAlignment="Right"
+                                    Content="ইউজার আইডিঃ "
+                                    FontSize="16"
+                                    FontWeight="Bold" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtSignInName"
+                                    Width="250"
+                                    Height="25"
+                                    Padding="5,0,0,0"
+                                    CharacterCasing="Upper"
+                                    FontSize="16"
+                                    GotFocus="txtSignInName_GotFocus"
+                                    Style="{StaticResource wtxtBx}"
+                                    ToolTip="Type user "
+                                    Watermark="এখানে ইউজার আইডি লিখুন" />
+                                <Button
+                                    x:Name="btnFindLocation"
+                                    Width="25"
+                                    Height="30 "
+                                    Margin="5,0,0,0"
+                                    BorderThickness="0"
+                                    Click="btnFindLocation_Click"
+                                    IsTabStop="False">
+                                    <Button.Content>
+                                        <Image Source="/Dlrs31Wpfc00;component/Images/Location1f.jpeg" Stretch="Fill" />
+                                    </Button.Content>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel
+                                x:Name="stkpPassword"
+                                Margin="0,3,0,0"
+                                Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    HorizontalContentAlignment="Right"
+                                    Content="পাসওয়ার্ডঃ "
+                                    FontSize="16"
+                                    FontWeight="Bold" />
+                                <PasswordBox
+                                    x:Name="PasswordBox1"
+                                    Width="250"
+                                    Padding="3,0,0,0"
+                                    FontSize="16"
+                                    GotFocus="PasswordBox1_GotFocus" />
+                                <!--<xctk:WatermarkPasswordBox x:Name="PasswordBox1" Style="{StaticResource wtxtBx}" Watermark="এখানে ইউজার পাসওয়ার্ড লিখুন" Width="250" FontSize="16" Padding="3,0,0,0" />-->
+                            </StackPanel>
+                            <StackPanel
+                                x:Name="stkpZoneList"
+                                Uid="5454"
+                                Margin="0,5,0,0"
+                                Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    HorizontalContentAlignment="Right"
+                                    Content="জোন-এর নামঃ "
+                                    FontSize="16"
+                                    FontWeight="Bold" />
+                                <xctk:WatermarkTextBox
+                                    x:Name="txtZoneID"
+                                    Uid="XXXX"
+                                    Width="250"
+                                    Height="25"
+                                    Padding="5,0,0,0"
+                                    CharacterCasing="Upper"
+                                    FontSize="16"
+                                    LostFocus="txtZoneID_LostFocus"
+                                    MaxLength="30"
+                                    MouseDoubleClick="txtZoneID_MouseDoubleClick"
+                                    Style="{StaticResource wtxtBx}"
+                                    ToolTip="জোন-এর তালিকা নির্বাচন করতে মাউস ডবল-ক্লিক করুন"
+                                    Watermark="এখানে জোন-এর আইডি লিখুন">
+                                    <xctk:WatermarkTextBox.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="aaaa" />
+                                            <MenuItem Header="bbbb" />
+                                            <MenuItem Header="cccc" />
+                                        </ContextMenu>
+                                    </xctk:WatermarkTextBox.ContextMenu>
+                                </xctk:WatermarkTextBox>
+                                <!--<Label x:Name="lblZoneName" Content=""  FontSize="16" Width="200" FontWeight="Bold" />-->
+                            </StackPanel>
+                            <StackPanel
+                                Margin="0,5,0,5"
+                                HorizontalAlignment="Left"
+                                Orientation="Horizontal">
+                                <CheckBox
+                                    x:Name="ChkPass"
+                                    Width="150"
+                                    Height="15"
+                                    Click="ChkPass_Click"
+                                    Content="পাসওয়ার্ড পরিবর্তন/রিকভারী"
+                                    IsTabStop="False" />
+                                <StackPanel
+                                    x:Name="stkbutton"
+                                    Margin="5,0,0,0"
+                                    Orientation="Horizontal">
+                                    <Button
+                                        x:Name="btnSingIn"
+                                        Width="100"
+                                        Height="25"
+                                        Background="Transparent"
+                                        Click="btnSingIn_Click"
+                                        Content="সাইন-ইন"
+                                        Cursor="Hand"
+                                        FontWeight="Bold"
+                                        Foreground="#FFDC1111"
+                                        IsDefault="True" />
+                                    <Button
+                                        x:Name="btnCancel"
+                                        Width="100"
+                                        Height="25"
+                                        Margin="15,0,0,0"
+                                        Background="Transparent"
+                                        Click="btnCancel_Click"
+                                        Content="বাতিল"
+                                        Focusable="False"
+                                        FontWeight="Bold"
+                                        Foreground="#FFDC1111"
+                                        IsCancel="True"
+                                        Loaded="btnCancel_Loaded" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="stkpChangePass" Margin="10,0,0,0">
+                            <StackPanel
+                                x:Name="stkpOtpChangepass"
+                                Margin="0,3,0,3"
+                                Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    HorizontalContentAlignment="Right"
+                                    Content="ও.টি.পিঃ "
+                                    FontSize="16"
+                                    FontWeight="Bold" />
+                                <TextBox
+                                    x:Name="OtpBox1"
+                                    Width="75"
+                                    Padding="3,0,0,0"
+                                    FontSize="16"
+                                    GotFocus="OtpBox1_GotFocus"
+                                    MaxLength="6" />
+                                <ComboBox
+                                    Width="64"
+                                    Height="25"
+                                    Margin="8,0,0,0"
+                                    Padding="5,5,0,0"
+                                    SelectedIndex="0">
+                                    <ComboBoxItem Uid="MOBILE" Content="মোবাইল" />
+                                    <ComboBoxItem
+                                        Uid="EMAIL"
+                                        Content="ই-মেইল"
+                                        IsEnabled="False" />
+                                </ComboBox>
+                                <Button
+                                    x:Name="btnRequestOtp"
+                                    Width="100"
+                                    Height="25"
+                                    Margin="3,0,0,0"
+                                    Background="Transparent"
+                                    Click="btnRequestOtp_Click"
+                                    Content="ও.টি.পি পাঠাও"
+                                    Focusable="False"
+                                    Foreground="Blue" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    HorizontalContentAlignment="Right"
+                                    Content="নতুন পাসওয়ার্ডঃ "
+                                    FontWeight="Bold" />
+                                <PasswordBox
+                                    x:Name="NewPasswordBox1"
+                                    Width="250"
+                                    Padding="3,0,0,0"
+                                    FontSize="16" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <Label
+                                    Width="120"
+                                    HorizontalContentAlignment="Left"
+                                    Content="পুনরায় নতুন পাসওয়ার্ডঃ "
+                                    FontWeight="Bold" />
+                                <PasswordBox
+                                    x:Name="NewPasswordBox2"
+                                    Width="250"
+                                    Padding="3,0,0,0"
+                                    FontSize="16" />
+                            </StackPanel>
+                            <StackPanel
+                                Margin="155,5,40,0"
+                                HorizontalAlignment="Left"
+                                Orientation="Horizontal">
+                                <Button
+                                    x:Name="btnSubmit"
+                                    Width="100"
+                                    Height="24"
+                                    Background="Transparent"
+                                    Click="btnSingIn_Click"
+                                    Content="পরিবর্তন করা হোক"
+                                    Cursor="Hand"
+                                    FontWeight="Bold"
+                                    Foreground="#FFDC1111"
+                                    IsDefault="True"
+                                    IsEnabled="{Binding ElementName=btnSingIn, Path=IsEnabled}" />
+                                <Button
+                                    x:Name="btnCancel1"
+                                    Width="100"
+                                    Height="24"
+                                    Margin="15,0,0,0"
+                                    Background="Transparent"
+                                    Click="btnCancel_Click"
+                                    Content="বাতিল"
+                                    Focusable="False"
+                                    FontWeight="Bold"
+                                    Foreground="#FFDC1111"
+                                    IsCancel="True"
+                                    Loaded="btnCancel_Loaded" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,2,0,0">
+                            <Separator />
+                            <StackPanel Height="45" Margin="0,-3,0,0">
+                                <TextBlock
+                                    Width="90"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    FontSize="14"
+                                    Text="কারিগরি সহায়তায়ঃ" />
+                                <Viewbox
+                                    Width="400"
+                                    Height="30"
+                                    Margin="40,-8,0,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center">
+                                    <!--<TextBlock Text="সফটওয়্যার সাপোর্ট টিম, জোনাল সেটেলমেন্ট অফিস, ঢাকা, বাংলাদেশ।"
+                             যোগাযোগঃ +৮৮ ০১৮১৯৬১০৭৫৫, ০১৯২৭৮২৫০৭৯ FontWeight="Bold" />-->
+                                    <TextBlock Foreground="Blue"><Hyperlink
+                                            Focusable="False"
+                                            FontSize="12"
+                                            Foreground="Chocolate"
+                                            NavigateUri="http://pirthe.com"
+                                            RequestNavigate="Hyperlink_RequestNavigate">
+                                            <Run FontWeight="Bold" Text="পৃথ্বী লিমিটেড," />
+                                        </Hyperlink>
+                                        যোগাযোগঃ +৮৮ ০১৮১৯৬১০৭৫৫, ০১৭৫০৭৭০০১৪</TextBlock>
+                                </Viewbox>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Grid
+            x:Name="gridQRCode"
+            Width="310"
+            Height="180"
+            Margin="75,40,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Visibility="Collapsed">
+            <Border BorderBrush="Blue" BorderThickness="1">
+                <StackPanel Background="LightYellow">
+
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel
+                            Width="120"
+                            Margin="5,0,5,0"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="18"
+                                Foreground="DarkGreen"
+                                Text="সাইন-ইন করার জন্য ডি.এল.আর.এস মোবাইল অ্যাপ থেকে কিউআর কোডটি স্ক্যান করুন।"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Width="180" Height="180">
+                            <Image x:Name="QrCodeImage" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

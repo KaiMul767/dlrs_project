@@ -1,0 +1,270 @@
+﻿@{
+    ViewData["Title"] = "যোগাযোগ";
+}
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+    /* Custom styles for the unique design */
+
+
+
+    .hero-banner {
+        position: relative;
+        height: 300px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+    }
+
+        .hero-banner .banner-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+    .hero-overlay-text {
+        position: absolute;
+        z-index: 1;
+        padding: 2rem;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 10px;
+    }
+
+        .hero-overlay-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+    .info-card-container .card,
+    .map-card-container .card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        background-color: #ffffff;
+    }
+
+        .info-card-container .card:hover,
+        .map-card-container .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+    .info-icon-wrapper {
+        flex-shrink: 0;
+        width: 60px;
+        height: 60px;
+        background-color: #07530a;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .info-item:hover .info-icon-wrapper {
+        transform: scale(1.1);
+    }
+
+    .info-text h4 {
+        color: #093d15;
+        font-weight: 600;
+    }
+
+    .info-text p {
+        color: #6c757d;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    /* Map and Form Section */
+    .map-container {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-form .form-control,
+    .contact-form .form-control:focus {
+        border-radius: 8px;
+        border-color: #ced4da;
+        box-shadow: none;
+    }
+
+    .contact-form .btn-primary {
+        background-color: #07530a;
+        border-color: #07530a;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+        .contact-form .btn-primary:hover {
+            background-color: #093d15;
+            border-color: #093d15;
+        }
+
+    /* Responsive adjustments */
+    @@media (max-width: 767.98px) {
+        .hero-banner {
+            height: 250px;
+        }
+
+        .hero-overlay-text h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+@* <section class="hero-banner">
+    <img src="/Images/যোগাযোগ (4).png" alt="যোগাযোগ" class="img-fluid" />
+</section> *@
+<div class="container bg-white mt-5 card" style="border-radius:25px; width:75%;"> @* added by nur . update(05 sep, 2025) *@
+    <p class="text-center text-success fs-1">যোগাযোগ</p>
+    <p class="text-underline text-success text-center fs-5">
+        <a href="@Url.Action("index", "home")" " style="text-decoration:none;">Home</a> <span>&#x27E9;&#10217;</span>
+        Contact
+    </p>
+</div>
+
+<div class="container mt-4" style="max-width:unset !important; min-width:85% !important; width:90% !important;">
+    <div class="row g-5">
+        <div class="col-lg-6 info-card-container">
+            <div class="card p-4">
+                <div class="card-body py-4">
+                    <div class="info-item">
+                        <div class="info-icon-wrapper">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4 class="mb-1">ঠিকানা:</h4>
+                            <p class="mb-0 fw-medium">
+                                ভূমি মন্ত্রণালয় ভবন - ৪, ফ্লোর - ৩ বাংলাদেশ সচিবালয়,<br>
+                                ঢাকা-১০০০ বাংলাদেশ
+                            </p>
+                            <hr />
+                            <p class="mb-0 fw-medium"> @* added by nur . update(05 sep, 2025) *@
+                                ভূমি রেকর্ড ও জরিপ অধিদপ্তর ভূমি ভবন
+                                <br />
+                                তেজগাও, ঢাকা, ১২০৮।
+                                @* <br /> *@
+                                @* email: dg@dlrs.gov.bd *@
+
+                                @* টেলিফোন- +৮৮-০২-৮১৭০৪৮৫, ফ্যাক্স ০২-৯১২২৮৪৯ *@
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon-wrapper">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4 class="mb-1">কর্মকর্তাবৃন্দের তালিকা:</h4>
+                            <a href="https://dlrs.gov.bd/site/view/officer_list/-" target="_blank" class="btn btn-warning mt-2 fw-medium">
+                                তালিকা দেখুন
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon-wrapper">
+                            <i class="fas fa-fax"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4 class="mb-1">ফ্যাক্স:</h4>
+                            <p class="mb-0 fw-medium">
+                                প্রশাসন শাখা: ৯৫৪০৮৮৩ <br> সচিবের দপ্তর: ৯৫৭৭৩৪৪
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item border-bottom-0">
+                        <div class="info-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4 class="mb-1">ইমেইল:</h4>
+                            <p class="mb-0 fw-medium">
+                                dg@dlrs.gov.bd <br>
+                                minister@minland.gov.bd <br>
+                                secretary@minland@gov.bd
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card p-4 h-100">
+                <div class="card-body">
+                    <h3 class="text-center mb-4 text-success fw-bold">আমাদেরকে বার্তা পাঠান</h3>
+                    <form class="contact-form">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">আপনার নাম</label>
+                            <input type="text" class="form-control" id="name" placeholder="আপনার নাম লিখুন" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">ইমেইল ঠিকানা</label>
+                            <input type="email" class="form-control" id="email" placeholder="আপনার ইমেইল লিখুন" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">বিষয়</label>
+                            <input type="text" class="form-control" id="subject" placeholder="বার্তার বিষয় লিখুন" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">বার্তা</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="আপনার বার্তা লিখুন" required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">বার্তা পাঠান</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row my-5 map-card-container"> @* update by NUR (sep 08, 2025) *@
+        <div class="col-12">
+            <div class="card p-4">
+                <div class="card-body">
+                    <h5 class="text-center text-muted mb-4">মানচিত্রে আমাদের খুঁজুন</h5>
+                    <div class="ratio ratio-16x9 map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1825.8714698267597!2d90.39904363677732!3d23.756544545066763!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b89be49624ed%3A0x294129979edeb99b!2sDepartment%20of%20Land%20Records%20and%20Surveys!5e0!3m2!1sen!2sbd!4v1757323820206!5m2!1sen!2sbd" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+

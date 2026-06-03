@@ -1,0 +1,56 @@
+﻿<UserControl
+    x:Class="Dlrs31Wpfc00.General.ucUtilitySMS101"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Dlrs31Wpfc00.General"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Initialized="UserControl_Initialized"
+    Loaded="UserControl_Loaded"
+    Style="{StaticResource AppUserControlStyle}"
+    Tag="এসএমএস পাঠানোর তালিকা"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel>
+            <!--<StackPanel Orientation="Vertical" Height="30">
+            <StackPanel Background="AntiqueWhite" HorizontalAlignment="Center" Orientation="Horizontal" >
+            -->
+            <!--  (N'বুঝারত স্তর', N'তসদিক স্তর' , N'খসড়া প্রকাশনা স্তর', N'খসড়া প্রকাশনা সম্পাদিত', N'আপত্তি স্তর', N'আপিল স্তর', N'চূড়ান্ত প্রকাশনা স্তর', N'চূড়ান্ত প্রকাশনা সম্পাদিত')  -->
+            <!--
+                <Label Content="এই বিষয়টির উন্নয়ন কাজ চলমান" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Label Content="এই এপ্লিকেশনের পরবর্তী ভার্সনে পাওয়া যাবে।" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>-->
+            <StackPanel VerticalAlignment="Top">
+                <TabControl>
+                    <TabItem
+                        Width="200"
+                        Header="এসএমএস পাঠানোর তালিকা"
+                        Style="{StaticResource StdTabItemStyle02}">
+                        <StackPanel>
+                            <local:ucUtilitySMS101List x:Name="ucSMSList" />
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem
+                        Width="200"
+                        Header="এসএমএস পাঠানোর ফরম"
+                        Style="{StaticResource StdTabItemStyle02}">
+                        <StackPanel>
+                            <local:ucUtilitySMS101Msg x:Name="ucSMSMsg" />
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem
+                        Width="200"
+                        Header="এসএমএস ফাইল আপলোড"
+                        Style="{StaticResource StdTabItemStyle02}">
+                        <StackPanel>
+                            <local:ucUtilitySMS101Upload x:Name="ucSMSUpload" />
+                        </StackPanel>
+                    </TabItem>
+                </TabControl>
+
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
